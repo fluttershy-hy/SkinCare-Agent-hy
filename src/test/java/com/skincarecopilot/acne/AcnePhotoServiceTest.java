@@ -54,4 +54,44 @@ class AcnePhotoServiceTest {
         assertThrows(IllegalArgumentException.class,()->AcnePhotoService.validateImage("not an image".getBytes()));
         assertThrows(IllegalArgumentException.class,()->AcnePhotoService.validateImage(new byte[5*1024*1024+1]));
     }
+
+    @Test void explainsKnownProviderErrorsWithoutEchoingSecrets() {
+        String debt = AcnePhotoService.explainProviderError(403,
+                "{\"error\":{\"code\":\"Arrearage\",\"message\":\"synthetic-secret\"}}");
+        assertTrue(debt.contains("Arrearage"));
+        assertTrue(debt.contains("欠费"));
+        assertFalse(debt.contains("synthetic-secret"));
+        String access = AcnePhotoService.explainProviderError(403,
+                "{\"error\":{\"code\":\"AccessDenied\",\"message\":\"test-key\"}}");
+        assertTrue(access.contains("AccessDenied"));
+        assertFalse(access.contains("test-key"));
+        String unknown = AcnePhotoService.explainProviderError(403, "<html>secret-value</html>");
+        assertTrue(unknown.contains("HTTP 403"));
+        assertFalse(unknown.contains("secret-value"));
+        assertTrue(AcnePhotoService.explainProviderError(403,
+                "{\"error\":{\"message\":\"This model only supports stream mode\"}}").contains("流式"));
+    }
+
+    @Test void provider403PropagatesSafeActionableCode() throws Exception {
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/v1/chat/completions", exchange -> {
+            byte[] body = "{\"error\":{\"code\":\"Arrearage\",\"message\":\"synthetic-secret\"}}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(403, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var service = new AcnePhotoService(mock(ProfileService.class), mock(KnowledgeService.class),
+                    new KnowledgeRelevanceFilter(), mock(com.skincarecopilot.chat.ChatService.class),
+                    new ObjectMapper(), HttpClient.newHttpClient(), "test-key",
+                    "http://127.0.0.1:" + server.getAddress().getPort() + "/v1", "vision-test");
+            var bytes = new ByteArrayOutputStream();
+            ImageIO.write(new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB), "png", bytes);
+            var error = assertThrows(IllegalStateException.class,
+                    () -> service.analyze("demo-user", "session-1", "怎么看", bytes.toByteArray()));
+            assertTrue(error.getMessage().contains("Arrearage"));
+            assertFalse(error.getMessage().contains("synthetic-secret"));
+        } finally { server.stop(0); }
+    }
 }

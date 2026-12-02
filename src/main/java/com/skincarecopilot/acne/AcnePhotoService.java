@@ -88,10 +88,42 @@ public class AcnePhotoService {
         var request=HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(75)).header("Authorization","Bearer "+key)
                 .header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))).build();
         var response=http.send(request,HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode()<200 || response.statusCode()>=300) throw new IllegalStateException("视觉模型调用失败（HTTP " + response.statusCode() + "），请检查接口配置和模型权限。");
+        if (response.statusCode()<200 || response.statusCode()>=300) throw new IllegalStateException(explainProviderError(response.statusCode(), response.body()));
         JsonNode reply=json.readTree(response.body()).path("choices").path(0).path("message").path("content");
         if (!reply.isTextual() || reply.asText().isBlank()) throw new IllegalStateException("视觉模型未返回可用内容，请稍后重试。");
         return reply.asText().strip();
+    }
+
+    /** 只映射已知错误，不回显服务商原文，避免泄露密钥或请求内容。 */
+    static String explainProviderError(int status, String body) {
+        String code = "", detail = "";
+        try {
+            JsonNode root = new ObjectMapper().readTree(body);
+            JsonNode error = root.path("error");
+            code = error.path("code").asText("");
+            if (code.isBlank()) code = root.path("code").asText("");
+            if (code.isBlank()) code = error.path("type").asText("");
+            detail = error.path("message").asText(root.path("message").asText(""));
+        } catch (Exception ignored) { /* 非 JSON 响应不回显正文。 */ }
+        String normalized = code.toLowerCase(Locale.ROOT);
+        String message = detail.toLowerCase(Locale.ROOT);
+        if (normalized.equals("arrearage") || normalized.equals("isv.out_of_service"))
+            return "视觉模型调用失败（HTTP " + status + "，错误代码 Arrearage）：请在百炼控制台的费用与成本页面检查账号是否欠费。";
+        if (normalized.equals("allocationquota.freetieronly") || normalized.equals("insufficient_quota"))
+            return "视觉模型调用失败（HTTP " + status + "，额度不足）：请检查模型可用额度及免费额度用完后的设置。";
+        if (message.contains("only support stream") || message.contains("only supports stream"))
+            return "视觉模型调用失败（HTTP " + status + "）：当前模型要求流式输出，请选择支持非流式调用的视觉模型。";
+        if (normalized.equals("invalidapikey") || normalized.equals("invalid_api_key") || status == 401)
+            return "视觉模型调用失败（HTTP " + status + "，鉴权失败）：请检查百炼 API Key 与接口地域和业务空间是否匹配。";
+        if (normalized.equals("modelnotfound") || normalized.equals("notfound") || status == 404)
+            return "视觉模型调用失败（HTTP " + status + "）：请检查模型名称、地域及接口地址是否正确。";
+        if (normalized.equals("accessdenied") || normalized.equals("access_denied"))
+            return "视觉模型调用失败（HTTP " + status + "，错误代码 AccessDenied）：请检查业务空间的模型访问权限和服务开通状态。";
+        if (status == 403)
+            return "视觉模型调用失败（HTTP 403）：服务商未返回可识别的错误代码，请检查业务空间模型权限和账号状态。";
+        if (status == 429)
+            return "视觉模型调用失败（HTTP 429）：请求可能被限流或额度不足，请查看百炼控制台。";
+        return "视觉模型调用失败（HTTP " + status + "），请检查接口配置和模型权限。";
     }
 
     static String validateImage(byte[] data) throws Exception {
