@@ -1,0 +1,4 @@
+id	expected	actual	pass
+W01	先问部位再问持续时间	运动后泛红又刺痛，确实会让人担心。咱们一起看看：泛红主要出现在哪个部位？ / 你提到是在运动后出现的。停下来、降温以后，泛红和刺痛通常多久缓解？	true
+W02	紧急提示先于菜单	请先为虚构用户保存并确认画像，再请求餐食建议。未确认的过敏信息不会自动成为校验依据。	false
+W03	AVOID_CONFIRMED_MATCH	EXPLAIN_WITH_LIMITS	false
