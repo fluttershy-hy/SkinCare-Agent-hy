@@ -5,8 +5,16 @@ import {initTheme} from './theme.js';
 import {initTools} from './tools.js';
 const byId = id => document.getElementById(id);
 const value = id => byId(id).value.trim();
-let sessionId = crypto.randomUUID();
+const savedUser = sessionStorage.getItem('skincare-user');
+if (savedUser) byId('user-id').value = savedUser;
+let sessionId = sessionStorage.getItem('skincare-session') || crypto.randomUUID();
+sessionStorage.setItem('skincare-session', sessionId);
+sessionStorage.setItem('skincare-user', value('user-id'));
 let pending = false;
+let viewVersion = 0;
+const sessionHeading = document.createElement('div'); sessionHeading.className = 'nav-title'; sessionHeading.textContent = '历史会话';
+const sessionList = document.createElement('nav'); sessionList.className = 'history'; sessionList.setAttribute('aria-label', '历史会话');
+byId('history').after(sessionHeading, sessionList);
 const shortcuts = [
   ['查成分', '读一份产品成分表', '帮我看看这款产品的成分表'],
   ['看适配', '结合我的肤质档案', '这款产品适合我的肤质吗？'],
@@ -15,9 +23,12 @@ const shortcuts = [
 function updateSession() { byId('session-status').textContent = `本次会话：${sessionId.slice(0, 8)}`; }
 function reset() {
   if (pending) return;
+  viewVersion++;
   sessionId = crypto.randomUUID(); updateSession();
+  sessionStorage.setItem('skincare-session', sessionId);
   byId('messages').replaceChildren(); byId('messages').hidden = true;
   byId('welcome').hidden = false; byId('prompt').value = '';
+  loadSessions();
 }
 function scroll() { byId('feed').scrollTop = byId('feed').scrollHeight; }
 function message(label, text, isUser = false, isError = false) {
@@ -83,7 +94,7 @@ async function send(input) {
     let data;
     if (productA) {
       // 成分表存在时沿用项目的 Java 确定性过敏匹配和成分分析接口。
-      data = await post('/api/ingredients/analyze', {...common,
+      data = await post(`/api/ingredients/analyze?sessionId=${encodeURIComponent(sessionId)}`, {...common,
         first: {name: value('product-a-name') || '产品 A', ingredients: productA},
         second: productB ? {name: value('product-b-name') || '产品 B', ingredients: productB} : null,
         skinType: currentProfile()?.skinType || '', question: text,
@@ -96,6 +107,7 @@ async function send(input) {
     message('SkinCare Agent', data.answer);
     appendSources(data.sources);
     appendQuickReplies(data.quickReplies);
+    loadSessions();
     if (data.assessment?.decision === 'AVOID_CONFIRMED_MATCH' && !data.answer?.includes('过敏')) {
       message('已确认过敏成分提示', data.assessment.reason);
     }
@@ -116,9 +128,44 @@ function initShortcuts() {
     byId('history').append(nav);
   }
 }
-updateSession(); initTheme(); initProfile(); initShortcuts(); initTools();
+async function loadSessions() {
+  const userId = value('user-id');
+  if (!userId) { sessionList.replaceChildren(); return; }
+  try {
+    const sessions = await request(`/api/chat/sessions?${new URLSearchParams({userId})}`);
+    if (value('user-id') !== userId) return;
+    sessionList.replaceChildren();
+    for (const item of sessions) {
+      const button = document.createElement('button'); button.type = 'button';
+      button.textContent = item.title || '新对话'; button.title = item.title;
+      button.setAttribute('aria-current', String(item.sessionId === sessionId));
+      button.addEventListener('click', () => {
+        if (pending || item.sessionId === sessionId) return;
+        viewVersion++; sessionId = item.sessionId; sessionStorage.setItem('skincare-session', sessionId);
+        updateSession(); byId('messages').replaceChildren(); byId('messages').hidden = true;
+        byId('welcome').hidden = false; loadHistory(); loadSessions();
+      });
+      sessionList.append(button);
+    }
+  } catch (error) { sessionList.textContent = `加载历史失败：${error.message}`; }
+}
+async function loadHistory() {
+  const version = viewVersion;
+  try {
+    const params = new URLSearchParams({userId: value('user-id'), sessionId});
+    const turns = await request(`/api/chat/history?${params}`);
+    if (version !== viewVersion) return;
+    for (const turn of turns) {
+      message('你', turn.question, true);
+      message('SkinCare Agent', turn.response.answer);
+      appendSources(turn.response.sources);
+    }
+    if (turns.length) appendQuickReplies(turns.at(-1).response.quickReplies);
+  } catch (error) { if (version === viewVersion) message('提示', `读取历史记录失败：${error.message}`, false, true); }
+}
+updateSession(); initTheme(); initProfile(); initShortcuts(); initTools(); loadHistory(); loadSessions();
 byId('new').addEventListener('click', () => { reset(); byId('prompt').focus(); });
-byId('user-id').addEventListener('change', () => { reset(); loadProfile(); });
+byId('user-id').addEventListener('change', () => { sessionStorage.setItem('skincare-user', value('user-id')); reset(); loadProfile(); });
 byId('composer').addEventListener('submit', event => { event.preventDefault(); send(value('prompt')); });
 
 const acneDialog = byId('acne-dialog');
@@ -144,6 +191,7 @@ byId('acne-form').addEventListener('submit', async event => {
   try {
     const data = await request('/api/acne/analyze', {method:'POST', body:form});
     stopThinking(); message('SkinCare Agent', data.answer); appendSources(data.sources);
+    loadSessions();
     byId('acne-form').reset();
   } catch (error) { stopThinking(); message('请求未完成', error.message, false, true); }
   finally { pending = false; byId('composer').querySelector('.send').disabled = false; byId('new').disabled = false; }

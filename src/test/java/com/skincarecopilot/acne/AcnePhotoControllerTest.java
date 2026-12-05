@@ -16,6 +16,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class AcnePhotoControllerTest {
     @Autowired MockMvc mvc;
     @MockitoBean AcnePhotoService service;
+    @MockitoBean com.skincarecopilot.chat.ConversationStore conversations;
     @Test void statusDoesNotRevealConfigurationSecrets() throws Exception {
         when(service.configured()).thenReturn(false);
         mvc.perform(get("/api/acne/status")).andExpect(status().isOk())

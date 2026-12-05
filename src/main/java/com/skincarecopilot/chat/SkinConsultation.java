@@ -12,6 +12,10 @@ public class SkinConsultation {
                 String duration, String reaction, String heat, Slot awaiting, State state) { }
     record Result(String answer, List<String> quickReplies, String retrievalQuery, State state) { }
     private final ConcurrentHashMap<ConversationId, Step> sessions = new ConcurrentHashMap<>();
+    Step snapshot(ConversationId id) { return sessions.get(id); }
+    void restore(ConversationId id, Step step) {
+        if (step == null) sessions.remove(id); else sessions.put(id, step);
+    }
     private static final Pattern AREA = Pattern.compile("脸颊|面颊|两颊|双颊|鼻翼|鼻子|额头|下巴|眼周|嘴周|口周|全脸|脖子|颈部|身体");
     private static final Pattern ASSOCIATED = Pattern.compile("刺痛|瘙痒|发痒|灼热|脱屑|起皮|紧绷|疼痛");
 

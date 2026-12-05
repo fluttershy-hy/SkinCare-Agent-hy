@@ -32,8 +32,10 @@ public class ChatController {
     private final MealPlanService meals;
     private final OfficialIngredientService officialIngredients;
     private final OfficialProductCatalog officialCatalog;
+    private final ConversationStore conversations;
     // 产品追问沿用当前用户和会话里的产品名；不能让模型凭聊天记忆猜测是否需要联网。
     private final ConcurrentHashMap<ConversationId, RecentProduct> recentProducts = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<ConversationId, Object> conversationLocks = new ConcurrentHashMap<>();
     private static final Pattern POSSIBLE_PRODUCT_REACTION = Pattern.compile(
             "(?:可能|怀疑).{0,12}对(.{2,80}?)(?:过敏|不耐受|有反应)");
     private static final Pattern PRODUCT_FOLLOW_UP = Pattern.compile(
@@ -43,7 +45,7 @@ public class ChatController {
     public ChatController(ChatService chatService, ProductSearchService productSearch,
                           ProductIngredientStore savedProducts, IngredientService ingredients,
                           MealPlanService meals, OfficialIngredientService officialIngredients,
-                          OfficialProductCatalog officialCatalog) {
+                          OfficialProductCatalog officialCatalog, ConversationStore conversations) {
         this.chatService = chatService;
         this.productSearch = productSearch;
         this.savedProducts = savedProducts;
@@ -51,10 +53,36 @@ public class ChatController {
         this.meals = meals;
         this.officialIngredients = officialIngredients;
         this.officialCatalog = officialCatalog;
+        this.conversations = conversations;
     }
 
     @PostMapping
     public ResponseEntity<ChatResponse> chat(@RequestBody ChatRequest request) {
+        if (request == null || request.userId() == null || request.sessionId() == null
+                || !request.userId().matches("[A-Za-z0-9_-]{1,40}") || !request.sessionId().matches("[A-Za-z0-9_-]{1,64}")) return process(request);
+        var id = new ConversationId(request.userId(), request.sessionId());
+        synchronized (conversationLocks.computeIfAbsent(id, ignored -> new Object())) {
+            // 每次从已提交的进度恢复；失败请求不会把未提交的中间状态带到下一轮。
+            chatService.restore(id, conversations.state(id.userId(), id.sessionId()));
+            ResponseEntity<ChatResponse> result = process(request);
+            if (result.getStatusCode().is2xxSuccessful() && result.getBody() != null)
+                conversations.saveChat(id.userId(), id.sessionId(), request.message(), result.getBody(), chatService.snapshot(id));
+            return result;
+        }
+    }
+
+    @org.springframework.web.bind.annotation.GetMapping("/sessions")
+    public List<ConversationStore.Session> sessions(@org.springframework.web.bind.annotation.RequestParam String userId) {
+        return conversations.sessions(userId);
+    }
+
+    @org.springframework.web.bind.annotation.GetMapping("/history")
+    public List<ConversationStore.Turn> history(@org.springframework.web.bind.annotation.RequestParam String userId,
+                                                 @org.springframework.web.bind.annotation.RequestParam String sessionId) {
+        return conversations.find(userId, sessionId);
+    }
+
+    private ResponseEntity<ChatResponse> process(ChatRequest request) {
         if (request == null || request.message() == null || request.message().isBlank()) {
             return ResponseEntity.badRequest().body(new ChatResponse("消息不能为空"));
         }

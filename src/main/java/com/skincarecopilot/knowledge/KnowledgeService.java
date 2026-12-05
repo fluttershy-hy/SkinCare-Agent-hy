@@ -27,7 +27,7 @@ public class KnowledgeService {
     private final List<KnowledgeChunk> curatedChunks;
 
     @Autowired
-    public KnowledgeService(ObjectMapper json,
+    public KnowledgeService(ObjectMapper json, org.springframework.jdbc.core.JdbcTemplate jdbc,
             @org.springframework.beans.factory.annotation.Value("${SKINCARE_BOOK_TEXT_DIR:data/book-text}") String bookTextDir,
             @org.springframework.beans.factory.annotation.Value("${SKINCARE_BOOK_VECTOR_DIR:data/book-vectors}") String bookVectorDir,
             @org.springframework.beans.factory.annotation.Value("${SKINCARE_RERANK_MODEL:}") String rerankModel,
@@ -35,7 +35,7 @@ public class KnowledgeService {
             @org.springframework.beans.factory.annotation.Value("${SKINCARE_RERANK_AUTO:true}") boolean rerankAuto) throws IOException {
         this(loadEntries(json), new BgeSmallZhV15QuantizedEmbeddingModel(Runnable::run),
                 new BookPageSearch(java.nio.file.Path.of(bookTextDir)),
-                new BookVectorIndex(java.nio.file.Path.of(bookTextDir), java.nio.file.Path.of(bookVectorDir)),
+                new BookVectorIndex(java.nio.file.Path.of(bookTextDir), java.nio.file.Path.of(bookVectorDir), jdbc),
                 rerankModel, rerankTokenizer, rerankAuto);
     }
 

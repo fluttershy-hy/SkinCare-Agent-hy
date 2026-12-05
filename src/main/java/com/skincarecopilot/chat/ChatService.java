@@ -33,6 +33,14 @@ public class ChatService {
     private final SkinConsultation consultation;
     private final ConcurrentHashMap<ConversationId, String> lastGroundedQuestion = new ConcurrentHashMap<>();
 
+    record SessionState(SkinConsultation.Step consultation, String lastGroundedQuestion) { }
+    SessionState snapshot(ConversationId id) { return new SessionState(consultation.snapshot(id), lastGroundedQuestion.get(id)); }
+    void restore(ConversationId id, SessionState state) {
+        consultation.restore(id, state == null ? null : state.consultation());
+        if (state == null || state.lastGroundedQuestion() == null) lastGroundedQuestion.remove(id);
+        else lastGroundedQuestion.put(id, state.lastGroundedQuestion());
+    }
+
     @Autowired
     public ChatService(@Value("${SKINCARE_LLM_API_KEY:}") String apiKey,
                        @Value("${SKINCARE_LLM_BASE_URL:https://api.deepseek.com}") String baseUrl,

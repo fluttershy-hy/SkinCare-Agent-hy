@@ -15,13 +15,15 @@ final class BookVectorIndex {
     static final int SIZE = 220, STEP = 180;
     private final Path texts, vectors;
     private final ObjectMapper json = new ObjectMapper();
+    private final org.springframework.jdbc.core.JdbcTemplate jdbc;
     private volatile List<Indexed> cache = List.of();
     private volatile long refreshedAt;
     record Part(int start, int end, float[] vector) { }
     record Page(String relative, String sha256, List<Part> parts) { }
     record Indexed(KnowledgeChunk chunk, float[] vector, String collection) { }
 
-    BookVectorIndex(Path texts, Path vectors) { this.texts = texts; this.vectors = vectors; }
+    BookVectorIndex(Path texts, Path vectors) { this(texts, vectors, null); }
+    BookVectorIndex(Path texts, Path vectors, org.springframework.jdbc.core.JdbcTemplate jdbc) { this.texts = texts; this.vectors = vectors; this.jdbc = jdbc; }
     static String hash(String text) throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)));
     }
@@ -61,9 +63,38 @@ final class BookVectorIndex {
 
     private synchronized List<Indexed> load() {
         if (System.currentTimeMillis() - refreshedAt < 30000) return cache;
-        if (!Files.isDirectory(vectors)) return List.of();
         var result = new ArrayList<Indexed>();
-        try (Stream<Path> stream = Files.walk(vectors)) {
+        try {
+          if (jdbc != null && Files.isDirectory(vectors)) {
+            // 将已生成的每页文字与向量一起入库；哈希相同的页面无需重复写入。
+            var existing = new HashMap<String, String>();
+            jdbc.query("SELECT relative_path, text_sha256 FROM book_page_index", rs -> { existing.put(rs.getString(1), rs.getString(2)); });
+            try (Stream<Path> stream = Files.walk(vectors)) {
+              for (Path p : stream.filter(x -> x.toString().endsWith(".txt.json")).sorted().toList()) {
+                Page page = json.readValue(p.toFile(), Page.class);
+                Path source = texts.resolve(page.relative()).normalize();
+                if (!source.startsWith(texts.normalize()) || !Files.isRegularFile(source)) continue;
+                String text = normalized(source);
+                if (!hash(text).equals(page.sha256()) || page.sha256().equals(existing.get(page.relative()))) continue;
+                jdbc.update("MERGE INTO book_page_index(relative_path, text_sha256, page_text, vector_json) KEY(relative_path) VALUES (?, ?, ?, ?)", page.relative(), page.sha256(), text, Files.readString(p));
+              }
+            }
+          }
+          if (jdbc != null) {
+            jdbc.query("SELECT relative_path, page_text, vector_json FROM book_page_index", rs -> {
+              try {
+                String relative = rs.getString(1), text = rs.getString(2);
+                Page page = json.readValue(rs.getString(3), Page.class);
+                Path source = texts.resolve(relative).normalize();
+                if (!source.startsWith(texts.normalize())) return;
+                for (Part part : page.parts()) {
+                  if (part.start() < 0 || part.end() > text.length() || part.end() <= part.start() || part.vector().length != 512) continue;
+                  var chunk = BookPageSearch.chunk(texts, source, text, part.start(), part.end());
+                  result.add(new Indexed(chunk, part.vector(), texts.relativize(source).getName(0).toString()));
+                }
+              } catch (Exception e) { throw new IllegalStateException("读取书籍索引失败", e); }
+            });
+          } else if (Files.isDirectory(vectors)) try (Stream<Path> stream = Files.walk(vectors)) {
             for (Path p : stream.filter(x -> x.toString().endsWith(".txt.json")).sorted().toList()) {
                 try {
                     Page page = json.readValue(p.toFile(), Page.class);
@@ -78,8 +109,9 @@ final class BookVectorIndex {
                     }
                 } catch (Exception ignored) { }
             }
-            cache = List.copyOf(result); refreshedAt = System.currentTimeMillis();
-        } catch (IOException ignored) { }
+          }
+          cache = List.copyOf(result); refreshedAt = System.currentTimeMillis();
+        } catch (Exception e) { throw new IllegalStateException("书籍索引导入或读取失败", e); }
         return cache;
     }
     List<KnowledgeChunk> chunks() { return load().stream().map(Indexed::chunk).toList(); }
