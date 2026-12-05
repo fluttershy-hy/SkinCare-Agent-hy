@@ -130,7 +130,7 @@ public class ChatController {
                     var answer = result.getBody();
                     if (answer != null && result.getStatusCode().is2xxSuccessful())
                         return ResponseEntity.ok(new ChatResponse("我重新查询了“" + previousProduct.name()
-                                + "”的产品页面。\n" + answer.answer(), answer.route(), answer.sources()));
+                                + "”的产品页面。\n" + answer.answer(), answer.route(), answer.sources(), answer.quickReplies(), answer.productCandidate()));
                     return result;
                 }
                 return productAnswer(request, previousProduct.name());
@@ -166,7 +166,8 @@ public class ChatController {
             var sources = analysis.sources().stream()
                     .map(s -> new ChatResponse.Source(s.url(), s.publisher(), s.title(), s.section(),
                             s.url(), s.verifiedOn(), "")).toList();
-            return ResponseEntity.ok(new ChatResponse("根据你此前确认并保存的包装成分表：\n"
+            String savedLabel = "用户确认的包装成分表".equals(product.sourceLabel()) ? "保存的包装成分表" : "保存的网页候选成分表";
+            return ResponseEntity.ok(new ChatResponse("根据你此前" + savedLabel + "：\n"
                     + analysis.answer(), ChatRoute.PRODUCT_SEARCH, sources));
         }
         var known = officialCatalog.find(productName);
@@ -232,7 +233,8 @@ public class ChatController {
                 + "\n\n核对说明：本次参考了网页候选中的 " + official.ingredients().size()
                 + " 项成分（查阅于 " + official.checkedOn()
                 + "）；请以手中包装为准，SKU 不代表配方修订版本。",
-                ChatRoute.PRODUCT_SEARCH, List.copyOf(sources)));
+                ChatRoute.PRODUCT_SEARCH, List.copyOf(sources), List.of(),
+                new ChatResponse.ProductCandidate(official.productName(), official.ingredients(), official.sourceUrl(), official.market(), official.version())));
     }
 
     @ExceptionHandler(ModelNotConfiguredException.class)

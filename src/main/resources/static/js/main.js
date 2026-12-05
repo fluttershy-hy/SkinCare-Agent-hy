@@ -1,16 +1,14 @@
 import {post, request} from './api.js';
+import {initAuth} from './auth.js';
 import {startThinking, stopThinking} from './animation.js';
 import {initProfile, currentProfile, loadProfile} from './profile.js';
 import {initTheme} from './theme.js';
 import {initTools} from './tools.js';
 const byId = id => document.getElementById(id);
 const value = id => byId(id).value.trim();
-const savedUser = sessionStorage.getItem('skincare-user');
-if (savedUser) byId('user-id').value = savedUser;
 let sessionId = sessionStorage.getItem('skincare-session') || crypto.randomUUID();
-sessionStorage.setItem('skincare-session', sessionId);
-sessionStorage.setItem('skincare-user', value('user-id'));
 let pending = false;
+let awaitingProductCorrection = false;
 let viewVersion = 0;
 const sessionHeading = document.createElement('div'); sessionHeading.className = 'nav-title'; sessionHeading.textContent = '历史会话';
 const sessionList = document.createElement('nav'); sessionList.className = 'history'; sessionList.setAttribute('aria-label', '历史会话');
@@ -24,6 +22,7 @@ function updateSession() { byId('session-status').textContent = `本次会话：
 function reset() {
   if (pending) return;
   viewVersion++;
+  awaitingProductCorrection = false;
   sessionId = crypto.randomUUID(); updateSession();
   sessionStorage.setItem('skincare-session', sessionId);
   byId('messages').replaceChildren(); byId('messages').hidden = true;
@@ -72,6 +71,35 @@ function appendSources(sources = []) {
   }
   panel.append(list); byId('messages').append(panel); scroll();
 }
+function confirmProduct(candidate) {
+  if (!candidate?.ingredients?.length) return;
+  const userId = value('user-id');
+  const dialog = document.createElement('dialog');
+  const title = document.createElement('h2'); title.textContent = '这是你要找的产品吗？';
+  const description = document.createElement('p'); description.textContent = `${candidate.name} · ${candidate.market || '市场未注明'} · ${candidate.version || '版本未注明'}`;
+  const link = document.createElement('a');
+  try { const url = new URL(candidate.sourceUrl); if (url.protocol === 'https:') { link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; } } catch { /* 不生成来源链接 */ }
+  link.textContent = '查看成分来源';
+  const ingredients = document.createElement('p'); ingredients.textContent = candidate.ingredients.join('、');
+  const note = document.createElement('p'); note.textContent = '确认产品后将保存这份网页成分表，建议与包装核对。';
+  const status = document.createElement('p'); status.setAttribute('role', 'status');
+  const yes = document.createElement('button'); yes.type = 'button'; yes.textContent = '是，保存';
+  const no = document.createElement('button'); no.type = 'button'; no.textContent = '不是，重新查找';
+  yes.addEventListener('click', async () => {
+    yes.disabled = true;
+    try {
+      await post(`/api/products/saved/${encodeURIComponent(userId)}`, {name:candidate.name, ingredients:candidate.ingredients.join('、'), sourceUrl:candidate.sourceUrl, confirmed:true});
+      dialog.close(); message('提示', '已保存这份网页候选成分表。');
+    } catch (error) { status.textContent = error.message; yes.disabled = false; }
+  });
+  no.addEventListener('click', () => {
+    dialog.close(); awaitingProductCorrection = true;
+    message('提示', '请直接输入包装上的完整产品名；也可以在下方“产品成分与提问背景”中补充市场和版本，我会重新查找。');
+    byId('prompt').focus();
+  });
+  dialog.addEventListener('close', () => dialog.remove());
+  dialog.append(title, description, link, ingredients, note, status, yes, no); document.body.append(dialog); dialog.showModal();
+}
 function context() {
   const allergies = value('ingredient-allergies').split(/[,，、]/).map(s => s.trim()).filter(Boolean);
   const sensitive = value('sensitive') === 'yes' ? true : value('sensitive') === 'no' ? false : null;
@@ -83,7 +111,8 @@ async function send(input) {
   const text = input.trim(); if (!text || pending) return;
   if (!value('user-id')) { message('提示', '请先填写左侧用户 ID。', false, true); return; }
   const productA = value('product-a'), productB = value('product-b');
-  if (productB && !productA) { message('提示', '请先填写产品 A 的成分表。', false, true); return; }
+  const retryProduct = awaitingProductCorrection;
+  if (!retryProduct && productB && !productA) { message('提示', '请先填写产品 A 的成分表。', false, true); return; }
   document.querySelectorAll('.quick-replies').forEach(group => group.remove());
   message('你', text, true);
   byId('prompt').value = '';
@@ -92,7 +121,7 @@ async function send(input) {
   try {
     const common = context();
     let data;
-    if (productA) {
+    if (productA && !retryProduct) {
       // 成分表存在时沿用项目的 Java 确定性过敏匹配和成分分析接口。
       data = await post(`/api/ingredients/analyze?sessionId=${encodeURIComponent(sessionId)}`, {...common,
         first: {name: value('product-a-name') || '产品 A', ingredients: productA},
@@ -101,12 +130,15 @@ async function send(input) {
         productIngredientsConfirmed: byId('ingredients-confirmed').checked});
     } else {
       data = await post('/api/chat', {...common, sessionId, message: text,
-        productName: value('product-a-name') || null});
+        productName: retryProduct ? text : value('product-a-name') || null,
+        productMarket: value('product-market'), productVersion: value('product-version')});
     }
+    awaitingProductCorrection = false;
     stopThinking();
     message('SkinCare Agent', data.answer);
     appendSources(data.sources);
     appendQuickReplies(data.quickReplies);
+    confirmProduct(data.productCandidate);
     loadSessions();
     if (data.assessment?.decision === 'AVOID_CONFIRMED_MATCH' && !data.answer?.includes('过敏')) {
       message('已确认过敏成分提示', data.assessment.reason);
@@ -157,15 +189,29 @@ async function loadHistory() {
     if (version !== viewVersion) return;
     for (const turn of turns) {
       message('你', turn.question, true);
+      if (turn.hasPhoto) {
+        const img = document.createElement('img');
+        img.alt = '本次上传的皮肤照片'; img.className = 'history-photo';
+        img.src = `/api/acne/photo/${turn.id}?${new URLSearchParams({userId: value('user-id'), sessionId})}`;
+        byId('messages').append(img);
+      }
       message('SkinCare Agent', turn.response.answer);
       appendSources(turn.response.sources);
     }
     if (turns.length) appendQuickReplies(turns.at(-1).response.quickReplies);
   } catch (error) { if (version === viewVersion) message('提示', `读取历史记录失败：${error.message}`, false, true); }
 }
-updateSession(); initTheme(); initProfile(); initShortcuts(); initTools(); loadHistory(); loadSessions();
+initTheme(); initShortcuts();
+byId('user-id').readOnly = true;
+const logout = document.createElement('button'); logout.type = 'button'; logout.textContent = '退出登录'; logout.className = 'new';
+byId('session-status').after(logout);
+logout.addEventListener('click', async () => { try { await post('/api/auth/logout', {}); sessionStorage.removeItem('skincare-user'); sessionStorage.removeItem('skincare-session'); location.reload(); } catch (error) { alert(error.message); } });
+initAuth(async userId => {
+  if (sessionStorage.getItem('skincare-user') !== userId) sessionId = crypto.randomUUID();
+  byId('user-id').value = userId; sessionStorage.setItem('skincare-user', userId); sessionStorage.setItem('skincare-session', sessionId);
+  updateSession(); initProfile(); initTools(); await Promise.all([loadHistory(), loadSessions()]);
+}).catch(error => { message('登录不可用', error.message, false, true); });
 byId('new').addEventListener('click', () => { reset(); byId('prompt').focus(); });
-byId('user-id').addEventListener('change', () => { sessionStorage.setItem('skincare-user', value('user-id')); reset(); loadProfile(); });
 byId('composer').addEventListener('submit', event => { event.preventDefault(); send(value('prompt')); });
 
 const acneDialog = byId('acne-dialog');
@@ -187,6 +233,9 @@ byId('acne-form').addEventListener('submit', async event => {
   const form = new FormData(); form.append('image', file); form.append('userId', value('user-id')); form.append('sessionId', sessionId);
   form.append('question', value('acne-question'));
   acneDialog.close(); message('你', value('acne-question') || '请帮我看看照片中的痘痘表现。', true);
+  const preview = document.createElement('img'); preview.className = 'history-photo'; preview.alt = '上传的皮肤照片';
+  const previewUrl = URL.createObjectURL(file); preview.onload = () => URL.revokeObjectURL(previewUrl); preview.src = previewUrl;
+  byId('messages').append(preview);
   pending = true; byId('composer').querySelector('.send').disabled = true; byId('new').disabled = true; startThinking();
   try {
     const data = await request('/api/acne/analyze', {method:'POST', body:form});
@@ -194,5 +243,5 @@ byId('acne-form').addEventListener('submit', async event => {
     loadSessions();
     byId('acne-form').reset();
   } catch (error) { stopThinking(); message('请求未完成', error.message, false, true); }
-  finally { pending = false; byId('composer').querySelector('.send').disabled = false; byId('new').disabled = false; }
+  finally { pending = false; byId('composer').querySelector('.send').disabled = false; byId('new').disabled = false; loadSessions(); }
 });

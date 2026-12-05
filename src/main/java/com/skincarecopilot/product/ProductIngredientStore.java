@@ -16,30 +16,39 @@ public class ProductIngredientStore {
     public ProductIngredientStore(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     public void saveUserConfirmed(String userId, String productName, String ingredients) {
+        save(userId, productName, ingredients, "用户确认的包装成分表", null);
+    }
+
+    public void saveWebCandidate(String userId, String productName, String ingredients, String url) {
+        if (url == null || !url.matches("https://[^\\s]{1,2040}")) throw new IllegalArgumentException("来源链接无效");
+        save(userId, productName, ingredients, "用户确认的网页候选", url);
+    }
+
+    private void save(String userId, String productName, String ingredients, String label, String url) {
         ProfileService.validateUserId(userId);
         String key = key(productName);
         if (key.isBlank() || key.length() > 120 || ingredients == null || ingredients.isBlank()
                 || ingredients.length() > 6000) throw new IllegalArgumentException("产品名或成分表无效");
         jdbc.update("MERGE INTO user_product_ingredients "
-                        + "(user_id, product_key, product_name, ingredients_text, source_label) "
-                        + "KEY(user_id, product_key) VALUES (?, ?, ?, ?, ?)",
-                userId, key, productName.strip(), ingredients.strip(), "用户确认的包装成分表");
+                        + "(user_id, product_key, product_name, ingredients_text, source_label, source_url) "
+                        + "KEY(user_id, product_key) VALUES (?, ?, ?, ?, ?, ?)",
+                userId, key, productName.strip(), ingredients.strip(), label, url);
     }
 
     public Optional<SavedProduct> find(String userId, String productName) {
         ProfileService.validateUserId(userId);
-        List<SavedProduct> found = jdbc.query("SELECT product_name, ingredients_text, source_label "
+        List<SavedProduct> found = jdbc.query("SELECT product_name, ingredients_text, source_label, source_url "
                         + "FROM user_product_ingredients WHERE user_id = ? AND product_key = ?",
-                (row, index) -> new SavedProduct(row.getString(1), row.getString(2), row.getString(3)),
+                (row, index) -> new SavedProduct(row.getString(1), row.getString(2), row.getString(3), row.getString(4)),
                 userId, key(productName));
         return found.stream().findFirst();
     }
 
     public List<SavedProduct> list(String userId) {
         ProfileService.validateUserId(userId);
-        return jdbc.query("SELECT product_name, ingredients_text, source_label "
+        return jdbc.query("SELECT product_name, ingredients_text, source_label, source_url "
                         + "FROM user_product_ingredients WHERE user_id = ? ORDER BY saved_at DESC, product_name",
-                (row, index) -> new SavedProduct(row.getString(1), row.getString(2), row.getString(3)), userId);
+                (row, index) -> new SavedProduct(row.getString(1), row.getString(2), row.getString(3), row.getString(4)), userId);
     }
 
     public boolean delete(String userId, String productName) {
@@ -55,5 +64,5 @@ public class ProductIngredientStore {
                 .replaceAll("\\s+", "").toUpperCase(Locale.ROOT);
     }
 
-    public record SavedProduct(String name, String ingredients, String sourceLabel) {}
+    public record SavedProduct(String name, String ingredients, String sourceLabel, String sourceUrl) {}
 }

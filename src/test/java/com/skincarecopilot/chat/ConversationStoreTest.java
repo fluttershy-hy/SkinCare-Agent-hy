@@ -10,6 +10,21 @@ import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ConversationStoreTest {
+    @Test void savesPhotoAndRestoresOnlyForItsOwnerAndSession() {
+        var db = new JdbcDataSource(); db.setURL("jdbc:h2:mem:photo-store-test;DB_CLOSE_DELAY=-1");
+        new ResourceDatabasePopulator(new ClassPathResource("schema.sql")).execute(db);
+        var store = new ConversationStore(new JdbcTemplate(db), new ObjectMapper());
+        byte[] image = {(byte) 0xff, (byte) 0xd8, 1, 2};
+        long id = store.savePhoto("user-a", "session-a", "看看照片", new ChatResponse("分析中"), image);
+        store.updatePhotoResponse("user-a", "session-a", id, new ChatResponse("分析完成"));
+        var reopened = new ConversationStore(new JdbcTemplate(db), new ObjectMapper());
+        assertArrayEquals(image, reopened.photo("user-a", "session-a", id).orElseThrow().bytes());
+        assertEquals("image/jpeg", reopened.photo("user-a", "session-a", id).orElseThrow().mediaType());
+        assertTrue(reopened.photo("user-b", "session-a", id).isEmpty());
+        assertTrue(reopened.photo("user-a", "session-b", id).isEmpty());
+        assertTrue(reopened.find("user-a", "session-a").get(0).hasPhoto());
+        assertEquals("分析完成", reopened.find("user-a", "session-a").get(0).response().answer());
+    }
     @Test void keepsAnswersAndSourcesAcrossStoreInstancesAndIsolatesConversations() {
         var db = new JdbcDataSource(); db.setURL("jdbc:h2:mem:turn-test;DB_CLOSE_DELAY=-1");
         new ResourceDatabasePopulator(new ClassPathResource("schema.sql")).execute(db);

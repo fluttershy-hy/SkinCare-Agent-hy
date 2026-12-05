@@ -12,8 +12,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {"SKINCARE_RERANK_AUTO=false", "SKINCARE_RERANK_MODEL=", "SKINCARE_RERANK_TOKENIZER=", "spring.datasource.url=jdbc:h2:mem:profile-test;DB_CLOSE_DELAY=-1"})
-@AutoConfigureMockMvc
+@AutoConfigureMockMvc(addFilters = false)
 class ProfileControllerTest {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean com.skincarecopilot.auth.Identity identity;
     @Autowired
     private MockMvc mvc;
 

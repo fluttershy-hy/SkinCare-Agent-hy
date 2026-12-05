@@ -23,6 +23,13 @@ public class SavedProductController {
     public List<ProductIngredientStore.SavedProduct> list(@PathVariable String userId) {
         return store.list(userId);
     }
+    @org.springframework.web.bind.annotation.PostMapping("/{userId}")
+    public ResponseEntity<Void> saveCandidate(@PathVariable String userId, @org.springframework.web.bind.annotation.RequestBody Candidate candidate) {
+        if (candidate == null || !candidate.confirmed()) throw new IllegalArgumentException("请先确认产品后再保存");
+        store.saveWebCandidate(userId, candidate.name(), candidate.ingredients(), candidate.sourceUrl());
+        return ResponseEntity.noContent().build();
+    }
+    public record Candidate(String name, String ingredients, String sourceUrl, boolean confirmed) { }
 
     @DeleteMapping("/{userId}")
     public ResponseEntity<Void> delete(@PathVariable String userId, @RequestParam String productName) {

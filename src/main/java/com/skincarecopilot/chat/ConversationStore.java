@@ -24,11 +24,38 @@ public class ConversationStore {
 
     public List<Turn> find(String userId, String sessionId) {
         validate(userId, sessionId);
-        return jdbc.query("SELECT kind, question, response_json, created_at FROM conversation_turn WHERE user_id=? AND session_id=? ORDER BY id",
+        return jdbc.query("SELECT id, kind, question, response_json, created_at, EXISTS(SELECT 1 FROM conversation_photo p WHERE p.turn_id=conversation_turn.id) AS has_photo FROM conversation_turn WHERE user_id=? AND session_id=? ORDER BY id",
                 (rs, row) -> {
-                    try { return new Turn(rs.getString(1), rs.getString(2), json.readValue(rs.getString(3), ChatResponse.class), rs.getTimestamp(4).toInstant().toString()); }
+                    try { return new Turn(rs.getLong("id"), rs.getString("kind"), rs.getString("question"), json.readValue(rs.getString("response_json"), ChatResponse.class), rs.getTimestamp("created_at").toInstant().toString(), rs.getBoolean("has_photo")); }
                     catch (JsonProcessingException e) { throw new IllegalStateException("无法读取对话记录", e); }
                 }, userId, sessionId);
+    }
+    @org.springframework.transaction.annotation.Transactional
+    public long savePhoto(String userId, String sessionId, String question, ChatResponse response, byte[] image) {
+        validate(userId, sessionId);
+        try {
+            String responseJson = json.writeValueAsString(response);
+            var keys = new org.springframework.jdbc.support.GeneratedKeyHolder();
+            jdbc.update(connection -> {
+                var ps = connection.prepareStatement("INSERT INTO conversation_turn(user_id,session_id,kind,question,response_json) VALUES (?,?,'photo',?,?)", new String[]{"id"});
+                ps.setString(1,userId); ps.setString(2,sessionId); ps.setString(3,question); ps.setString(4,responseJson);
+                return ps;
+            }, keys);
+            String mediaType = image.length > 2 && (image[0] & 255) == 0xff && (image[1] & 255) == 0xd8 ? "image/jpeg" : "image/png";
+            jdbc.update("INSERT INTO conversation_photo(turn_id,image_bytes,media_type) VALUES (?,?,?)", keys.getKey().longValue(), image, mediaType);
+            return keys.getKey().longValue();
+        } catch (JsonProcessingException e) { throw new IllegalStateException("无法保存图片分析", e); }
+    }
+    public void updatePhotoResponse(String userId, String sessionId, long turnId, ChatResponse response) {
+        validate(userId, sessionId);
+        try {
+            jdbc.update("UPDATE conversation_turn SET response_json=? WHERE user_id=? AND session_id=? AND id=? AND kind='photo'", json.writeValueAsString(response), userId, sessionId, turnId);
+        } catch (JsonProcessingException e) { throw new IllegalStateException("无法保存图片分析结果", e); }
+    }
+    public java.util.Optional<Photo> photo(String userId, String sessionId, long turnId) {
+        validate(userId, sessionId);
+        var rows = jdbc.query("SELECT p.image_bytes,p.media_type FROM conversation_photo p JOIN conversation_turn t ON p.turn_id=t.id WHERE t.user_id=? AND t.session_id=? AND t.id=?", (rs, row) -> new Photo(rs.getBytes(1),rs.getString(2)), userId, sessionId, turnId);
+        return rows.stream().findFirst();
     }
     @org.springframework.transaction.annotation.Transactional
     public void saveChat(String userId, String sessionId, String question, ChatResponse response, ChatService.SessionState state) {
@@ -59,6 +86,7 @@ public class ConversationStore {
         ProfileService.validateUserId(userId);
         if (sessionId == null || !sessionId.matches("[A-Za-z0-9_-]{1,64}")) throw new IllegalArgumentException("会话 ID 无效");
     }
-    public record Turn(String kind, String question, ChatResponse response, String createdAt) { }
+    public record Turn(long id, String kind, String question, ChatResponse response, String createdAt, boolean hasPhoto) { }
+    public record Photo(byte[] bytes, String mediaType) { }
     public record Session(String sessionId, String title, long lastId) { }
 }

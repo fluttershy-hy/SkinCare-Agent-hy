@@ -13,8 +13,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = {"SKINCARE_RERANK_AUTO=false", "SKINCARE_RERANK_MODEL=", "SKINCARE_RERANK_TOKENIZER=", "SKINCARE_LLM_API_KEY=", "SKINCARE_SEARCH_API_KEY=",
         "spring.datasource.url=jdbc:h2:mem:chat-test;DB_CLOSE_DELAY=-1"})
-@AutoConfigureMockMvc
+@AutoConfigureMockMvc(addFilters = false)
 class ChatControllerTest {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean com.skincarecopilot.auth.Identity identity;
     @Autowired
     private MockMvc mvc;
     @Autowired
