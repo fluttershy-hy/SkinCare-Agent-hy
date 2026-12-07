@@ -4,6 +4,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skincarecopilot.profile.ProfileService;
 import java.util.List;
+import java.util.Optional;
+import com.skincarecopilot.product.ProductQuestionDetector;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
@@ -15,10 +17,14 @@ public class ConversationStore {
     public ConversationStore(JdbcTemplate jdbc, ObjectMapper json) { this.jdbc = jdbc; this.json = json; }
 
     public void save(String userId, String sessionId, String kind, String question, ChatResponse response) {
+        save(userId, sessionId, kind, question, response, null);
+    }
+
+    private void save(String userId, String sessionId, String kind, String question, ChatResponse response, String productName) {
         validate(userId, sessionId);
         try {
-            jdbc.update("INSERT INTO conversation_turn(user_id, session_id, kind, question, response_json) VALUES (?, ?, ?, ?, ?)",
-                    userId, sessionId, kind, question, json.writeValueAsString(response));
+            jdbc.update("INSERT INTO conversation_turn(user_id, session_id, kind, question, response_json, product_name) VALUES (?, ?, ?, ?, ?, ?)",
+                    userId, sessionId, kind, question, json.writeValueAsString(response), productName);
         } catch (JsonProcessingException e) { throw new IllegalStateException("无法保存对话记录", e); }
     }
 
@@ -58,12 +64,31 @@ public class ConversationStore {
         return rows.stream().findFirst();
     }
     @org.springframework.transaction.annotation.Transactional
-    public void saveChat(String userId, String sessionId, String question, ChatResponse response, ChatService.SessionState state) {
-        save(userId, sessionId, "chat", question, response);
+    public void saveChat(String userId, String sessionId, String question, ChatResponse response, ChatService.SessionState state, String productName) {
+        save(userId, sessionId, "chat", question, response, response.route() == ChatRoute.PRODUCT_SEARCH && productName != null ? productName.strip() : null);
         try {
             jdbc.update("MERGE INTO consultation_state(user_id, session_id, state_json) KEY(user_id, session_id) VALUES (?, ?, ?)",
                     userId, sessionId, json.writeValueAsString(state));
         } catch (JsonProcessingException e) { throw new IllegalStateException("无法保存咨询进度", e); }
+    }
+    record ProductContext(String name, String question) {}
+
+    Optional<ProductContext> recentProduct(String userId, String sessionId) {
+        validate(userId, sessionId);
+        return jdbc.query("SELECT product_name, question FROM conversation_turn WHERE user_id=? AND session_id=? AND kind='chat' ORDER BY id DESC",
+                rs -> {
+                    while (rs.next()) {
+                        String name = rs.getString("product_name");
+                        String question = rs.getString("question");
+                        if (name != null && !name.isBlank()) return Optional.of(new ProductContext(name.strip(), question));
+                        // 兼容旧版没有单独保存产品名的历史对话。
+                        var reaction = ProductQuestionDetector.reactionProduct(question);
+                        if (reaction.isPresent()) return reaction.filter(n -> n.length() >= 6).map(n -> new ProductContext(n, question));
+                        var parsed = ProductQuestionDetector.exactProductName(question);
+                        if (parsed.isPresent()) return Optional.of(new ProductContext(parsed.get(), question));
+                    }
+                    return Optional.<ProductContext>empty();
+                }, userId, sessionId);
     }
     ChatService.SessionState state(String userId, String sessionId) {
         validate(userId, sessionId);

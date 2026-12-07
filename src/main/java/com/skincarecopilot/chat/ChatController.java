@@ -18,8 +18,6 @@ import com.skincarecopilot.ingredient.IngredientService;
 import com.skincarecopilot.meal.MealPlanService;
 import java.io.IOException;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.concurrent.ConcurrentHashMap;
 
 @RestController
@@ -33,14 +31,7 @@ public class ChatController {
     private final OfficialIngredientService officialIngredients;
     private final OfficialProductCatalog officialCatalog;
     private final ConversationStore conversations;
-    // 产品追问沿用当前用户和会话里的产品名；不能让模型凭聊天记忆猜测是否需要联网。
-    private final ConcurrentHashMap<ConversationId, RecentProduct> recentProducts = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<ConversationId, Object> conversationLocks = new ConcurrentHashMap<>();
-    private static final Pattern POSSIBLE_PRODUCT_REACTION = Pattern.compile(
-            "(?:可能|怀疑).{0,12}对(.{2,80}?)(?:过敏|不耐受|有反应)");
-    private static final Pattern PRODUCT_FOLLOW_UP = Pattern.compile(
-            "(?:这款|这个|该)(?:产品|面膜|面霜|乳液|精华)|(?:为什么|怎么)(?:没|没有)查到|(?:再|重新)(?:查|搜)|(?:它|这个)(?:的)?(?:成分|配方)");
-    private static final Pattern RETRY_QUERY = Pattern.compile("(?:为什么|怎么)(?:没|没有)查到|(?:再|重新)(?:查|搜)");
 
     public ChatController(ChatService chatService, ProductSearchService productSearch,
                           ProductIngredientStore savedProducts, IngredientService ingredients,
@@ -66,7 +57,7 @@ public class ChatController {
             chatService.restore(id, conversations.state(id.userId(), id.sessionId()));
             ResponseEntity<ChatResponse> result = process(request);
             if (result.getStatusCode().is2xxSuccessful() && result.getBody() != null)
-                conversations.saveChat(id.userId(), id.sessionId(), request.message(), result.getBody(), chatService.snapshot(id));
+                conversations.saveChat(id.userId(), id.sessionId(), request.message(), result.getBody(), chatService.snapshot(id), formProduct(request));
             return result;
         }
     }
@@ -101,67 +92,61 @@ public class ChatController {
         if (UnsupportedMealRequest.matches(request.message())) {
             return ResponseEntity.ok(meals.plan(request.userId(), request.message().strip()));
         }
-        ConversationId conversation = new ConversationId(request.userId(), request.sessionId());
         if (request.productName() != null && !request.productName().isBlank()) {
-            recentProducts.put(conversation, new RecentProduct(request.productName().strip(), request.message()));
-            return productAnswer(request, request.productName().strip());
+            return productAnswer(request, formProduct(request));
         }
-        Matcher product = POSSIBLE_PRODUCT_REACTION.matcher(request.message());
-        if (product.find()) {
-            String productName = product.group(1).strip();
+        var product = ProductQuestionDetector.reactionProduct(request.message());
+        if (product.isPresent()) {
+            String productName = product.get();
             if (productName.length() < 6) {
                 return ResponseEntity.ok(new ChatResponse("请提供包装上的具体产品全名；仅凭品牌名无法确定配方。"
                         + "成分表也不能单独证明你对哪个成分过敏。", ChatRoute.PRODUCT_SEARCH, List.of()));
             }
-            recentProducts.put(conversation, new RecentProduct(productName, request.message()));
             return productAnswer(request, productName);
         }
-        RecentProduct previousProduct = recentProducts.get(conversation);
-        if (PRODUCT_FOLLOW_UP.matcher(request.message()).find()) {
-            if (previousProduct != null) {
-                if (RETRY_QUERY.matcher(request.message()).find()) {
-                    // 重新搜索时沿用原问题，避免模型把“为什么没查到”误当成用户贴了成分表。
-                    ChatRequest retry = new ChatRequest(request.userId(), request.sessionId(),
-                            previousProduct.question(), request.bodyArea(), request.currentState(),
-                            request.sensitive(), request.concern(), previousProduct.name(),
-                            request.confirmedIngredientAllergies(), request.allergiesConfirmed(),
-                            request.productMarket(), request.productVersion());
-                    var result = productAnswer(retry, previousProduct.name());
-                    var answer = result.getBody();
-                    if (answer != null && result.getStatusCode().is2xxSuccessful())
-                        return ResponseEntity.ok(new ChatResponse("我重新查询了“" + previousProduct.name()
-                                + "”的产品页面。\n" + answer.answer(), answer.route(), answer.sources(), answer.quickReplies(), answer.productCandidate()));
-                    return result;
-                }
-                return productAnswer(request, previousProduct.name());
-            }
-            return ResponseEntity.ok(new ChatResponse("我可以联网查找具体产品页面和候选成分表。"
-                    + "请提供产品全名；如果你刚开启了新会话，也请再发一次产品名。"
-                    + "查到的网页成分仍需与你手中包装核对。", ChatRoute.PRODUCT_SEARCH, List.of()));
-        }
         var namedProduct = ProductQuestionDetector.exactProductName(request.message());
-        if (namedProduct.isPresent()) {
-            recentProducts.put(conversation, new RecentProduct(namedProduct.get(), request.message()));
-            return productAnswer(request, namedProduct.get());
+        if (namedProduct.isPresent()) return productAnswer(request, namedProduct.get());
+        boolean followUp = ProductQuestionDetector.isFollowUp(request.message());
+        if (followUp || ProductQuestionDetector.requestsLookup(request.message())) {
+            // 只从当前账户、当前会话的用户输入解析指代，不把模型推荐的名称当作用户选择。
+            if (followUp) {
+                var recent = conversations.recentProduct(request.userId(), request.sessionId());
+                if (recent.isPresent()) {
+                    var productContext = recent.get();
+                    String question = ProductQuestionDetector.isRetry(request.message()) ? productContext.question() : request.message();
+                    return productAnswer(request, productContext.name(), question);
+                }
+            }
+            return ResponseEntity.ok(new ChatResponse("你想查哪一款？请发包装上的品牌和产品全名，我可以帮你查成分表。",
+                    ChatRoute.PRODUCT_SEARCH, List.of()));
         }
         return ResponseEntity.ok(chatService.replyWithSources(
                 request.userId(), request.sessionId(), request.message().trim()));
     }
 
-    private record RecentProduct(String name, String question) {}
+    private String formProduct(ChatRequest request) {
+        if (request.productName() == null || request.productName().isBlank()) return null;
+        if (ProductQuestionDetector.requestsLookup(request.message()))
+            return ProductQuestionDetector.exactProductName(request.message()).orElse(request.productName().strip());
+        return request.productName().strip();
+    }
 
     private ResponseEntity<ChatResponse> productAnswer(ChatRequest request, String productName) {
+        return productAnswer(request, productName, request.message());
+    }
+
+    private ResponseEntity<ChatResponse> productAnswer(ChatRequest request, String productName, String analysisQuestion) {
         if (productName == null || productName.isBlank() || productName.length() > 120
                 || productName.chars().anyMatch(Character::isISOControl)) {
             return ResponseEntity.badRequest().body(new ChatResponse("请提供不超过 120 字的具体产品全名"));
         }
         var saved = savedProducts.find(request.userId(), productName);
-        if (saved.isPresent()) {
+        if (saved.isPresent() && !ProductQuestionDetector.requestsLookup(request.message())) {
             var product = saved.get();
             var analysis = ingredients.analyze(new IngredientRequest(request.userId(),
                     new IngredientRequest.Product(product.name(), product.ingredients()), null,
                     null, request.concern(), request.confirmedIngredientAllergies(),
-                    request.allergiesConfirmed(), request.message(), request.bodyArea(),
+                    request.allergiesConfirmed(), analysisQuestion, request.bodyArea(),
                     request.currentState(), request.sensitive()));
             var sources = analysis.sources().stream()
                     .map(s -> new ChatResponse.Source(s.url(), s.publisher(), s.title(), s.section(),
@@ -175,7 +160,7 @@ public class ChatController {
             var entry = known.get();
             try {
                 var extracted = officialIngredients.extract(entry.identity(), entry.url());
-                if (extracted.isPresent()) return officialAnswer(request, extracted.get(), true);
+                if (extracted.isPresent()) return officialAnswer(request, extracted.get(), true, analysisQuestion);
             } catch (IOException | InterruptedException exception) {
                 if (exception instanceof InterruptedException) Thread.currentThread().interrupt();
             }
@@ -187,39 +172,52 @@ public class ChatController {
             var result = productSearch.search(productName);
             var identity = new OfficialIngredientService.Identity(productName,
                     request.productMarket(), request.productVersion());
+            OfficialIngredientService.OfficialList analysisTable = null;
             for (var page : result.officialPageCandidates()) {
                 try {
-                    var extracted = officialIngredients.extract(identity, page.url());
+                    var extracted = officialIngredients.inspect(identity, page.url());
                     if (extracted.isEmpty()) continue;
-                    return officialAnswer(request, extracted.get(), false);
+                    if (extracted.get().analysisTable()) {
+                        if (analysisTable == null) analysisTable = extracted.get();
+                        continue;
+                    }
+                    return officialAnswer(request, extracted.get(), false, analysisQuestion);
                 } catch (IOException | IllegalArgumentException ignored) {
                     // 页面无法访问或未标注完整成分，继续检查其他候选。
                 }
             }
-            StringBuilder answer = new StringBuilder("你问的是具体产品“").append(productName)
-                    .append("”。本地没有这款产品的已确认成分表；我先查网页候选。\n")
-                    .append(result.note());
-            for (var page : result.officialPageCandidates()) {
-                answer.append("\n网页候选：").append(page.title()).append(" ").append(page.url());
+            if (analysisTable != null) {
+                var source = new ChatResponse.Source("product-analysis-table", "网页候选", productName,
+                        "成分分析表 · 名称列", analysisTable.sourceUrl(), analysisTable.checkedOn(), "");
+                String answer = "查到了。“" + productName + "”的网页分析表列了 " + analysisTable.ingredients().size()
+                        + " 项成分：\n" + String.join("、", analysisTable.ingredients())
+                        + "。\n\n这张表没有标明包装顺序和配方版本，核对手中的包装时可以用它对照名称。";
+                var hits = ingredients.matchListedAllergies(request.userId(), analysisTable.ingredients(),
+                        request.confirmedIngredientAllergies(), request.allergiesConfirmed());
+                if (!hits.isEmpty()) answer = "网页列出的成分中，有与你已确认过敏记录匹配的名称：" + String.join("、", hits) + "。\n\n" + answer;
+                return ResponseEntity.ok(new ChatResponse(answer, ChatRoute.PRODUCT_SEARCH, List.of(source)));
             }
-            answer.append("\n搜索摘要不是完整 INCI。请粘贴包装成分表，再结合使用部位和当前状态讨论；"
-                    + "不能仅凭产品名判断面部或身体是否适合。 ");
-            return ResponseEntity.ok(new ChatResponse(answer.toString(), ChatRoute.PRODUCT_SEARCH, List.of()));
+            String answer = "你问的是“" + productName + "”。" + result.note();
+            var sources = result.officialPageCandidates().stream()
+                    .map(page -> new ChatResponse.Source(page.url(), "搜索结果", page.title(),
+                            "产品页面", page.url(), "", "")).toList();
+            if (!sources.isEmpty()) answer += "\n可以打开下方产品页核对。本次未能从这些页面读出成分表。";
+            return ResponseEntity.ok(new ChatResponse(answer, ChatRoute.PRODUCT_SEARCH, sources));
         } catch (IOException | InterruptedException exception) {
             if (exception instanceof InterruptedException) Thread.currentThread().interrupt();
             return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
-                    .body(new ChatResponse("产品页面查询暂不可用，请提供包装上的完整成分表。"));
+                    .body(new ChatResponse("联网查询暂时失败，可以稍后重试或发包装上的成分表。"));
         }
     }
 
     private ResponseEntity<ChatResponse> officialAnswer(ChatRequest request,
                                                           OfficialIngredientService.OfficialList official,
-                                                          boolean catalogVerified) {
+                                                          boolean catalogVerified, String analysisQuestion) {
         var analysis = ingredients.analyze(new IngredientRequest(request.userId(),
                 new IngredientRequest.Product(official.productName(),
                         String.join("、", official.ingredients())), null,
                 null, request.concern(), request.confirmedIngredientAllergies(),
-                request.allergiesConfirmed(), request.message(), request.bodyArea(),
+                request.allergiesConfirmed(), analysisQuestion, request.bodyArea(),
                 request.currentState(), request.sensitive()));
         var sources = new java.util.ArrayList<ChatResponse.Source>();
         String publisher = catalogVerified ? "品牌官网" : "网页候选（来源未核实）";

@@ -50,7 +50,7 @@ class ConversationStoreTest {
         var flow = new SkinConsultation();
         var start = flow.next(id, "运动后皮肤泛红刺痛");
         assertTrue(start.answer().contains("部位"));
-        first.saveChat(id.userId(), id.sessionId(), "运动后皮肤泛红刺痛", new ChatResponse(start.answer(), ChatRoute.COMBINED, List.of(), start.quickReplies()), new ChatService.SessionState(flow.snapshot(id), null));
+        first.saveChat(id.userId(), id.sessionId(), "运动后皮肤泛红刺痛", new ChatResponse(start.answer(), ChatRoute.COMBINED, List.of(), start.quickReplies()), new ChatService.SessionState(flow.snapshot(id), null), null);
         first.save("other", "session-a", "chat", "不属于 runner", new ChatResponse("其他回答"));
         first.save("runner", "session-b", "chat", "另一个会话", new ChatResponse("其他回答"));
         var afterRestart = new ConversationStore(new JdbcTemplate(db), new ObjectMapper());

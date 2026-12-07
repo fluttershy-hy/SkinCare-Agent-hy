@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS conversation_turn (
     response_json CLOB NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
+ALTER TABLE conversation_turn ADD COLUMN IF NOT EXISTS product_name VARCHAR(120);
 CREATE INDEX IF NOT EXISTS idx_conversation_turn ON conversation_turn(user_id, session_id, id);
 
 CREATE TABLE IF NOT EXISTS conversation_photo (

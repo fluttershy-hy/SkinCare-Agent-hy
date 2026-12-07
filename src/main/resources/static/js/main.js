@@ -116,7 +116,10 @@ async function send(input) {
   if (!value('user-id')) { message('提示', '请先填写左侧用户 ID。', false, true); return; }
   const productA = value('product-a'), productB = value('product-b');
   const retryProduct = awaitingProductCorrection;
-  if (!retryProduct && productB && !productA) { message('提示', '请先填写产品 A 的成分表。', false, true); return; }
+  // 用户明确要查网页时，折叠表单中上次粘贴的配方不能截走本次请求。
+  const searchRequested = /(?:查|搜).{0,120}(?:成分|配方|INCI)|(?:再|重新)(?:查|搜)/i.test(text);
+  const useForm = !retryProduct && !searchRequested;
+  if (useForm && productB && !productA) { message('提示', '请先填写产品 A 的成分表。', false, true); return; }
   document.querySelectorAll('.quick-replies').forEach(group => group.remove());
   message('你', text, true);
   pending = true; byId('composer').querySelector('.send').disabled = true;
@@ -124,7 +127,7 @@ async function send(input) {
   try {
     const common = context();
     let data;
-    if (productA && !retryProduct) {
+    if (productA && useForm) {
       // 成分表存在时沿用项目的 Java 确定性过敏匹配和成分分析接口。
       data = await post(`/api/ingredients/analyze?sessionId=${encodeURIComponent(sessionId)}`, {...common,
         first: {name: value('product-a-name') || '产品 A', ingredients: productA},

@@ -36,6 +36,10 @@ public class OfficialIngredientService {
     }
 
     public Optional<OfficialList> extract(Identity identity, String url) throws IOException, InterruptedException {
+        return inspect(identity, url).filter(list -> !list.analysisTable());
+    }
+
+    public Optional<OfficialList> inspect(Identity identity, String url) throws IOException, InterruptedException {
         validateIdentity(identity);
         URI uri = checkedUrl(url);
         checkPublicDestination(uri);
@@ -167,10 +171,36 @@ public class OfficialIngredientService {
                 if (plausible(ingredients)) break;
             }
         }
-        if (!plausible(ingredients)) return Optional.empty();
+        boolean analysisTable = !plausible(ingredients);
+        if (analysisTable) {
+            ingredients = analysisTableNames(page, identity.productName());
+            if (ingredients.isEmpty()) return Optional.empty();
+        }
         return Optional.of(new OfficialList(identity.productName(), identity.market(), identity.version(),
-                List.copyOf(ingredients), url, LocalDate.now().toString(),
-                "产品网页成分区的候选列表；来源身份、完整性和包装版本尚需核对"));
+                List.copyOf(ingredients), url, LocalDate.now().toString(), analysisTable,
+                analysisTable ? "第三方分析表名称列，包装顺序与完整性未知" : "产品网页成分区的候选列表；来源身份、完整性和包装版本尚需核对"));
+    }
+
+    // 某些第三方网站按分析用途排列表格。只读取紧邻产品标题的成分名称列，保留为线索。
+    private static List<String> analysisTableNames(Document page, String name) {
+        for (Element table : page.select("table")) {
+            Element label = table.previousElementSibling();
+            if (label == null || !containsNormalized(label.text(), name) || !label.text().contains("成分表分析")) continue;
+            var rows = table.select("tr");
+            if (rows.isEmpty()) continue;
+            var header = rows.first().children();
+            if (header.size() < 2 || !Set.of("成分", "成分名称").contains(header.first().text())) continue;
+            List<String> names = new ArrayList<>();
+            for (Element row : rows.subList(1, rows.size())) {
+                var cells = row.children();
+                if (cells.size() != header.size()) continue;
+                String item = cells.first().text().strip();
+                if (item.isEmpty() || item.length() > 120) return List.of();
+                names.add(item);
+            }
+            if (plausible(names)) return List.copyOf(names);
+        }
+        return List.of();
     }
 
     private static boolean marketMatches(Document page, String visible, String market) {
@@ -225,5 +255,5 @@ public class OfficialIngredientService {
 
     public record Identity(String productName, String market, String version) {}
     public record OfficialList(String productName, String market, String version, List<String> ingredients,
-                               String sourceUrl, String checkedOn, String sourceNote) {}
+                               String sourceUrl, String checkedOn, boolean analysisTable, String sourceNote) {}
 }
