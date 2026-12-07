@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SkinCare Agent</title><link rel="stylesheet" href="/css/app.css"></head><body>
-<div class="app" data-theme="vintage">
+<dialog id="auth-dialog" aria-labelledby="auth-title" open>
+  <form id="auth-form" method="post">
+    <h2 id="auth-title">登录 SkinCare Agent</h2>
+    <fieldset disabled>
+      <label>用户名<input name="username" autocomplete="username" required minlength="3" maxlength="40" placeholder="3～40 位字母、数字或下划线"></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required minlength="10" placeholder="至少 10 个字符"></label>
+      <footer><button type="submit">登录</button><button type="button" data-register>注册并登录</button></footer>
+    </fieldset>
+    <p role="status">正在连接登录服务。若一直停在这里，请从 Spring Boot 服务地址打开页面。</p>
+    <button type="button" data-retry hidden>重新连接</button>
+  </form>
+</dialog>
+<div class="app" data-theme="vintage" hidden inert>
 <aside id="sidebar"><div class="brand">SkinCare Agent<small>Personal skincare journal</small></div><button class="new" id="new">＋ 新对话</button><div class="nav-title">界面风格</div><div class="switch" aria-label="切换设计版本"><button data-set="vintage" aria-pressed="true">01 复古卷轴</button><button data-set="rose" aria-pressed="false">02 玫瑰手帐</button><button data-set="pearl" aria-pressed="false">03 珍珠留白</button></div><div class="nav-title">常用入口</div><nav class="history" id="history"></nav><button type="button" class="acne-entry" id="acne-open">痤疮护理 · 上传图片</button><div class="nav-title">当前用户</div><label class="user-label" for="user-id">账号 ID</label><input id="user-id" value="" maxlength="40" autocomplete="off" readonly><p class="sidebar-status" id="session-status"></p><button class="profile" id="profile" aria-label="编辑肤质档案"><i class="mirror-sparkle" aria-hidden="true" style="--x:19%;--y:28%;--size:16px;--duration:4.8s;--delay:-1.3s"></i><i class="mirror-sparkle" aria-hidden="true" style="--x:65%;--y:17%;--size:13px;--duration:5.6s;--delay:-3.2s"></i><i class="mirror-sparkle" aria-hidden="true" style="--x:82%;--y:46%;--size:18px;--duration:6.2s;--delay:-.8s"></i><i class="mirror-sparkle" aria-hidden="true" style="--x:29%;--y:78%;--size:15px;--duration:5.2s;--delay:-3.5s"></i><i class="mirror-sparkle" aria-hidden="true" style="--x:63%;--y:85%;--size:12px;--duration:6.8s;--delay:-4.9s"></i><span><strong>我的肤质档案</strong><small id="skin-summary">点击填写肤质</small></span></button></aside>
 <main><header><div><strong>护肤对话</strong><span class="header-note">SkinCare Studio</span></div><button class="replay" id="replay">↻ 卷轴</button></header>
 <div class="stage"><div class="thinking" id="thinking" role="status" aria-live="polite" hidden><div class="tea-card"><div class="tea-scene" aria-hidden="true"><img id="tea-frame" src="/assets/serum-24/frame_01.webp" width="840" height="473" alt="" decoding="sync"></div><p class="tea-caption" id="tea-caption">正在提取护肤灵感，整理思路…</p></div></div><div class="feed" id="feed"><section class="welcome" id="welcome"><img class="stamp" id="stamp" src="/assets/stamp-vintage.webp" alt=""><div class="eyebrow" id="edition">Edition 01 · Vintage</div><h1 id="headline">今天想聊点什么护肤问题？</h1><p id="description">从一份成分表、一个产品，或你的日常护肤步骤开始。</p><div class="prompts" id="prompts"></div></section><div class="messages" id="messages" aria-live="polite" hidden></div></div>

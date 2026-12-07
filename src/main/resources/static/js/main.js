@@ -6,7 +6,11 @@ import {initTheme} from './theme.js';
 import {initTools} from './tools.js';
 const byId = id => document.getElementById(id);
 const value = id => byId(id).value.trim();
-let sessionId = sessionStorage.getItem('skincare-session') || crypto.randomUUID();
+// 对话 ID 只用于区分会话。getRandomValues 在普通 HTTP 页面也可用。
+function newSessionId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+let sessionId;
 let pending = false;
 let awaitingProductCorrection = false;
 let viewVersion = 0;
@@ -23,7 +27,7 @@ function reset() {
   if (pending) return;
   viewVersion++;
   awaitingProductCorrection = false;
-  sessionId = crypto.randomUUID(); updateSession();
+  sessionId = newSessionId(); updateSession();
   sessionStorage.setItem('skincare-session', sessionId);
   byId('messages').replaceChildren(); byId('messages').hidden = true;
   byId('welcome').hidden = false; byId('prompt').value = '';
@@ -115,7 +119,6 @@ async function send(input) {
   if (!retryProduct && productB && !productA) { message('提示', '请先填写产品 A 的成分表。', false, true); return; }
   document.querySelectorAll('.quick-replies').forEach(group => group.remove());
   message('你', text, true);
-  byId('prompt').value = '';
   pending = true; byId('composer').querySelector('.send').disabled = true;
   byId('new').disabled = true; startThinking();
   try {
@@ -133,6 +136,7 @@ async function send(input) {
         productName: retryProduct ? text : value('product-a-name') || null,
         productMarket: value('product-market'), productVersion: value('product-version')});
     }
+    if (byId('prompt').value.trim() === text) byId('prompt').value = '';
     awaitingProductCorrection = false;
     stopThinking();
     message('SkinCare Agent', data.answer);
@@ -207,7 +211,7 @@ const logout = document.createElement('button'); logout.type = 'button'; logout.
 byId('session-status').after(logout);
 logout.addEventListener('click', async () => { try { await post('/api/auth/logout', {}); sessionStorage.removeItem('skincare-user'); sessionStorage.removeItem('skincare-session'); location.reload(); } catch (error) { alert(error.message); } });
 initAuth(async userId => {
-  if (sessionStorage.getItem('skincare-user') !== userId) sessionId = crypto.randomUUID();
+  sessionId = sessionStorage.getItem('skincare-user') === userId && sessionStorage.getItem('skincare-session') || newSessionId();
   byId('user-id').value = userId; sessionStorage.setItem('skincare-user', userId); sessionStorage.setItem('skincare-session', sessionId);
   updateSession(); initProfile(); initTools(); await Promise.all([loadHistory(), loadSessions()]);
 }).catch(error => { message('登录不可用', error.message, false, true); });
