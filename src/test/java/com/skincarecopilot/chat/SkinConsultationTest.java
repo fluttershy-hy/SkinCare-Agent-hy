@@ -30,6 +30,46 @@ class SkinConsultationTest {
         flow.observe(id);
         assertFalse(flow.canInvestigate(id));
     }
+    @Test void fullReplayKeepsFactsAndPendingQuestionAcrossRestore() {
+        var id = new ConversationId("replay", "exercise");
+        var flow = new SkinConsultation();
+        assertTrue(flow.next(id, "为什么运动后皮肤泛红刺痛", "干皮 敏感肌").answer().contains("部位"));
+        assertTrue(flow.next(id, "脸颊").answer().contains("多久"));
+        assertTrue(flow.next(id, "休息后缓解").answer().contains("凸起"));
+        assertNotNull(flow.next(id, "没有凸起").retrievalQuery());
+        flow.observe(id);
+        assertTrue(flow.next(id, "继续排查").answer().contains("热水澡"));
+        var saved = flow.snapshot(id);
+        assertEquals(SkinConsultation.Slot.EXERCISE_HEAT, saved.awaiting());
+        flow = new SkinConsultation();
+        flow.restore(id, saved);
+        var answer = flow.next(id, "热的时候也会出现，但不会刺痛");
+        assertNull(answer.answer());
+        assertTrue(answer.retrievalQuery().contains("脸颊"));
+        assertTrue(answer.retrievalQuery().contains("运动后皮肤泛红刺痛"));
+        assertTrue(answer.retrievalQuery().contains("没有凸起"));
+        assertTrue(answer.retrievalQuery().contains("休息后缓解"));
+        assertTrue(answer.retrievalQuery().contains("热的时候也会出现，但不会刺痛"));
+        flow.observe(id);
+        var update = flow.next(id, "现在脸颊还是有点泛红");
+        assertNull(update.answer());
+        assertTrue(update.retrievalQuery().contains("热的时候也会出现，但不会刺痛"));
+        assertNull(flow.snapshot(new ConversationId("other", "exercise")));
+    }
+
+    @Test void heatReplyDuringObservationDoesNotRestartCollection() {
+        var flow = new SkinConsultation();
+        var id = new ConversationId("replay", "legacy");
+        flow.next(id, "运动后脸颊泛红刺痛", "干皮");
+        flow.next(id, "休息后缓解");
+        flow.next(id, "没有凸起");
+        flow.observe(id);
+        var result = flow.next(id, "热的时候也会出现，但不会刺痛");
+        assertNull(result.answer());
+        assertTrue(result.retrievalQuery().contains("脸颊"));
+        assertTrue(result.retrievalQuery().contains("不会刺痛"));
+    }
+
     @Test void negatedExerciseDoesNotCreateExerciseClue() {
         var flow = new SkinConsultation(); var id = new ConversationId("runner", "s2");
         var initial = flow.next(id, "不是运动后，但脸颊会泛红刺痛", "干皮");

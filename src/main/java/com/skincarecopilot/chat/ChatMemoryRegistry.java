@@ -13,6 +13,11 @@ public class ChatMemoryRegistry {
     public ChatMemoryRegistry(ConversationStore store) { this.store = store; }
     ChatMemoryRegistry() { this.store = null; }
 
+    void reload(ConversationId id) {
+        // 数据库包含 Java 追问、用户回答和模型回复，每轮以已提交记录重建窗口。
+        if (store != null) memories.remove(id);
+    }
+
     public MessageWindowChatMemory get(ConversationId id) {
         return memories.computeIfAbsent(id, key -> {
             var memory = MessageWindowChatMemory.builder().id(key).maxMessages(20).build();

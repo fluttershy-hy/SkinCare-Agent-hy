@@ -29,7 +29,7 @@ public class SkinConsultation {
     }
 
     public void observe(ConversationId id) {
-        sessions.computeIfPresent(id, (key, s) -> new Step(s.original(), s.area(), s.trigger(), s.skinType(), s.associated(), s.duration(), s.reaction(), s.heat(), s.awaiting(), State.OBSERVE));
+        sessions.computeIfPresent(id, (key, s) -> new Step(s.original(), s.area(), s.trigger(), s.skinType(), s.associated(), s.duration(), s.reaction(), s.heat(), null, State.OBSERVE));
     }
 
     public Result next(ConversationId id, String message) { return next(id, message, () -> ""); }
@@ -42,7 +42,11 @@ public class SkinConsultation {
             return new Result("如果出现呼吸困难、喉咙或舌头肿胀，请立即呼叫当地急救电话或前往急诊。", List.of(), null, State.OBSERVE);
         }
         Step s = sessions.get(id);
-        if (s != null && s.state() == State.OBSERVE) {
+        // 待回答问题优先消费本轮输入，避免回答中的症状词触发重新建档。
+        if (s != null && s.awaiting() != null && s.state() != State.COLLECTING) {
+            s = withSlot(s, s.awaiting());
+        }
+        if (s != null && (s.state() == State.OBSERVE || s.state() == State.ADVICE)) {
             if (message.matches("^(继续排查|继续|再排查一下)$") && canInvestigate(id)) {
                 if (exerciseMentioned(s.original()) || exerciseMentioned(s.trigger())) {
                     sessions.put(id, withSlot(s, Slot.EXERCISE_HEAT));
@@ -52,15 +56,23 @@ public class SkinConsultation {
                 return new Result("我们再看看时间关系：使用新产品后，多久出现不适？", List.of("用时或很快", "隔了一段时间", "不确定"), null, State.COLLECTING);
             }
             if (message.matches("^(需要|需要记录|要|好|好的|可以|想要)$")) {
-                sessions.remove(id);
                 return new Result("可以先记下泛红的时间、持续多久、使用过哪些护肤品，以及是否伴有刺痛或瘙痒。有需要时带上记录咨询皮肤科。", List.of(), null, State.OBSERVE);
             }
             if (message.matches("^(暂不需要|不需要|不用|不了)$")) {
-                sessions.remove(id);
                 return new Result("好的，之后有新的变化，也可以随时告诉我。", List.of(), null, State.OBSERVE);
             }
-            sessions.remove(id);
-            s = null;
+            if (message.matches(".*(?:热|热水|洗澡|高温|降温).*")
+                    && (exerciseMentioned(s.original()) || exerciseMentioned(s.trigger()))) {
+                s = withSlot(s, Slot.EXERCISE_HEAT);
+            } else if (message.matches(".*(?:泛红|发红|刺痛|瘙痒|缓解|没有凸起|脸颊).*")) {
+                // 保留本次咨询原有事实，将新增描述原样带入检索，避免抹掉否定词。
+                s = new Step(s.original(), s.area(), s.trigger(), s.skinType(),
+                        s.associated() + "；补充：" + message, s.duration(), s.reaction(), s.heat(),
+                        null, State.COLLECTING);
+                return advance(id, s, false);
+            } else {
+                return null;
+            }
         }
         if (s == null || s.state() != State.COLLECTING) {
             if (!message.matches(".*(泛红|发红|红肿|刺痛|灼热|瘙痒|起疹|皮疹|脱屑).*")) return null;
