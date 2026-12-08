@@ -23,6 +23,21 @@ class OfficialIngredientServiceTest {
         assertEquals(java.util.List.of("水", "甘油", "丁二醇", "海藻糖", "尿囊素"), result.ingredients());
     }
 
+    @Test void readsOnlyIngredientNamesFromNamedAnalysisTable() {
+        String html = "<title>虚构品牌面霜</title><p>虚构品牌面霜成分表分析：</p>"
+                + "<table><tr><td>成分名称</td><td>风险</td></tr>"
+                + java.util.stream.Stream.of("水", "甘油", "1,2-己二醇", "Parfum", "海藻糖")
+                        .map(name -> "<tr><td>" + name + "</td><td>1</td></tr>")
+                        .collect(java.util.stream.Collectors.joining())
+                + "<tr><td colspan='2'>评分说明</td></tr></table>";
+        var product = new OfficialIngredientService.Identity("虚构品牌面霜", null, null);
+        var result = OfficialIngredientService.parse(product, "https://example.com", html).orElseThrow();
+        assertTrue(result.analysisTable());
+        assertEquals(java.util.List.of("水", "甘油", "1,2-己二醇", "Parfum", "海藻糖"), result.ingredients());
+        assertTrue(OfficialIngredientService.parse(product, "https://example.com",
+                html.replace("<p>虚构品牌面霜", "<p>另一款面霜")).isEmpty());
+    }
+
     @Test void joinsMainAndTraceIngredientTablesInPackagingOrder() {
         String html = "<html><title>示例面膜</title><body>"
                 + "<font><b>示例面膜成分表（包装成分）</b></font><div><table class='table'>"

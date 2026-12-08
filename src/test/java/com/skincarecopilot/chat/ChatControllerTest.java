@@ -79,7 +79,6 @@ class ChatControllerTest {
                         .content("{\"userId\":\"demo-user\",\"sessionId\":\"session-a\",\"message\":\"我可以用适乐肤神经酰胺屏障修护润肤霜吗\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.route").value("PRODUCT_SEARCH"))
-                .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("完整 INCI")))
                 .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("检索密钥")));
     }
 
@@ -105,6 +104,33 @@ class ChatControllerTest {
     }
 
     @Test
+    void ingredientLookupUsesPersistedProductAndRespectsAccountAndSession() throws Exception {
+        String followUp = "你查一下这款的成分表";
+        String name = "示例品牌清润面霜";
+        mvc.perform(post("/api/chat").contentType("application/json").content("""
+                {"userId":"lookup","sessionId":"a","message":"我适合它吗","productName":"示例品牌清润面霜"}
+                """)).andExpect(status().isOk());
+        // 即使用户后来保存过该配方，明确要求查询时仍进入搜索。此测试配置故意不提供 Tavily 密钥。
+        savedProducts.saveUserConfirmed("lookup", name, "水、甘油");
+        ask("lookup", "a", followUp)
+                .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString(name)))
+                .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("SKINCARE_SEARCH_API_KEY")));
+        ask("lookup", "b", followUp).andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("产品全名")));
+        ask("other-lookup", "a", followUp).andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("产品全名")));
+        String next = "自然堂雪域百合补水面膜";
+        ask("lookup", "b", next).andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString(next)));
+        ask("lookup", "a", "帮我查一下" + next + "的成分表")
+                .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("“" + next + "”")));
+        ask("lookup", "a", followUp).andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString(next)));
+    }
+
+    private org.springframework.test.web.servlet.ResultActions ask(String user, String session, String message) throws Exception {
+        return mvc.perform(post("/api/chat").contentType("application/json").content(
+                        new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(new ChatRequest(user, session, message))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.route").value("PRODUCT_SEARCH"));
+    }
+
+    @Test
     void confirmedLocalProductIsReadBeforeSearchAndAllergyIsEnforced() throws Exception {
         savedProducts.saveUserConfirmed("demo-saved", "虚构保湿面霜", "水、Parfum、甘油");
         mvc.perform(post("/api/chat").contentType("application/json")
@@ -118,6 +144,6 @@ class ChatControllerTest {
                         .content("{\"userId\":\"another-user\",\"sessionId\":\"session-a\","
                                 + "\"message\":\"我可以用虚构保湿面霜吗\",\"productName\":\"虚构保湿面霜\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("本地没有")));
+                .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("检索密钥")));
     }
 }

@@ -38,6 +38,8 @@ class ChatRoutingIntegrationTest {
             ChatResponse response = service.replyWithSources("demo-user", "session-1", "玫瑰痤疮有什么诱因");
             assertEquals(ChatRoute.KNOWLEDGE, response.route());
             assertEquals("测试回答", response.answer());
+            assertTrue(response.quickReplies().isEmpty());
+            assertTrue(requestBody.get().toString().contains("追问统一由 Java 排查流程负责"));
             assertEquals("aad-demo", response.sources().get(0).id());
             assertEquals("Original excerpt", response.sources().get(0).excerpt());
             assertTrue(requestBody.get().toString().contains(source.text()));
@@ -68,7 +70,7 @@ class ChatRoutingIntegrationTest {
     }
 
     @Test
-    void consultationWithoutEvidenceOffersObservationWithoutCallingModel() {
+    void consultationWithoutEvidenceEndsWithoutFixedActions() {
         KnowledgeService knowledge = mock(KnowledgeService.class);
         when(knowledge.search(anyString(), eq(3))).thenReturn(
                 new KnowledgeService.SearchResult("question", KnowledgeService.MODEL, .75, List.of()));
@@ -79,9 +81,16 @@ class ChatRoutingIntegrationTest {
         service.replyWithSources("demo-user", "observe", "换了新护肤品");
         ChatResponse result = service.replyWithSources("demo-user", "observe", "偏干或敏感");
         assertTrue(result.answer().contains("资料不足"));
-        assertEquals(List.of("继续排查", "需要记录", "暂不需要"), result.quickReplies());
+        assertTrue(result.quickReplies().isEmpty());
+        assertFalse(result.answer().contains("需要我"));
+        assertFalse(result.answer().contains("继续排查"));
         assertTrue(result.sources().isEmpty());
-        assertTrue(service.replyWithSources("demo-user", "observe", "需要记录").answer().contains("记下"));
+        var next = service.replyWithSources("demo-user", "observe", "继续排查");
+        assertTrue(next.answer().contains("多久出现"));
+        assertFalse(next.answer().contains("部位"));
+        var complete = service.replyWithSources("demo-user", "observe", "隔了一段时间");
+        assertTrue(complete.quickReplies().isEmpty());
+        assertFalse(complete.answer().contains("？"));
     }
 
     @Test
@@ -117,7 +126,7 @@ class ChatRoutingIntegrationTest {
         assertTrue(service.replyWithSources("demo-user", "exercise", "脸颊").answer().contains("多久"));
         assertTrue(service.replyWithSources("demo-user", "exercise", "30分钟内缓解").answer().contains("凸起"));
         var result = service.replyWithSources("demo-user", "exercise", "没有凸起");
-        assertTrue(result.quickReplies().contains("继续排查"));
+        assertTrue(result.quickReplies().isEmpty());
         assertTrue(service.replyWithSources("demo-user", "exercise", "继续排查").answer().contains("热水澡"));
         service.replyWithSources("demo-user", "exercise", "也会出现");
         var query = org.mockito.ArgumentCaptor.forClass(String.class);

@@ -48,6 +48,23 @@ public class IngredientService {
         this.modelName = modelName;
     }
 
+    public List<String> matchListedAllergies(String userId, List<String> names, List<String> supplied, boolean confirmed) {
+        var allergens = new java.util.HashSet<>(confirmedForRequest(supplied, confirmed));
+        profiles.find(userId).ifPresent(profile -> allergens.addAll(profile.allergens()));
+        var normalized = allergens.stream().map(IngredientNames::canonical).collect(java.util.stream.Collectors.toSet());
+        return names.stream().filter(name -> normalized.contains(IngredientNames.canonical(name))).distinct().toList();
+    }
+
+    private static List<String> confirmedForRequest(List<String> supplied, boolean accepted) {
+        List<String> confirmed = supplied == null ? List.of()
+                : supplied;
+        if (!confirmed.isEmpty() && !accepted)
+            throw new IllegalArgumentException("请明确确认所填的是已确认过敏成分；怀疑项不能用于强制匹配");
+        if (confirmed.size() > 20 || confirmed.stream().anyMatch(s -> s == null || s.isBlank() || s.length() > 80))
+            throw new IllegalArgumentException("已确认过敏成分最多 20 项，每项 1～80 字符");
+        return confirmed;
+    }
+
     public IngredientResponse analyze(IngredientRequest request) {
         if (request == null) throw new IllegalArgumentException("请求不能为空");
         ProfileService.validateUserId(request.userId());
@@ -67,12 +84,7 @@ public class IngredientService {
         String skinType = profiles.find(request.userId()).map(p -> p.skinType()).orElse("");
         if (request.skinType() != null && !request.skinType().isBlank()) skinType = request.skinType().strip();
         if (skinType.length() > 80) throw new IllegalArgumentException("肤质不能超过 80 字符");
-        List<String> confirmed = request.confirmedIngredientAllergies() == null ? List.of()
-                : request.confirmedIngredientAllergies();
-        if (!confirmed.isEmpty() && !request.allergiesConfirmed())
-            throw new IllegalArgumentException("请明确确认所填的是已确认过敏成分；怀疑项不能用于强制匹配");
-        if (confirmed.size() > 20 || confirmed.stream().anyMatch(s -> s == null || s.isBlank() || s.length() > 80))
-            throw new IllegalArgumentException("已确认过敏成分最多 20 项，每项 1～80 字符");
+        List<String> confirmed = confirmedForRequest(request.confirmedIngredientAllergies(), request.allergiesConfirmed());
         if (request.productIngredientsConfirmed()) {
             productStore.saveUserConfirmed(request.userId(), request.first().name(), request.first().ingredients());
             if (request.second() != null) productStore.saveUserConfirmed(request.userId(),
