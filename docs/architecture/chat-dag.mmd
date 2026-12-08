@@ -1,0 +1,73 @@
+flowchart TD
+  chat_facts --> chat_finish
+  chat_facts --> chat_route
+  chat_route --> chat_retrieve
+  chat_route --> chat_prompt
+  chat_retrieve --> chat_prompt
+  chat_prompt --> chat_generate
+  chat_prompt --> chat_finish
+  chat_generate --> chat_validate
+  chat_validate --> chat_correct
+  chat_validate --> chat_finish
+  chat_correct --> chat_revalidate
+  chat_revalidate --> chat_finish
+  chat_correct -. failure .-> chat_finish
+  ingredient_prepare --> ingredient_match
+  ingredient_match --> ingredient_retrieve
+  ingredient_retrieve --> ingredient_generate
+  ingredient_retrieve --> ingredient_finish
+  ingredient_generate --> ingredient_validate
+  ingredient_validate --> ingredient_correct
+  ingredient_validate --> ingredient_finish
+  ingredient_correct --> ingredient_revalidate
+  ingredient_revalidate --> ingredient_finish
+  ingredient_generate -. failure .-> ingredient_finish
+  ingredient_correct -. failure .-> ingredient_finish
+  request_validate --> session_restore
+  session_restore --> business_route
+  business_route --> chat_facts
+  business_route --> meal_plan
+  business_route --> product_load
+  business_route --> product_supplement
+  product_load --> product_search
+  product_load --> product_verify0
+  product_load --> product_prepare
+  product_search --> product_verify0
+  product_search --> product_supplement
+  product_search -. failure .-> product_supplement
+  product_verify0 --> product_prepare
+  product_verify0 --> product_verify1
+  product_verify0 -. failure .-> product_verify1
+  product_verify0 --> product_matchTable
+  product_verify0 -. failure .-> product_matchTable
+  product_verify1 --> product_prepare
+  product_verify1 --> product_verify2
+  product_verify1 -. failure .-> product_verify2
+  product_verify1 --> product_matchTable
+  product_verify1 -. failure .-> product_matchTable
+  product_verify2 --> product_prepare
+  product_verify2 --> product_verify3
+  product_verify2 -. failure .-> product_verify3
+  product_verify2 --> product_matchTable
+  product_verify2 -. failure .-> product_matchTable
+  product_verify3 --> product_prepare
+  product_verify3 --> product_verify4
+  product_verify3 -. failure .-> product_verify4
+  product_verify3 --> product_matchTable
+  product_verify3 -. failure .-> product_matchTable
+  product_verify4 --> product_prepare
+  product_verify4 --> product_matchTable
+  product_verify4 -. failure .-> product_matchTable
+  product_matchTable --> product_supplement
+  product_matchTable --> response_join
+  product_prepare --> ingredient_prepare
+  ingredient_finish --> response_join
+  chat_finish --> response_join
+  meal_plan --> response_join
+  product_supplement --> response_join
+  response_fallback --> response_join
+  response_join --> response_save
+  chat_retrieve -. failure .-> response_fallback
+  chat_generate -. failure .-> response_fallback
+  meal_plan -. failure .-> response_fallback
+  ingredient_retrieve -. failure .-> response_fallback

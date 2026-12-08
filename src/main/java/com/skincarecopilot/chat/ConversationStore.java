@@ -65,7 +65,11 @@ public class ConversationStore {
     }
     @org.springframework.transaction.annotation.Transactional
     public void saveChat(String userId, String sessionId, String question, ChatResponse response, ChatService.SessionState state, String productName) {
-        save(userId, sessionId, "chat", question, response, response.route() == ChatRoute.PRODUCT_SEARCH && productName != null ? productName.strip() : null);
+        saveTurn(userId, sessionId, "chat", question, response, state, productName);
+    }
+    @org.springframework.transaction.annotation.Transactional
+    public void saveTurn(String userId, String sessionId, String kind, String question, ChatResponse response, ChatService.SessionState state, String productName) {
+        save(userId, sessionId, kind, question, response, response.route() == ChatRoute.PRODUCT_SEARCH && productName != null ? productName.strip() : null);
         try {
             jdbc.update("MERGE INTO consultation_state(user_id, session_id, state_json) KEY(user_id, session_id) VALUES (?, ?, ?)",
                     userId, sessionId, json.writeValueAsString(state));

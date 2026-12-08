@@ -1,8 +1,6 @@
 package com.skincarecopilot.ingredient;
 
 import com.skincarecopilot.chat.ModelNotConfiguredException;
-import com.skincarecopilot.chat.ConversationStore;
-import com.skincarecopilot.chat.ChatResponse;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,13 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/ingredients")
 public class IngredientController {
-    private final IngredientService service;
+    private final com.skincarecopilot.chat.IngredientWorkflow workflow;
     private final CreatorArticleService articles;
-    private final ConversationStore conversations;
-    public IngredientController(IngredientService service, CreatorArticleService articles, ConversationStore conversations) {
-        this.service = service;
+    public IngredientController(com.skincarecopilot.chat.IngredientWorkflow workflow, CreatorArticleService articles) {
+        this.workflow = workflow;
         this.articles = articles;
-        this.conversations = conversations;
     }
 
     @org.springframework.web.bind.annotation.GetMapping("/articles")
@@ -30,13 +26,7 @@ public class IngredientController {
     @PostMapping("/analyze")
     public IngredientResponse analyze(@RequestBody IngredientRequest request,
             @org.springframework.web.bind.annotation.RequestParam(required=false) String sessionId) {
-        if (sessionId != null && !sessionId.matches("[A-Za-z0-9_-]{1,64}")) throw new IllegalArgumentException("会话 ID 无效");
-        IngredientResponse result = service.analyze(request);
-        if (sessionId != null) {
-            var sources = result.sources().stream().map(s -> new ChatResponse.Source(s.url(), s.publisher(), s.title(), s.section(), s.url(), s.verifiedOn(), "")).toList();
-            conversations.save(request.userId(), sessionId, "ingredients", request.question() == null ? "分析成分表" : request.question(), new ChatResponse(result.answer(), null, sources));
-        }
-        return result;
+        return workflow.analyze(request, sessionId);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
