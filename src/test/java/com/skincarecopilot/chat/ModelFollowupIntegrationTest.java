@@ -51,6 +51,30 @@ class ModelFollowupIntegrationTest {
         }
     }
 
+    @Test void sparseSymptomConsultationRetriesAndRestoresQuestionButtons() throws Exception {
+        var choices = List.of("脸颊", "全脸", "其他或不确定");
+        var draft = JSON.createObjectNode().put("answer", "运动后还会刺痛，确实不太舒服，我们慢慢看看。");
+        draft.putObject("nextQuestion").put("field", "area").put("text", "泛红主要出现在哪个部位？")
+                .set("options", JSON.valueToTree(choices));
+        try (var script = new Script(
+                turn("运动后皮肤会发红，可以先减少摩擦。", null, null),
+                JSON.writeValueAsString(draft),
+                turn("明白，是脸颊，这条线索我了解了。", null, null))) {
+            var service = script.service();
+            var initial = service.replyWithSources("u", "s", "为什么运动后皮肤泛红刺痛");
+            assertEquals(2, script.requests.size());
+            assertEquals(choices, initial.quickReplies());
+            assertEquals(1, initial.answer().chars().filter(c -> c == '？').count());
+            assertTrue(script.requests.get(1).toString().contains("尚无部位或缓解情况"));
+            var id = new ConversationId("u", "s");
+            assertEquals("area", service.snapshot(id).consultation().pendingField());
+            var reply = service.replyWithSources("u", "s", "脸颊");
+            assertTrue(reply.quickReplies().isEmpty());
+            assertEquals("脸颊", service.snapshot(id).consultation().answers().get("area"));
+            assertFalse(reply.answer().contains("观察记录"));
+        }
+    }
+
     @Test void repeatedKnownFieldRetriesOnceThenShowsOnlyBody() throws Exception {
         try (var script = new Script(
                 turn("先减少摩擦。", "area", "泛红在哪个部位？"),

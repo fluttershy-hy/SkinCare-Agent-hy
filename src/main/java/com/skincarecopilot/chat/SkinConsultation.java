@@ -116,6 +116,15 @@ public class SkinConsultation {
                 + "；允许字段：" + FIELDS;
     }
 
+    boolean needsInitialDetail(ConversationId id) {
+        Step s = sessions.get(id);
+        if (s == null || !s.original().matches(".*(?:泛红|刺痛|瘙痒|红肿|皮疹).*")) return false;
+        var known = facts(id);
+        // 只识别尚无线索的个人不适咨询；具体询问哪个字段仍由模型选择。
+        return !known.containsKey("area") && !known.containsKey("exerciseDuration")
+                && !known.containsKey("productTiming") && !known.containsKey("exerciseReaction");
+    }
+
     String validateQuestion(ConversationId id, String field) {
         if (!FIELDS.contains(field)) return "追问 field 不在允许的稳定字段中";
         String value = facts(id).get(field);
