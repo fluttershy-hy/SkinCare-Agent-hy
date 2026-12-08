@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class ChatService {
     private static final Logger log = LoggerFactory.getLogger(ChatService.class);
-    private static final String INSUFFICIENT = "目前资料不足，没有找到足够相关的内容。你可以在接下来的三天记录不适出现的时间、频率和近期使用的护肤品，咨询皮肤科时带上这份清单。近期若症状持续或加重，请及时就医。";
+    private static final String INSUFFICIENT = "目前资料不足，暂时没有检索到能支持本轮回答的内容。";
     private final String apiKey;
     private final String baseUrl;
     private final String modelName;
@@ -84,32 +84,32 @@ public class ChatService {
 
     public ChatResponse replyWithSources(String userId, String sessionId, String message) {
         ConversationId id = new ConversationId(userId, sessionId);
-        var consultationResult = consultation.next(id, message,
-                () -> profiles.find(userId).map(profile -> profile.skinType()).orElse(""));
-        if (consultationResult != null && consultationResult.answer() != null)
-            return new ChatResponse(consultationResult.answer(), ChatRoute.COMBINED, List.of(), consultationResult.quickReplies());
-        if (consultationResult != null && consultationResult.retrievalQuery() != null) message = consultationResult.retrievalQuery();
+        if (consultation.urgent(message))
+            return new ChatResponse("如果出现呼吸困难、喉咙或舌头肿胀，请立即呼叫当地急救电话或前往急诊。", ChatRoute.COMBINED, List.of());
+        boolean explanatory = SkinConsultation.explanatory(message);
+        String previousState = consultation.context(id);
+        consultation.accept(id, message, profiles.find(userId).map(profile -> profile.skinType()).orElse(""));
         ChatRoute route = router.route(message);
         // A generic follow-up must re-retrieve with the previous question; chat memory alone
         // is not evidence and must never cause old citations to be silently reused.
         String previousQuestion = lastGroundedQuestion.get(id);
         boolean groundedFollowUp = route == ChatRoute.SMALL_TALK && previousQuestion != null
                 && router.isContextualFollowUp(message);
-        if (groundedFollowUp) route = ChatRoute.COMBINED;
+        if (groundedFollowUp || (route == ChatRoute.SMALL_TALK && !explanatory && consultation.snapshot(id) != null
+                && router.route(consultation.snapshot(id).original()) != ChatRoute.SMALL_TALK))
+            route = ChatRoute.COMBINED;
         log.info("route={} userId={} sessionId={}", route, userId, sessionId);
         List<ChatResponse.Source> sources = List.of();
         String prompt = message;
         if (route == ChatRoute.KNOWLEDGE || route == ChatRoute.COMBINED) {
             if (knowledge == null) throw new IllegalStateException("知识检索服务未配置");
             String retrievalQuery = groundedFollowUp ? previousQuestion + "。" + message : message;
+            if (!groundedFollowUp && !explanatory && consultation.snapshot(id) != null)
+                retrievalQuery = consultation.snapshot(id).original() + "。" + message + "。" + consultation.context(id);
             if (retrievalQuery.length() > 500) retrievalQuery = retrievalQuery.substring(0, 500);
             var result = knowledge.search(retrievalQuery, 3);
-            var relevantHits = new java.util.ArrayList<>(relevance.relevant(groundedFollowUp ? previousQuestion + "。" + message : message, result.matches()));
-            if (relevantHits.isEmpty()) {
-                // Do not ask the model to invent an answer or a citation.
-                if (consultationResult != null) consultation.observe(id);
-                return new ChatResponse(INSUFFICIENT, route, List.of());
-            }
+            var relevantHits = new java.util.ArrayList<>(relevance.relevant(retrievalQuery, result.matches()));
+            if (relevantHits.isEmpty() && apiKey.isBlank()) return new ChatResponse(INSUFFICIENT, route, List.of());
             var unique = new LinkedHashMap<String, ChatResponse.Source>();
             var context = new StringBuilder("先直接回答问题，资料支持时结合内分泌机制、日常护理和产品类型作自然解释，只使用真正相关的片段，不要逐条复述检索结果。先给实用建议，再在最后简短说明资料尚未覆盖的内容，不要反复讲资料不足。AAD/NICE 可用于其适用人群内的一般知识；Book 是带章节定位的书籍解释，不等同于最新临床指南；博主文章只能作为通俗解释和观点；体外论文不能外推到人体或成品。正文直接用通俗语言说明，不要写“书里说”“资料指出”“作者认为”等来源转述；只在句末使用给定的数字编号引用，例如[1]；不要在正文中写“书里说”或另列来源清单，页面会在回答下方展示来源。无相关依据时简洁说明缺什么，不要用无关片段凑答案。\n");
             for (var hit : relevantHits) {
@@ -122,8 +122,7 @@ public class ChatService {
             }
             sources = List.copyOf(unique.values());
             prompt = context.append("用户问题：").append(message).toString();
-            if (consultationResult != null) prompt += "\n请先用一句话回应用户，再用一两句话解释可能原因；把实际建议分成2至3条，以编号或短横线逐条呈现，总体简洁，不要在正文重复列出来源。只把可能性描述为可能，不要把用户在多个场景出现相同症状说成已经确认同一种机制，不要根据肤质断定屏障受损，不要根据单个症状或持续时间断定或排除过敏，不要编造具体时间阈值或发生频率；不要提问，不要提及程序、模型提示或处理步骤。近期换了产品不代表症状一定发生在更换之后。";
-            if (route == ChatRoute.COMBINED || consultationResult != null) {
+            if (route == ChatRoute.COMBINED) {
                 // Personal context comes only from confirmed H2 data, never inferred from chat.
                 String confirmed = profiles.find(userId)
                         .map(profile -> "已确认肤质：" + profile.skinType() + "；已确认过敏原："
@@ -132,6 +131,9 @@ public class ChatService {
                 prompt += "\n" + confirmed + "。只在适用范围内结合画像；不得推断新的过敏史。";
             }
         }
+        prompt += "\n" + previousState + "\n本轮更新后：" + consultation.context(id)
+                + "\n本轮是否解释性提问：" + explanatory
+                + "\n仅有产品名时不得猜成分；当前只有 getConfirmedProfile 只读画像工具，没有保存工具或自动查询产品成分工具。";
         if (apiKey.isBlank()) throw new ModelNotConfiguredException();
         var memory = memories.get(id);
         var model = OpenAiChatModel.builder().apiKey(apiKey).baseUrl(baseUrl).modelName(modelName).build();
@@ -140,16 +142,38 @@ public class ChatService {
                 .chatMemoryProvider(memoryId -> memories.get((ConversationId) memoryId))
                 .tools(new ProfileTools(profiles, userId)).build();
         synchronized (memory) {
-            String answer = assistant.chat(id, prompt);
-            if (!sources.isEmpty()) lastGroundedQuestion.put(id, groundedFollowUp ? previousQuestion : message);
-            // Citations are attached by Java from actual matches, never invented by model text.
-            if (consultationResult != null) {
-                consultation.observe(id);
-                answer = answer.replaceAll("\\*\\*([^*]+)\\*\\*", "$1")
-                        .replaceAll("【(?:共情回应|当前分析与建议|下一步排查)】", "")
-                        .replaceAll("(?:程序随后会|程序会在回答后)[^。！？\\n]*[。！？]?", "").strip();
+            var before = List.copyOf(memory.messages());
+            String safeAnswer = "";
+            ModelChatTurn accepted = null;
+            for (int attempt = 0; attempt < 2; attempt++) {
+                String problem;
+                try {
+                    var draft = ModelChatTurn.parse(assistant.chat(id, prompt));
+                    String candidate = draft.safeAnswer();
+                    if (!candidate.isBlank()) safeAnswer = candidate;
+                    problem = draft.problem(consultation, id, explanatory);
+                    if (problem == null) {
+                        accepted = draft;
+                        break;
+                    }
+                } catch (java.io.IOException | IllegalArgumentException exception) {
+                    problem = "JSON 结构解析失败，请只返回规定的 JSON 对象，不要输出代码围栏";
+                }
+                // 不让无效追问与纠错指令污染下一轮历史。
+                memory.clear();
+                before.forEach(memory::add);
+                prompt += "\nJava 校验未通过：" + problem + "。请修正，最多一个追问；无需追问时返回 null。";
             }
-            return new ChatResponse(answer, route, sources);
+            if (accepted == null) accepted = new ModelChatTurn(safeAnswer.isBlank()
+                    ? "这次未能生成有效回答，请再试一次。" : safeAnswer, null);
+            consultation.presented(id, accepted.nextQuestion(), explanatory);
+            String displayed = accepted.display();
+            memory.clear();
+            before.forEach(memory::add);
+            memory.add(dev.langchain4j.data.message.UserMessage.from(message));
+            memory.add(dev.langchain4j.data.message.AiMessage.from(displayed));
+            if (!sources.isEmpty()) lastGroundedQuestion.put(id, groundedFollowUp ? previousQuestion : message);
+            return new ChatResponse(displayed, route, sources);
         }
     }
 
@@ -162,7 +186,7 @@ public class ChatService {
                 + "建议记录症状和近期护肤品以备咨询"
                 + "每次最多询问一个关键问题，用户已明确回答的问题不要重复询问；工具读取的是已确认画像，切勿自动保存推断的过敏史。"
                 + "如果资料不足就明确说不知道，建议记录症状和近期护肤品以备咨询；不要重复列举无关来源。"
-                + "追问统一由 Java 排查流程负责。只回答当前问题，不主动提问，不在结尾邀请继续排查或整理记录；解释完成或信息充分时直接结束。工具读取的是已确认画像，切勿自动保存推断的过敏史。"
+                + "先回答用户本轮问题，再根据会话状态判断是否需要追问。只有缺少影响下一步判断的关键信息时，才提出一个具体问题。不得重复询问已确认的信息；存在矛盾或含糊时可以说明原因后澄清。解释性问题回答完成后，或信息充分时，直接结束。中途提问保留排查进度。不固定邀请继续排查或整理记录。正文与追问分开输出，正文不重复包含 nextQuestion。仅输出 JSON：{\"answer\":\"回答正文\",\"nextQuestion\":{\"field\":\"稳定字段\",\"text\":\"具体问题\"}}。无需追问时 nextQuestion 返回 null。工具读取的是已确认画像，不得自动保存推断的过敏史。只有工具执行成功才能告知用户操作已完成；本轮没有保存工具。"
                 + "引用片段只作为其适用范围内的依据，培养或细胞实验不能直接证明成品或个人效果；饮食不能被描述为治疗痤疮。"
                 + "餐食方案由专用 Java 校验流程处理，聊天服务不生成菜单。")
         String chat(@MemoryId ConversationId id, @UserMessage String message);
