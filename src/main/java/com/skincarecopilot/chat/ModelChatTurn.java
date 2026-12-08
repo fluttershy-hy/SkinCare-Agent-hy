@@ -28,6 +28,8 @@ record ModelChatTurn(String answer, Question nextQuestion) {
         if (answer.contains("？") || answer.contains("?")) return "正文包含追问，请把唯一追问放在 nextQuestion";
         if (answer.contains("需要记录") || answer.contains("观察记录") || answer.contains("是否继续排查"))
             return "不要输出固定的记录或继续邀请";
+        if (nextQuestion == null && answer.matches("(?s).*(?:需要更多具体细节|需要进一步了解你的情况|请补充更多信息).*"))
+            return "正文宣称缺少用户细节，请提出一个影响下一步的具体 nextQuestion，或删去无用的索取信息话术";
         if (nextQuestion == null) return null;
         if (explanatory) return "本轮是解释性问题，回答后保留原进度，nextQuestion 应为 null";
         String text = nextQuestion.text();
@@ -41,7 +43,7 @@ record ModelChatTurn(String answer, Question nextQuestion) {
 
     String safeAnswer() {
         return answer.replaceAll("[^。！？\n]*(?:已保存|已登记|已更新)(?:你的|您的)?(?:画像|过敏|档案)[^。！？\n]*[。！？]?", "").replaceAll("[^。！？!?\n]*[？?]", "")
-                .replaceAll("[^。！？\n]*(?:需要记录|观察记录|是否继续排查)[^。！？\n]*[。！？]?", "").strip();
+                .replaceAll("[^。！？\n]*(?:需要记录|观察记录|是否继续排查|需要更多具体细节|需要进一步了解你的情况|请补充更多信息)[^。！？\n]*[。！？]?", "").strip();
     }
 
     String display() {

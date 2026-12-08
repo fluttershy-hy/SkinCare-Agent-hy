@@ -74,6 +74,23 @@ class ModelFollowupIntegrationTest {
         }
     }
 
+    @Test void vagueRequestForDetailsMustBecomeConcreteQuestion() throws Exception {
+        try (var script = new Script(
+                turn("一两个小时缓解是一个线索，需要更多具体细节。", null, null),
+                turn("一两个小时缓解说明不适会消退，先减少擦汗时的摩擦。", "exerciseReaction", "泛红时皮肤是平的，还是会有凸起？"))) {
+            var service = script.service();
+            var response = service.replyWithSources("u", "s", "运动后脸颊泛红刺痛，一两个小时就缓解了");
+            assertEquals(2, script.requests.size());
+            assertTrue(script.requests.get(1).toString().contains("具体 nextQuestion"));
+            assertTrue(response.answer().contains("凸起"));
+            assertEquals(1, response.answer().chars().filter(c -> c == '？').count());
+            assertEquals("exerciseReaction", service.snapshot(new ConversationId("u", "s")).consultation().pendingField());
+            String prompt = script.requests.get(0).toString();
+            assertTrue(prompt.contains("不强行加入激素"));
+            assertTrue(prompt.contains("避免重讲整套机制"));
+        }
+    }
+
     @Test void invalidJsonDegradesWithoutLeakingRawOutput() throws Exception {
         try (var script = new Script("{broken secret}", "not json")) {
             var response = script.service().replyWithSources("u", "s", "你好");
