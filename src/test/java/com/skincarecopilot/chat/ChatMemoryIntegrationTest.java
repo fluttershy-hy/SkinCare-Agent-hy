@@ -23,7 +23,7 @@ class ChatMemoryIntegrationTest {
             if (request.toString().contains("暗号是什么")) {
                 answer = request.toString().contains("暗号是蓝鲸") ? "看到了上一轮" : "没有上一轮";
             }
-            byte[] body = json.writeValueAsString(new FakeCompletion(answer)).getBytes(StandardCharsets.UTF_8);
+            byte[] body = json.writeValueAsString(new FakeCompletion(json.writeValueAsString(java.util.Map.of("answer", answer, "nextQuestion", com.fasterxml.jackson.databind.node.NullNode.instance)))).getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", "application/json");
             exchange.sendResponseHeaders(200, body.length);
             exchange.getResponseBody().write(body);
