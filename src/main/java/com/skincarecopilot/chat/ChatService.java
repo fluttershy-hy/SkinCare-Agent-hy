@@ -111,7 +111,7 @@ public class ChatService {
             var relevantHits = new java.util.ArrayList<>(relevance.relevant(retrievalQuery, result.matches()));
             if (relevantHits.isEmpty() && apiKey.isBlank()) return new ChatResponse(INSUFFICIENT, route, List.of());
             var unique = new LinkedHashMap<String, ChatResponse.Source>();
-            var context = new StringBuilder("先直接回答问题，资料支持时结合内分泌机制、日常护理和产品类型作自然解释，只使用真正相关的片段，不要逐条复述检索结果。先给实用建议，再在最后简短说明资料尚未覆盖的内容，不要反复讲资料不足。AAD/NICE 可用于其适用人群内的一般知识；Book 是带章节定位的书籍解释，不等同于最新临床指南；博主文章只能作为通俗解释和观点；体外论文不能外推到人体或成品。正文直接用通俗语言说明，不要写“书里说”“资料指出”“作者认为”等来源转述；只在句末使用给定的数字编号引用，例如[1]；不要在正文中写“书里说”或另列来源清单，页面会在回答下方展示来源。无相关依据时简洁说明缺什么，不要用无关片段凑答案。\n");
+            var context = new StringBuilder("先直接回答本轮问题，只使用真正相关的片段，不要逐条复述检索结果。根据用户的具体问题选择解释角度，内分泌仅在用户主动询问或已有具体相关线索时讨论，不强行加入激素、经期或疾病鉴别。不要为用户未问到且不影响下一步的分支列出“无法判断”清单。AAD/NICE 可用于其适用人群内的一般知识；Book 是带章节定位的书籍解释，不等同于最新临床指南；博主文章只能作为通俗解释和观点；体外论文不能外推到人体或成品。正文直接用通俗语言说明，不要写“书里说”“资料指出”“作者认为”等来源转述；只在句末使用给定的数字编号引用，例如[1]；不要在正文中写“书里说”或另列来源清单，页面会在回答下方展示来源。缺少专业证据时只说明与本轮结论直接相关的局限；缺少用户信息且会改变下一步时，放入 nextQuestion 询问。不要用无关片段凑答案。\n");
             for (var hit : relevantHits) {
                 var chunk = hit.chunk();
                 var source = chunk.source();
@@ -159,13 +159,19 @@ public class ChatService {
                 } catch (java.io.IOException | IllegalArgumentException exception) {
                     problem = "JSON 结构解析失败，请只返回规定的 JSON 对象，不要输出代码围栏";
                 }
+                log.info("followUp validation userId={} sessionId={} attempt={} reason={}",
+                        userId, sessionId, attempt + 1, problem);
                 // 不让无效追问与纠错指令污染下一轮历史。
                 memory.clear();
                 before.forEach(memory::add);
                 prompt += "\nJava 校验未通过：" + problem + "。请修正，最多一个追问；无需追问时返回 null。";
             }
+            boolean degraded = accepted == null;
             if (accepted == null) accepted = new ModelChatTurn(safeAnswer.isBlank()
                     ? "这次未能生成有效回答，请再试一次。" : safeAnswer, null);
+            log.info("followUp result userId={} sessionId={} field={} fallback={}",
+                    userId, sessionId, accepted.nextQuestion() == null ? "none" : accepted.nextQuestion().field(),
+                    degraded);
             consultation.presented(id, accepted.nextQuestion(), explanatory);
             String displayed = accepted.display();
             memory.clear();
@@ -181,7 +187,7 @@ public class ChatService {
         @SystemMessage("你是一位专业、耐心、懂成分的护肤陪伴顾问，不提供医学诊断、处方或药物剂量。"
                 + "根据参考资料和用户亲口提供的信息，用自己的话回答，不大段复制原文，不把未确认的诱因或过敏当成事实。"
                 + "语气自然亲切，像日常对话一样先回应困扰，再结合已知线索给出具体建议；建议用纯文本数字或短横线分条呈现，不要使用 Markdown 粗体。不要说“书里说”“资料指出”“作者认为”，不要在正文另列来源清单，引用资料的可点击来源会显示在下方；不要输出【共情回应】等模板标签，也不要说程序或系统将要做什么。"
-                + "如果资料不足就明确说不知道，建议记录症状和近期护肤品以备咨询；不要重复列举无关来源。"
+                + "多轮补充时，先解释这条新信息改变了什么，再给本轮新增的建议，避免重讲整套机制和重复全部护理步骤。不要自行引入用户未提及的激素、经期等分支再声称依据不足。若需要更多个人细节才能继续，应选择一个具体且未回答的字段追问，不要只写“需要更多具体细节”。不要根据缓解时长判定或排除过敏，不根据干皮断言屏障变薄，不编造精确护理时间。"
                 + "先回答用户本轮问题，再根据会话状态判断是否需要追问。只有缺少影响下一步判断的关键信息时，才提出一个具体问题。不得重复询问已确认的信息；存在矛盾或含糊时可以说明原因后澄清。解释性问题回答完成后，或信息充分时，直接结束。中途提问保留排查进度。不固定邀请继续排查或整理记录。正文与追问分开输出，正文不重复包含 nextQuestion。仅输出 JSON：{\"answer\":\"回答正文\",\"nextQuestion\":{\"field\":\"稳定字段\",\"text\":\"具体问题\"}}。无需追问时 nextQuestion 返回 null。工具读取的是已确认画像，不得自动保存推断的过敏史。只有工具执行成功才能告知用户操作已完成；本轮没有保存工具。"
                 + "引用片段只作为其适用范围内的依据，培养或细胞实验不能直接证明成品或个人效果；饮食不能被描述为治疗痤疮。"
                 + "餐食方案由专用 Java 校验流程处理，聊天服务不生成菜单。")
