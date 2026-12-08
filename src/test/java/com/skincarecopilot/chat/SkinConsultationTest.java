@@ -136,10 +136,13 @@ class SkinConsultationTest {
         assertEquals(SkinConsultation.State.ADVICE, completed.state());
         assertTrue(completed.retrievalQuery().contains("刺痛"));
     }
-    @Test void naturalObservationReplyIsHandledWithoutModel() {
+    @Test void conceptExplanationDoesNotStartOrResetConsultation() {
         var flow = new SkinConsultation(); var id = new ConversationId("user-a", "s1");
-        flow.next(id, "泛红"); flow.observe(id);
-        assertTrue(flow.next(id, "需要").answer().contains("记下"));
+        assertNull(flow.next(id, "什么叫泛红"));
+        flow.next(id, "运动后脸颊泛红刺痛", "干皮");
+        var before = flow.snapshot(id);
+        assertNull(flow.next(id, "刺痛和瘙痒有什么区别"));
+        assertEquals(before, flow.snapshot(id));
     }
     @Test void negatedUrgentSymptomDoesNotInterruptCollection() {
         var result = new SkinConsultation().next(new ConversationId("u", "s"), "脸颊泛红，没有呼吸困难");

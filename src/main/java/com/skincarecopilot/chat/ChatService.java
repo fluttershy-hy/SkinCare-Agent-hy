@@ -107,12 +107,7 @@ public class ChatService {
             var relevantHits = new java.util.ArrayList<>(relevance.relevant(groundedFollowUp ? previousQuestion + "。" + message : message, result.matches()));
             if (relevantHits.isEmpty()) {
                 // Do not ask the model to invent an answer or a citation.
-                if (consultationResult != null) {
-                    consultation.observe(id);
-                    if (consultation.canInvestigate(id))
-                        return new ChatResponse(INSUFFICIENT + "\n\n你想继续排查，还是先整理观察记录？", route, List.of(), List.of("继续排查", "需要记录", "暂不需要"));
-                    return new ChatResponse(INSUFFICIENT + "\n\n需要我帮你整理观察记录吗？", route, List.of(), List.of("需要记录", "暂不需要"));
-                }
+                if (consultationResult != null) consultation.observe(id);
                 return new ChatResponse(INSUFFICIENT, route, List.of());
             }
             var unique = new LinkedHashMap<String, ChatResponse.Source>();
@@ -153,12 +148,6 @@ public class ChatService {
                 answer = answer.replaceAll("\\*\\*([^*]+)\\*\\*", "$1")
                         .replaceAll("【(?:共情回应|当前分析与建议|下一步排查)】", "")
                         .replaceAll("(?:程序随后会|程序会在回答后)[^。！？\\n]*[。！？]?", "").strip();
-                if (consultation.canInvestigate(id)) {
-                    answer += "\n\n你想继续排查可能的影响因素，还是先整理观察记录？";
-                    return new ChatResponse(answer, route, sources, List.of("继续排查", "需要记录", "暂不需要"));
-                }
-                answer += "\n\n需要我帮你整理一下观察记录吗？";
-                return new ChatResponse(answer, route, sources, List.of("需要记录", "暂不需要"));
             }
             return new ChatResponse(answer, route, sources);
         }
@@ -169,7 +158,7 @@ public class ChatService {
                 + "根据参考资料和用户亲口提供的信息，用自己的话回答，不大段复制原文，不把未确认的诱因或过敏当成事实。"
                 + "语气自然亲切，像日常对话一样先回应困扰，再结合已知线索给出具体建议；建议用纯文本数字或短横线分条呈现，不要使用 Markdown 粗体。不要说“书里说”“资料指出”“作者认为”，不要在正文另列来源清单，引用资料的可点击来源会显示在下方；不要输出【共情回应】等模板标签，也不要说程序或系统将要做什么。"
                 + "如果资料不足就明确说不知道，建议记录症状和近期护肤品以备咨询；不要重复列举无关来源。"
-                + "每次最多询问一个关键问题，用户已明确回答的问题不要重复询问；工具读取的是已确认画像，切勿自动保存推断的过敏史。"
+                + "追问统一由 Java 排查流程负责。只回答当前问题，不主动提问，不在结尾邀请继续排查或整理记录；解释完成或信息充分时直接结束。工具读取的是已确认画像，切勿自动保存推断的过敏史。"
                 + "引用片段只作为其适用范围内的依据，培养或细胞实验不能直接证明成品或个人效果；饮食不能被描述为治疗痤疮。"
                 + "餐食方案由专用 Java 校验流程处理，聊天服务不生成菜单。")
         String chat(@MemoryId ConversationId id, @UserMessage String message);

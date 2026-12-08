@@ -41,6 +41,8 @@ public class SkinConsultation {
             sessions.remove(id);
             return new Result("如果出现呼吸困难、喉咙或舌头肿胀，请立即呼叫当地急救电话或前往急诊。", List.of(), null, State.OBSERVE);
         }
+        // 概念解释由知识问答处理，不启动个人排查，也不消费待回答字段。
+        if (message.matches(".*(?:是什么|什么意思|有什么区别|的区别|解释一下|什么叫).*")) return null;
         Step s = sessions.get(id);
         // 待回答问题优先消费本轮输入，避免回答中的症状词触发重新建档。
         if (s != null && s.awaiting() != null && s.state() != State.COLLECTING) {
@@ -55,12 +57,8 @@ public class SkinConsultation {
                 sessions.put(id, withSlot(s, Slot.PRODUCT_TIMING));
                 return new Result("我们再看看时间关系：使用新产品后，多久出现不适？", List.of("用时或很快", "隔了一段时间", "不确定"), null, State.COLLECTING);
             }
-            if (message.matches("^(需要|需要记录|要|好|好的|可以|想要)$")) {
-                return new Result("可以先记下泛红的时间、持续多久、使用过哪些护肤品，以及是否伴有刺痛或瘙痒。有需要时带上记录咨询皮肤科。", List.of(), null, State.OBSERVE);
-            }
-            if (message.matches("^(暂不需要|不需要|不用|不了)$")) {
-                return new Result("好的，之后有新的变化，也可以随时告诉我。", List.of(), null, State.OBSERVE);
-            }
+            if (message.matches("^(继续排查|继续|再排查一下)$"))
+                return advance(id, s, false);
             if (message.matches(".*(?:热|热水|洗澡|高温|降温).*")
                     && (exerciseMentioned(s.original()) || exerciseMentioned(s.trigger()))) {
                 s = withSlot(s, Slot.EXERCISE_HEAT);
