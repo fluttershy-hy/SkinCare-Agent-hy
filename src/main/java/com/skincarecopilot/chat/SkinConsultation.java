@@ -40,7 +40,13 @@ public class SkinConsultation {
 
 
     static boolean explanatory(String message) {
-        return message.matches(".*(?:是什么|什么意思|有什么区别|的区别|解释一下|什么叫).*");
+        return message.matches(".*(?:是什么|什么意思|有什么区别|的区别|解释一下|什么叫).*")
+                || !message.matches(".*(?:我|本人).*")
+                && message.matches(".*(?:牛奶|饮食|烟酰胺|成分|护肤品).*(?:一定会|一定能|是不是|是否会).*" );
+    }
+
+    static boolean pauseRequested(String message) {
+        return message.matches(".*(?:先暂停|暂停排查|先不排查|换个话题|先聊别的).*");
     }
 
     Map<String, String> facts(ConversationId id) {
@@ -77,7 +83,7 @@ public class SkinConsultation {
     /** 先关联上轮问题。中途提出问题时不把问题本身写成字段答案。 */
     void accept(ConversationId id, String message, String skinType) {
         Step s = sessions.get(id);
-        if (explanatory(message)) return;
+        if (explanatory(message) || pauseRequested(message)) return;
         boolean interrupted = message.contains("？") || message.contains("?")
                 || message.matches(".*(?:怎么|为什么|能否|可以.*吗|能.*吗).*");
         if (s != null && interrupted) return;
@@ -113,7 +119,11 @@ public class SkinConsultation {
         return "已知信息（用户原话，保留场景与否定）：" + facts(id)
                 + "；上轮待回答字段：" + (s == null ? null : pendingField(s))
                 + "；上轮实际追问：" + (s == null ? null : s.pendingQuestion())
-                + "；允许字段：" + FIELDS;
+                + "；允许字段：" + FIELDS
+                + "；字段含义：area=部位，exerciseDuration=停止活动或降温后多久缓解，exerciseReaction=有无凸起疹子或风团，"
+                + "exerciseHeat=非运动的其他受热场景是否泛红，productsBeforeExercise=运动前使用哪些产品，"
+                + "productsUsed=当前使用的产品，productTiming=使用产品后多久出现不适，trigger=诱因或近期变化，"
+                + "associated=其他伴随感受，skinType=肤质。问题正文必须与字段含义一致。";
     }
 
     boolean needsInitialDetail(ConversationId id) {
@@ -129,7 +139,7 @@ public class SkinConsultation {
         if (!FIELDS.contains(field)) return "追问 field 不在允许的稳定字段中";
         String value = facts(id).get(field);
         if (value == null || value.isBlank()) return null;
-        if (value.matches(".*(?:不确定|不知道|记不清|不清楚|未知|未说明|也许|可能|或|更正|但).*")) return null;
+        if (value.matches(".*(?:不确定|不知道|记不清|不清楚|未知|未说明|也许|可能|更正).*")) return null;
         return "字段 " + field + " 已有明确答案：" + value + "，请使用已知信息，取消重复追问";
     }
 

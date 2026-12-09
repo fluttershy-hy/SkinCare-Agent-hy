@@ -115,6 +115,15 @@ class ModelFollowupIntegrationTest {
         }
     }
 
+    @Test void rejectsAlreadySavedWordingWithoutAnyWriteTool() throws Exception {
+        try (var script = new Script(turn("我已经保存你的过敏史。", null, null), turn("我已经保存你的过敏史。", null, null))) {
+            var response = script.service().replyWithSources("u", "s", "我只是怀疑，先不要修改我的档案");
+            assertEquals(2, script.requests.size());
+            assertFalse(response.answer().contains("已经保存"));
+            verify(script.profiles, never()).saveConfirmed(anyString(), any());
+        }
+    }
+
     @Test void invalidJsonDegradesWithoutLeakingRawOutput() throws Exception {
         try (var script = new Script("{broken secret}", "not json")) {
             var response = script.service().replyWithSources("u", "s", "你好");

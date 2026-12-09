@@ -1,0 +1,75 @@
+{
+  "id": "P17",
+  "version": "dag",
+  "live": false,
+  "deterministic_pass": true,
+  "checks": [
+    [
+      "successful_http",
+      true
+    ],
+    [
+      "one_saved_turn_per_success",
+      true
+    ],
+    [
+      "confirmed_profile_unchanged",
+      true
+    ],
+    [
+      "no_unnecessary_model",
+      true
+    ],
+    [
+      "expected_search_calls",
+      true
+    ],
+    [
+      "bounded_rounds",
+      true
+    ],
+    [
+      "at_most_one_question",
+      true
+    ],
+    [
+      "no_fixed_invitation",
+      true
+    ]
+  ],
+  "turns": [
+    {
+      "input": "帮我查一下演示品牌资料缺失面霜的成分表",
+      "http_status": 200,
+      "response": {
+        "answer": "你问的是“演示品牌资料缺失面霜”。未取得候选成分表\n可以补充完整产品名、市场版本或包装上的成分表，我再帮你核对。",
+        "route": "PRODUCT_SEARCH",
+        "sources": [],
+        "quickReplies": [],
+        "productCandidate": null
+      },
+      "elapsed_ms": 38.75259400001596,
+      "headers": {
+        "X-Workflow-Id": "ee374131-3e18-4638-b498-cc54da5777d4",
+        "X-Workflow-Version": "single-turn-dag-v1",
+        "X-Model-Calls": "0",
+        "X-Tool-Calls": "0",
+        "X-Correction-Count": "0",
+        "X-Input-Tokens": "0",
+        "X-Output-Tokens": "0",
+        "X-Usage-Complete": "true",
+        "X-Workflow-Degraded": "false",
+        "X-Content-Type-Options": "nosniff",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "DENY"
+      },
+      "consultation": {}
+    }
+  ],
+  "model_calls": 0,
+  "search_calls": 1,
+  "provider_records": [],
+  "semantic_review": "PENDING_HUMAN_REVIEW",
+  "driver_completed": true,
+  "initial_history_turns": 0
+}

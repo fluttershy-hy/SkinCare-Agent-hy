@@ -28,8 +28,9 @@ class ChatWorkflowDagTest {
     static volatile List<String> replies = List.of();
     static final HttpServer model = modelServer();
     @Autowired ChatWorkflow workflow;
-    @Autowired ConversationStore conversations;
+    @org.springframework.test.context.bean.override.mockito.MockitoSpyBean ConversationStore conversations;
     @Autowired JdbcTemplate jdbc;
+    @Autowired ProductIngredientStore products;
     @MockitoBean KnowledgeService knowledge;
     @MockitoBean ProductSearchService search;
     @MockitoBean OfficialIngredientService extractor;
@@ -100,6 +101,11 @@ class ChatWorkflowDagTest {
         replies = List.of("broken", "still broken");
         var result = workflow.execute(new ChatRequest("dag-correction", "s", "你好"));
         assertEquals(2, calls.get());
+        assertEquals(2, result.metrics().modelCalls());
+        assertEquals(1, result.metrics().corrections());
+        assertEquals(20, result.metrics().inputTokens());
+        assertEquals(10, result.metrics().outputTokens());
+        assertTrue(result.metrics().usageComplete());
         assertStatus(result, "chat.correct", DagExecutor.Status.SUCCEEDED);
         assertStatus(result, "chat.revalidate", DagExecutor.Status.SUCCEEDED);
         assertFalse(result.response().answer().contains("broken"));
@@ -140,10 +146,94 @@ class ChatWorkflowDagTest {
         } finally { jdbc.execute("ALTER TABLE consultation_state DROP CONSTRAINT dag_deny_save"); }
     }
 
+    @Test void completeSavedFormulaSkipsSearchAndPageVerification() throws Exception {
+        String name = "演示品牌已有保湿面霜";
+        products.saveUserConfirmed("dag-saved", name, "水、甘油、丁二醇、海藻糖、尿囊素");
+        var result = workflow.execute(new ChatRequest("dag-saved", "s", "我可以用" + name + "吗"));
+        assertStatus(result, "product.search", DagExecutor.Status.SKIPPED);
+        assertStatus(result, "product.verify0", DagExecutor.Status.SKIPPED);
+        assertStatus(result, "ingredient.match", DagExecutor.Status.SUCCEEDED);
+        verify(search, never()).search(anyString());
+        verify(extractor, never()).inspect(any(), anyString());
+        assertSavedOnce(result, "dag-saved");
+    }
+
+    @Test void mealUsesOnlyMealBranchAndOneSave() {
+        var result = workflow.execute(new ChatRequest("dag-meal", "s", "给我早餐建议"));
+        assertStatus(result, "meal.plan", DagExecutor.Status.SUCCEEDED);
+        assertStatus(result, "chat.facts", DagExecutor.Status.SKIPPED);
+        assertStatus(result, "product.load", DagExecutor.Status.SKIPPED);
+        assertEquals(0, calls.get());
+        assertSavedOnce(result, "dag-meal");
+    }
+
+    @Test void searchTimeoutSelectsSupplementAndRecordsTimeout() throws Exception {
+        String name = "演示品牌超时舒缓面霜";
+        when(search.search(name)).thenThrow(new java.net.http.HttpTimeoutException("simulated"));
+        var result = workflow.execute(new ChatRequest("dag-timeout", "s", "帮我查一下"+name+"的成分表"));
+        assertStatus(result, "product.search", DagExecutor.Status.TIMED_OUT);
+        assertStatus(result, "product.supplement", DagExecutor.Status.SUCCEEDED);
+        assertTrue(result.degraded());
+        assertSavedOnce(result, "dag-timeout");
+    }
+
+    @Test void unshownRepeatedDraftQuestionNeverBecomesPendingQuestion() throws Exception {
+        replies = List.of("{\"answer\":\"先减少摩擦。\",\"nextQuestion\":{\"field\":\"area\",\"text\":\"泛红在哪里？\"}}");
+        var result = workflow.execute(new ChatRequest("dag-no-draft", "s", "运动后脸颊泛红刺痛"));
+        assertEquals(2, calls.get());
+        assertEquals("先减少摩擦。", result.response().answer());
+        var state = conversations.state("dag-no-draft", "s").consultation();
+        assertNull(state.pendingField());
+        assertNull(state.pendingQuestion());
+        assertSavedOnce(result, "dag-no-draft");
+    }
+
+    @Test void simultaneousUsersAndSessionsKeepFactsIsolated() throws Exception {
+        replies = List.of("{\"answer\":\"先了解缓解情况。\",\"nextQuestion\":{\"field\":\"exerciseDuration\",\"text\":\"休息后多久缓解？\"}}");
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(3);
+        try {
+            var tasks = List.<java.util.concurrent.Callable<ChatWorkflow.Execution>>of(
+                    () -> workflow.execute(new ChatRequest("isolation-a", "s1", "运动后脸颊泛红刺痛")),
+                    () -> workflow.execute(new ChatRequest("isolation-a", "s2", "运动后额头泛红刺痛")),
+                    () -> workflow.execute(new ChatRequest("isolation-b", "s1", "运动后下巴泛红刺痛")));
+            for (var future : pool.invokeAll(tasks)) assertNotNull(future.get().response());
+            assertEquals("脸颊", conversations.state("isolation-a", "s1").consultation().answers().get("area"));
+            assertEquals("额头", conversations.state("isolation-a", "s2").consultation().answers().get("area"));
+            assertEquals("下巴", conversations.state("isolation-b", "s1").consultation().answers().get("area"));
+            assertEquals(1, conversations.find("isolation-a", "s1").size());
+            assertEquals(1, conversations.find("isolation-a", "s2").size());
+            assertEquals(1, conversations.find("isolation-b", "s1").size());
+        } finally { pool.shutdownNow(); }
+    }
+
+    @Test void realProfileToolRoundTripCompletesWithinTheBound() {
+        replies = List.of("__PROFILE_TOOL__", "{\"answer\":\"当前尚未登记已确认画像。\",\"nextQuestion\":null}");
+        var result = workflow.execute(new ChatRequest("dag-profile-tool", "s", "查询我的画像"));
+        assertStatus(result, "chat.generate", DagExecutor.Status.SUCCEEDED);
+        assertFalse(result.degraded());
+        assertEquals(2, result.metrics().modelCalls());
+        assertEquals(1, result.metrics().toolCalls());
+        assertEquals(0, result.metrics().corrections());
+        assertTrue(result.response().answer().contains("尚未登记"));
+        assertSavedOnce(result, "dag-profile-tool");
+    }
+
+    @Test void productDescriptionAnswersPendingQuestionBeforeAnySearch() throws Exception {
+        replies = List.of("{\"answer\":\"我们接着了解运动前的使用情况。\",\"nextQuestion\":{\"field\":\"productsBeforeExercise\",\"text\":\"运动前用了哪些产品？\"}}",
+                "{\"answer\":\"明白，你沿用的是基础保湿产品。\",\"nextQuestion\":null}");
+        workflow.execute(new ChatRequest("dag-pending-product", "s", "运动后脸颊泛红刺痛"));
+        var result = workflow.execute(new ChatRequest("dag-pending-product", "s", "只用包装确认无香精的保湿霜"));
+        assertStatus(result, "chat.facts", DagExecutor.Status.SUCCEEDED);
+        assertStatus(result, "product.search", DagExecutor.Status.SKIPPED);
+        verify(search, never()).search(anyString());
+        assertEquals("只用包装确认无香精的保湿霜", conversations.state("dag-pending-product", "s").consultation().answers().get("productsBeforeExercise"));
+    }
+
     void assertSavedOnce(ChatWorkflow.Execution result, String user) {
         assertEquals(1, result.traces().stream().filter(t -> t.node().equals("response.save") && t.status() == DagExecutor.Status.SUCCEEDED).count());
         assertEquals(1, conversations.find(user, "s").size());
         assertNotNull(conversations.state(user, "s"));
+        verify(conversations, times(1)).saveChat(eq(user), eq("s"), anyString(), any(), any(), nullable(String.class));
     }
     static void assertStatus(ChatWorkflow.Execution result, String node, DagExecutor.Status status) {
         assertEquals(status, result.traces().stream().filter(t -> t.node().equals(node)).findFirst().orElseThrow().status(), node);
@@ -174,7 +264,13 @@ class ChatWorkflowDagTest {
                 }
                 var root = JSON.createObjectNode().put("id", "test").put("object", "chat.completion").put("model", "test");
                 var choice = root.putArray("choices").addObject().put("index", 0).put("finish_reason", "stop");
-                choice.putObject("message").put("role", "assistant").put("content", replies.get(Math.min(index, replies.size() - 1)));
+                var message = choice.putObject("message").put("role", "assistant");
+                if (replies.get(Math.min(index, replies.size() - 1)).equals("__PROFILE_TOOL__")) {
+                    choice.put("finish_reason", "tool_calls");
+                    message.putArray("tool_calls").addObject().put("id", "profile_test").put("type", "function")
+                            .putObject("function").put("name", "getConfirmedProfile").put("arguments", "{}");
+                } else message.put("content", replies.get(Math.min(index, replies.size() - 1)));
+                root.putObject("usage").put("prompt_tokens", 10).put("completion_tokens", 5).put("total_tokens", 15);
                 byte[] bytes = JSON.writeValueAsBytes(root);
                 exchange.getResponseHeaders().set("Content-Type", "application/json");
                 exchange.sendResponseHeaders(200, bytes.length); exchange.getResponseBody().write(bytes); exchange.close();

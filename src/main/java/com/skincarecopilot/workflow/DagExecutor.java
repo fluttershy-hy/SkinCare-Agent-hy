@@ -7,17 +7,19 @@ import org.slf4j.LoggerFactory;
 /** 顺序执行。定时器只中断当前节点，不在后台执行业务；网络客户端同时使用自身超时。 */
 public final class DagExecutor {
     private static final Logger log = LoggerFactory.getLogger(DagExecutor.class);
-    private static final java.util.concurrent.ScheduledExecutorService TIMER =
-            java.util.concurrent.Executors.newSingleThreadScheduledExecutor(task -> {
+    private static final java.util.concurrent.ScheduledThreadPoolExecutor TIMER =
+            new java.util.concurrent.ScheduledThreadPoolExecutor(1, task -> {
                 Thread thread = new Thread(task, "dag-deadline");
                 thread.setDaemon(true);
                 return thread;
             });
+    static { TIMER.setRemoveOnCancelPolicy(true); }
     public enum Status { RUNNING, SUCCEEDED, SKIPPED, FAILED, TIMED_OUT }
-    public record Trace(String node, Status status, long elapsedMs, String errorType) { }
+    public record Trace(String node, Status status, long elapsedMs, String errorType, String skipReason) { }
     public record Result(List<Trace> traces) { }
 
     public <C> Result execute(DagGraph<C> graph, C context, String runId) {
+        String version = context instanceof DagDiagnostics diagnostic ? diagnostic.workflowVersion() : "service-dag-v1";
         List<Trace> traces = new ArrayList<>();
         Set<String> activated = new HashSet<>();
         activated.add(graph.entry());
@@ -27,7 +29,7 @@ public final class DagExecutor {
             Exception failure = null;
             long start = System.nanoTime();
             if (activated.contains(id)) {
-                log.info("dag run={} node={} status=RUNNING", runId, id);
+                log.debug("dag traceId={} workflowVersion={} node={} status=RUNNING", runId, version, id);
                 Thread owner = Thread.currentThread();
                 Object gate = new Object();
                 boolean[] active = {true};
@@ -59,8 +61,11 @@ public final class DagExecutor {
                 }
             }
             long elapsed = (System.nanoTime() - start) / 1_000_000;
-            traces.add(new Trace(id, status, elapsed, failure == null ? "" : failure.getClass().getSimpleName()));
-            log.info("dag run={} node={} status={} elapsedMs={}", runId, id, status, elapsed);
+            String skipReason = status == Status.SKIPPED ? "NO_SELECTED_INCOMING_EDGE" : "";
+            traces.add(new Trace(id, status, elapsed, failure == null ? "" : failure.getClass().getSimpleName(), skipReason));
+            log.debug("dag traceId={} workflowVersion={} node={} status={} elapsedMs={} skipReason={} branch={}",
+                    runId, version, id, status, elapsed, skipReason,
+                    context instanceof DagDiagnostics diagnostic ? diagnostic.branch() : "SERVICE");
             boolean failed = status == Status.FAILED || status == Status.TIMED_OUT;
             boolean recovered = false;
             for (var edge : graph.edges()) if (edge.from().equals(id)
@@ -74,6 +79,8 @@ public final class DagExecutor {
                 throw new IllegalStateException("DAG node failed: " + id, failure);
             }
         }
+        log.info("dag traceId={} workflowVersion={} branch={} nodes={}", runId, version,
+                context instanceof DagDiagnostics diagnostic ? diagnostic.branch() : "SERVICE", traces);
         return new Result(List.copyOf(traces));
     }
 }

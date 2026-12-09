@@ -8,6 +8,7 @@ record ModelChatTurn(String answer, Question nextQuestion) {
     record Question(String field, String text, java.util.List<String> options) {
         Question(String field, String text) { this(field, text, java.util.List.of()); }
     }
+    private static final String WRITE_CLAIM = "(?:已经|已|帮你|为你).{0,8}(?:保存|登记|更新|记录).{0,12}(?:画像|过敏史|过敏原|过敏记录|档案)";
     private static final ObjectMapper JSON = new ObjectMapper().enable(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
 
     static ModelChatTurn parse(String raw) throws java.io.IOException {
@@ -37,8 +38,10 @@ record ModelChatTurn(String answer, Question nextQuestion) {
     }
 
     String problem(SkinConsultation consultation, ConversationId id, boolean explanatory) {
-        if (answer.matches("(?s).*(?:已保存|已登记|已更新)(?:你的|您的)?(?:画像|过敏|档案).*"))
+        if (answer.matches("(?s).*" + WRITE_CLAIM + ".*"))
             return "本轮只有只读画像工具，不能声称保存或更新了画像";
+        if (answer.matches("(?s).*(?:基本就能确认|就能确定).{0,35}(?:在作怪|原因|导致|造成|引起).*"))
+            return "不能由产品质地或一次改善确认个人因果，只能说明可能线索";
         if (answer.contains("？") || answer.contains("?")) return "正文包含追问，请把唯一追问放在 nextQuestion";
         if (answer.contains("需要记录") || answer.contains("观察记录") || answer.contains("是否继续排查"))
             return "不要输出固定的记录或继续邀请";
@@ -58,11 +61,16 @@ record ModelChatTurn(String answer, Question nextQuestion) {
                 || nextQuestion.options().stream().distinct().count() != nextQuestion.options().size())
             return "回答选项应对应当前具体问题，不得包含固定行动按钮或重复选项";
         if (answer.contains(text)) return "正文重复了 nextQuestion";
+        if (text.matches(".*(?:多久|多长时间|多长|缓解时间).*") && !text.matches(".*(?:产品|使用后|用后).*" )
+                && !nextQuestion.field().equals("exerciseDuration"))
+            return "问题正文询问缓解时长，field 应使用 exerciseDuration";
+        if (text.matches(".*(?:凸起|风团|小疹子).*") && !nextQuestion.field().equals("exerciseReaction"))
+            return "问题正文询问凸起或风团，field 应使用 exerciseReaction";
         return consultation.validateQuestion(id, nextQuestion.field());
     }
 
     String safeAnswer() {
-        return answer.replaceAll("[^。！？\n]*(?:已保存|已登记|已更新)(?:你的|您的)?(?:画像|过敏|档案)[^。！？\n]*[。！？]?", "").replaceAll("[^。！？!?\n]*[？?]", "")
+        return answer.replaceAll("[^。！？\n]*" + WRITE_CLAIM + "[^。！？\n]*[。！？]?", "").replaceAll("[^。！？!?\n]*[？?]", "")
                 .replaceAll("[^。！？\n]*(?:需要记录|观察记录|是否继续排查|需要更多具体细节|需要进一步了解你的情况|请补充更多信息)[^。！？\n]*[。！？]?", "").strip();
     }
 

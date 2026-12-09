@@ -1,0 +1,92 @@
+[
+  {
+    "branch": "chat",
+    "concurrency": 1,
+    "baseline_p95_ms": 70.13595100011116,
+    "dag_p95_ms": 68.5575290003726,
+    "increase": -0.022505177120020314,
+    "within_10_percent": true,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  },
+  {
+    "branch": "chat",
+    "concurrency": 5,
+    "baseline_p95_ms": 69.44559999988087,
+    "dag_p95_ms": 82.9230300000745,
+    "increase": 0.19407176264899073,
+    "within_10_percent": false,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  },
+  {
+    "branch": "chat",
+    "concurrency": 10,
+    "baseline_p95_ms": 90.72558200000458,
+    "dag_p95_ms": 198.8660950000849,
+    "increase": 1.191951714347502,
+    "within_10_percent": false,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  },
+  {
+    "branch": "web_product",
+    "concurrency": 1,
+    "baseline_p95_ms": 115.04554400016787,
+    "dag_p95_ms": 117.27927799984172,
+    "increase": 0.019416084465388783,
+    "within_10_percent": true,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  },
+  {
+    "branch": "web_product",
+    "concurrency": 5,
+    "baseline_p95_ms": 144.5177479999984,
+    "dag_p95_ms": 122.07490699984191,
+    "increase": -0.1552947047040667,
+    "within_10_percent": true,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  },
+  {
+    "branch": "web_product",
+    "concurrency": 10,
+    "baseline_p95_ms": 192.02965400018002,
+    "dag_p95_ms": 167.34144199972434,
+    "increase": -0.12856458097056478,
+    "within_10_percent": true,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  },
+  {
+    "branch": "saved_product",
+    "concurrency": 1,
+    "baseline_p95_ms": 63.081098000111524,
+    "dag_p95_ms": 65.04386100004922,
+    "increase": 0.031114914961280826,
+    "within_10_percent": true,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  },
+  {
+    "branch": "saved_product",
+    "concurrency": 5,
+    "baseline_p95_ms": 62.624178000078246,
+    "dag_p95_ms": 69.81029300004593,
+    "increase": 0.11474984949037914,
+    "within_10_percent": false,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  },
+  {
+    "branch": "saved_product",
+    "concurrency": 10,
+    "baseline_p95_ms": 117.18135099999927,
+    "dag_p95_ms": 108.14971199988577,
+    "increase": -0.07707403032171523,
+    "within_10_percent": true,
+    "normal_model_calls_unchanged": true,
+    "failure_rate_ok": true
+  }
+]

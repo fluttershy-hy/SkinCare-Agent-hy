@@ -38,11 +38,11 @@ public class IngredientEvidenceService {
         } else if (plan != null && plan.currentState().equals("正在泛红或不适")) {
             decision = "PAUSE_DURING_DISCOMFORT";
             reason = "用户自述目前泛红或不适，不应仅凭成分表推荐现在尝试新产品。";
-            nextQuestion = "目前是哪个部位不适？是否在使用这款产品后才出现？";
+            nextQuestion = plan.bodyArea().equals("未说明") ? "目前是哪个部位不适？" : "是否在使用这款产品后才出现不适？";
         } else if (plan != null && plan.suitabilityQuestion() && plan.currentState().equals("不确定")) {
             decision = "ASK_CURRENT_STATE";
             reason = "缺少当前皮肤状态，暂不能给个人适用建议。";
-            nextQuestion = "你准备把它用在什么部位？现在皮肤稳定，还是正在泛红、刺痛或破损？";
+            nextQuestion = plan.bodyArea().equals("未说明") ? "你准备把它用在什么部位？" : "现在皮肤稳定，还是正在泛红、刺痛或破损？";
         } else if (plan != null && plan.suitabilityQuestion() && relevantSources == 0) {
             decision = "EVIDENCE_GAP";
             reason = "没有检索到直接相关的专业资料，只能解释成分表，不能给出个人适用判断。";

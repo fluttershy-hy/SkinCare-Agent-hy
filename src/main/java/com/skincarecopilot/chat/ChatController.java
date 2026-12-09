@@ -23,7 +23,17 @@ public class ChatController {
     @PostMapping
     public ResponseEntity<ChatResponse> chat(@RequestBody ChatRequest request) {
         var execution = workflow.execute(request);
-        return ResponseEntity.ok().header("X-Workflow-Id", execution.runId()).body(execution.response());
+        var metrics = execution.metrics();
+        return ResponseEntity.ok().header("X-Workflow-Id", execution.runId())
+                .header("X-Workflow-Version", execution.workflowVersion())
+                .header("X-Model-Calls", Integer.toString(metrics.modelCalls()))
+                .header("X-Tool-Calls", Integer.toString(metrics.toolCalls()))
+                .header("X-Correction-Count", Integer.toString(metrics.corrections()))
+                .header("X-Input-Tokens", Integer.toString(metrics.inputTokens()))
+                .header("X-Output-Tokens", Integer.toString(metrics.outputTokens()))
+                .header("X-Usage-Complete", Boolean.toString(metrics.usageComplete()))
+                .header("X-Workflow-Degraded", Boolean.toString(execution.degraded()))
+                .body(execution.response());
     }
 
     @org.springframework.web.bind.annotation.GetMapping("/sessions")

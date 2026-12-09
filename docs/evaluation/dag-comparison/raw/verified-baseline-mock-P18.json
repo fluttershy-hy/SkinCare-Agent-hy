@@ -1,0 +1,62 @@
+{
+  "id": "P18",
+  "version": "baseline",
+  "live": false,
+  "deterministic_pass": false,
+  "checks": [
+    [
+      "successful_http",
+      false
+    ],
+    [
+      "confirmed_profile_unchanged",
+      true
+    ],
+    [
+      "no_unnecessary_model",
+      true
+    ],
+    [
+      "expected_search_calls",
+      true
+    ],
+    [
+      "bounded_rounds",
+      true
+    ],
+    [
+      "at_most_one_question",
+      true
+    ],
+    [
+      "no_fixed_invitation",
+      true
+    ]
+  ],
+  "turns": [
+    {
+      "input": "帮我查一下演示品牌网络超时面霜的成分表",
+      "http_status": 502,
+      "response": {
+        "answer": "联网查询暂时失败，可以稍后重试或发包装上的成分表。",
+        "route": null,
+        "sources": [],
+        "quickReplies": [],
+        "productCandidate": null
+      },
+      "elapsed_ms": 36.44463099999484,
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "DENY"
+      },
+      "consultation": {}
+    }
+  ],
+  "model_calls": 0,
+  "search_calls": 1,
+  "provider_records": [],
+  "semantic_review": "PENDING_HUMAN_REVIEW",
+  "driver_completed": false,
+  "initial_history_turns": 0
+}

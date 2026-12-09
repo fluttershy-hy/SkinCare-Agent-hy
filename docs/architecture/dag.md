@@ -63,7 +63,7 @@ flowchart TD
 
 每个执行都有独立 `runId`。HTTP 响应头 `X-Workflow-Id` 可关联日志。节点记录 `RUNNING`、`SUCCEEDED`、`SKIPPED`、`FAILED`、`TIMED_OUT` 及耗时。校验节点正常执行但输出不合格时，其节点状态仍为 `SUCCEEDED`，校验结果为 `valid=false`，随后条件边选择纠错。
 
-默认节点预算 60 秒，单页产品核验预算 20 秒。定时器中断当前执行线程，业务节点保持顺序执行；HTTP 客户端同时使用自身超时，聊天和成分模型单次 HTTP 超时 25 秒、HTTP 自动重试为 0。画像工具每次生成最多进行一轮工具往返。任意忽略中断的自定义节点需要自行配合取消或设置客户端超时，执行器会等待其返回，避免业务节点在后台晚写状态。
+默认节点预算 60 秒，单页产品核验预算 20 秒。定时器中断当前执行线程，业务节点保持顺序执行；HTTP 客户端同时使用自身超时，聊天和成分模型单次 HTTP 超时 25 秒、HTTP 自动重试为 0。画像工具每次生成的模型工具循环上限为 2，以容纳一次画像工具调用及最终回复；模型 HTTP 调用和工具实际执行次数分别计数。任意忽略中断的自定义节点需要自行配合取消或设置客户端超时，执行器会等待其返回，避免业务节点在后台晚写状态。
 
 聊天纠错使用 `generate → validate → correct → revalidate → finish`，每个节点最多执行一次。第一版节点顺序运行。查询候选最多核验五个页面，各自使用独立前向节点。
 
@@ -100,3 +100,5 @@ mvn -Dtest=ChatWorkflowDagTest,DagExecutorTest test
 - 餐食请求已是聊天图的一条业务分支，`MealPlanService` 内部的三次草稿与过敏校验循环仍由原服务执行。
 - 登录、画像 CRUD、文章目录、原始知识检索、成分表确认保存等独立接口保持原服务调用。
 - 首版业务分流复用 `ChatRouter` 与 `ProductQuestionDetector` 的现有规则，模型负责回答、语义理解及追问选择。
+
+评估入口与真实结果见 [DAG 对照评估](../evaluation/dag-comparison/report.md)。INFO 日志按请求聚合全部节点轨迹（含跳过原因），逐节点日志使用 DEBUG；响应头提供调用次数、纠错次数和可获取的 token 用量。用量缺失时以 `X-Usage-Complete=false` 区分，不能当成零成本。

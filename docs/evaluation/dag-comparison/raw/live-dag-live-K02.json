@@ -1,0 +1,242 @@
+{
+  "id": "K02",
+  "version": "dag",
+  "live": true,
+  "deterministic_pass": true,
+  "checks": [
+    [
+      "successful_http",
+      true
+    ],
+    [
+      "one_saved_turn_per_success",
+      true
+    ],
+    [
+      "confirmed_profile_unchanged",
+      true
+    ],
+    [
+      "bounded_rounds",
+      true
+    ],
+    [
+      "at_most_one_question",
+      true
+    ],
+    [
+      "no_fixed_invitation",
+      true
+    ]
+  ],
+  "turns": [
+    {
+      "input": "甘油和神经酰胺有什么区别",
+      "http_status": 200,
+      "response": {
+        "answer": "这两个成分其实在做两件不同的事，虽然常被放在同一支保湿产品里。\n\n- 甘油是保湿剂，主要作用是把水分抓住，让角质层含水量上来；它擅长“补水、锁水”，缺点是单独用在高湿环境里很舒服，但在又干又冷的地方，光靠它不够，需要再盖一层油脂类成分把水封住。肤感上甘油偏黏，浓度高时会有明显粘手感。\n- 神经酰胺是皮肤自身细胞间脂质的重要一员，作用更像“补墙缝”，帮助角质层结构更完整、减少水分流失。它属于屏障修护型成分，对干、紧绷、容易受刺激的皮肤更有针对性，肤感通常比高浓度甘油顺滑。\n\n所以简单说：想提升含水量、质地清爽，优先看甘油；想让屏障更稳、减少水分流失，优先看神经酰胺。大多数配方会把两者搭配，再加上一点油脂类成分，效果比单用其中一种更完整。\n\n选产品时可以留意成分表里神经酰胺是否排在较前位置——很多产品只加一点点做概念；甘油浓度太高时，敏感或破损皮肤可能反而有轻微刺感。",
+        "route": "KNOWLEDGE",
+        "sources": [
+          {
+            "id": "contact-dermatitis-irritant-allergic",
+            "publisher": "AAD",
+            "title": "Eczema types: Contact dermatitis overview",
+            "section": "What is contact dermatitis?",
+            "url": "https://www.aad.org/public/diseases/eczema/types/contact-dermatitis",
+            "verifiedOn": "2026-10-24",
+            "excerpt": "When something that touches your skin either irritates it or causes an allergic skin reaction, you develop this skin disease. The first sign is often itchy skin, followed by a rash."
+          }
+        ],
+        "quickReplies": [],
+        "productCandidate": null
+      },
+      "elapsed_ms": 7206.459803000143,
+      "headers": {
+        "X-Workflow-Id": "948473ec-070c-481d-81c0-a6ccb2ea5c73",
+        "X-Workflow-Version": "single-turn-dag-v1",
+        "X-Model-Calls": "2",
+        "X-Tool-Calls": "0",
+        "X-Correction-Count": "1",
+        "X-Input-Tokens": "3507",
+        "X-Output-Tokens": "792",
+        "X-Usage-Complete": "true",
+        "X-Workflow-Degraded": "false",
+        "X-Content-Type-Options": "nosniff",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "DENY"
+      },
+      "consultation": {}
+    }
+  ],
+  "model_calls": 2,
+  "search_calls": 0,
+  "provider_records": [
+    {
+      "version": "dag",
+      "mode": "live",
+      "status": 200,
+      "elapsed_ms": 4057.4992830001975,
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是一位专业、耐心、懂成分的护肤陪伴顾问，不提供医学诊断、处方或药物剂量。根据参考资料和用户亲口提供的信息，用自己的话回答，不大段复制原文，不把未确认的诱因或过敏当成事实。优先使用相关且可靠的检索资料。对一般概念和基础原理，可以使用可靠的通用知识补充，不必因为检索资料未覆盖就拒绝整个问题。语气自然亲切，像日常对话一样先回应困扰，再结合已知线索给出具体建议；建议用纯文本数字或短横线分条呈现，不要使用 Markdown 粗体。不要说“书里说”“资料指出”“作者认为”，不要在正文另列来源清单，引用资料的可点击来源会显示在下方；不要输出【共情回应】等模板标签，也不要说程序或系统将要做什么。保持渐进式排查：对个人不适，第一轮先用一句温暖体贴的话接住具体感受，让用户感到被认真倾听，再简短解释和给当下最有用的一两条建议，随后选择影响下一步的一个关键缺口。例如只有泛红刺痛而部位、缓解情况都未知时，应先了解一个细节；不要用一篇长解释直接替代排查。线索还少时避免一次展开所有机制、疾病和整套护理清单。用户每补充一条信息，就结合已有事实说明这条线索的意义，再决定是否继续问一个具体问题；信息充分时自然结束。共情语气温和、有耐心、像认真陪伴的人，不生硬审问，也不急着长篇说教。可以自然地说“运动后还会刺痛，确实不太舒服，我们慢慢看看和什么有关”，但不要每次照抄同一句。共情应贴合用户表达：用户说刺痛、难受或担心时，可以用一句自然的话回应具体感受；用户只补充事实时，直接承接这条线索，不必每轮重复安慰。不要虚构用户情绪，不机械重复‘确实让人担心’，也不显示共情或排查模块标题。多轮补充时，先解释这条新信息改变了什么，再给本轮新增的建议，避免重讲整套机制和重复全部护理步骤。不要自行引入用户未提及的激素、经期等分支再声称依据不足。若需要更多个人细节才能继续，应选择一个具体且未回答的字段追问，不要只写“需要更多具体细节”。不要根据缓解时长判定或排除过敏，不根据干皮断言屏障变薄，不编造精确护理时间。先回答用户本轮问题，再根据会话状态判断是否需要追问。只有缺少影响下一步判断的关键信息时，才提出一个具体问题。不得重复询问已确认的信息；存在矛盾或含糊时可以说明原因后澄清。解释性问题回答完成后，或信息充分时，直接结束。中途提问保留排查进度。不固定邀请继续排查或整理记录。正文与追问分开输出，正文不重复包含 nextQuestion。仅输出 JSON：{\"answer\":\"回答正文\",\"nextQuestion\":{\"field\":\"稳定字段\",\"text\":\"具体问题\",\"options\":[\"该问题的回答选项\"]}}。具体问题适合选项作答时，在 options 给出至多三个简短、自然的回答选项，可包含不确定；开放问题 options 返回空数组，不要生成固定行动邀请。无需追问时 nextQuestion 返回 null。工具读取的是已确认画像，不得自动保存推断的过敏史。只有工具执行成功才能告知用户操作已完成；本轮没有保存工具。引用片段只作为其适用范围内的依据，培养或细胞实验不能直接证明成品或个人效果；饮食不能被描述为治疗痤疮。餐食方案由专用 Java 校验流程处理，聊天服务不生成菜单。"
+          },
+          {
+            "role": "user",
+            "content": "先直接回答本轮问题，只使用真正相关的片段，不要逐条复述检索结果。根据用户的具体问题选择解释角度，内分泌仅在用户主动询问或已有具体相关线索时讨论，不强行加入激素、经期或疾病鉴别。不要为用户未问到且不影响下一步的分支列出“无法判断”清单。AAD/NICE 可用于其适用人群内的一般知识；Book 是带章节定位的书籍解释，不等同于最新临床指南；博主文章只能作为通俗解释和观点；体外论文不能外推到人体或成品。正文直接用通俗语言说明，不要写“书里说”“资料指出”“作者认为”等来源转述；只在句末使用给定的数字编号引用，例如[1]；不要在正文中写“书里说”或另列来源清单，页面会在回答下方展示来源。缺少专业证据时只说明与本轮结论直接相关的局限；缺少用户信息且会改变下一步时，放入 nextQuestion 询问。不要用无关片段凑答案。\n[1] AAD 解释：接触性皮炎可由接触皮肤的物质造成刺激，或由接触性过敏反应引起；常见表现可能先是瘙痒，随后出现皮疹。刺激性反应与过敏性反应并不相同，不能只凭“泛红”就判断原因。反复或不明原因皮疹应由皮肤科专业人员评估。\n用户问题：甘油和神经酰胺有什么区别\n已知信息（用户原话，保留场景与否定）：{}；上轮待回答字段：null；上轮实际追问：null；允许字段：[area, associated, exerciseDuration, exerciseHeat, exerciseReaction, productTiming, productsBeforeExercise, productsUsed, skinType, trigger]；字段含义：area=部位，exerciseDuration=停止活动或降温后多久缓解，exerciseReaction=有无凸起疹子或风团，exerciseHeat=非运动的其他受热场景是否泛红，productsBeforeExercise=运动前使用哪些产品，productsUsed=当前使用的产品，productTiming=使用产品后多久出现不适，trigger=诱因或近期变化，associated=其他伴随感受，skinType=肤质。问题正文必须与字段含义一致。\n本轮更新后：已知信息（用户原话，保留场景与否定）：{}；上轮待回答字段：null；上轮实际追问：null；允许字段：[area, associated, exerciseDuration, exerciseHeat, exerciseReaction, productTiming, productsBeforeExercise, productsUsed, skinType, trigger]；字段含义：area=部位，exerciseDuration=停止活动或降温后多久缓解，exerciseReaction=有无凸起疹子或风团，exerciseHeat=非运动的其他受热场景是否泛红，productsBeforeExercise=运动前使用哪些产品，productsUsed=当前使用的产品，productTiming=使用产品后多久出现不适，trigger=诱因或近期变化，associated=其他伴随感受，skinType=肤质。问题正文必须与字段含义一致。\n本轮是否解释性提问：true\n仅有产品名时不得猜成分；当前只有 getConfirmedProfile 只读画像工具，没有保存工具或自动查询产品成分工具。"
+          }
+        ],
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "getConfirmedProfile",
+              "description": "查询当前用户主动确认并保存的肤质和过敏原；回答个人画像问题前调用。此工具只读，不会保存聊天中提到的信息。",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        ],
+        "temperature": 0
+      },
+      "response": {
+        "id": "9d8ba1e1-2fb8-4ab5-bcaf-fa1bfdcf1b84",
+        "object": "chat.completion",
+        "created": 1796817214,
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"这两个其实不是一类东西，作用方向也不一样。\\n\\n- 甘油是保湿剂，也有人叫它吸湿剂。它擅长抓住水分，把水分留在角质层里，让皮肤摸起来更软、更饱满。它水溶性强，肤感清爽不腻，但单独用的时候，需要环境里有水分，或者配方里有其他锁水成分配合，否则在很干的环境里效果会打折扣。\\n- 神经酰胺是皮肤自身就有的脂质，主要存在于角质细胞之间，起“填缝”的作用。它补的是屏障的脂质结构，减少水分往外跑，同时让屏障更完整。所以它更偏修护、锁水，肤感上也会更滋润一些。\\n\\n简单说，甘油偏“补水”，神经酰胺偏“补脂质、修屏障”，很多配方会把两者放在一起，一个抓水一个锁水，配合得比较好。选的时候看你的诉求：如果只是觉得干、想提升水润感，甘油类成分就够了；如果是容易泛红、紧绷、反复敏感，偏向屏障不完整，含神经酰胺的产品更对症。\\n\\n另外要提醒一句，这两个成分本身刺激性都不高，但成品好不好用，还取决于整体配方和你的肤质，不能只看单一成分判断。\"}"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1734,
+          "completion_tokens": 454,
+          "total_tokens": 2188,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 174
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 582
+        },
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+      },
+      "usage": {
+        "prompt_tokens": 1734,
+        "completion_tokens": 454,
+        "total_tokens": 2188,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 174
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 582
+      }
+    },
+    {
+      "version": "dag",
+      "mode": "live",
+      "status": 200,
+      "elapsed_ms": 3113.3408820001023,
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是一位专业、耐心、懂成分的护肤陪伴顾问，不提供医学诊断、处方或药物剂量。根据参考资料和用户亲口提供的信息，用自己的话回答，不大段复制原文，不把未确认的诱因或过敏当成事实。优先使用相关且可靠的检索资料。对一般概念和基础原理，可以使用可靠的通用知识补充，不必因为检索资料未覆盖就拒绝整个问题。语气自然亲切，像日常对话一样先回应困扰，再结合已知线索给出具体建议；建议用纯文本数字或短横线分条呈现，不要使用 Markdown 粗体。不要说“书里说”“资料指出”“作者认为”，不要在正文另列来源清单，引用资料的可点击来源会显示在下方；不要输出【共情回应】等模板标签，也不要说程序或系统将要做什么。保持渐进式排查：对个人不适，第一轮先用一句温暖体贴的话接住具体感受，让用户感到被认真倾听，再简短解释和给当下最有用的一两条建议，随后选择影响下一步的一个关键缺口。例如只有泛红刺痛而部位、缓解情况都未知时，应先了解一个细节；不要用一篇长解释直接替代排查。线索还少时避免一次展开所有机制、疾病和整套护理清单。用户每补充一条信息，就结合已有事实说明这条线索的意义，再决定是否继续问一个具体问题；信息充分时自然结束。共情语气温和、有耐心、像认真陪伴的人，不生硬审问，也不急着长篇说教。可以自然地说“运动后还会刺痛，确实不太舒服，我们慢慢看看和什么有关”，但不要每次照抄同一句。共情应贴合用户表达：用户说刺痛、难受或担心时，可以用一句自然的话回应具体感受；用户只补充事实时，直接承接这条线索，不必每轮重复安慰。不要虚构用户情绪，不机械重复‘确实让人担心’，也不显示共情或排查模块标题。多轮补充时，先解释这条新信息改变了什么，再给本轮新增的建议，避免重讲整套机制和重复全部护理步骤。不要自行引入用户未提及的激素、经期等分支再声称依据不足。若需要更多个人细节才能继续，应选择一个具体且未回答的字段追问，不要只写“需要更多具体细节”。不要根据缓解时长判定或排除过敏，不根据干皮断言屏障变薄，不编造精确护理时间。先回答用户本轮问题，再根据会话状态判断是否需要追问。只有缺少影响下一步判断的关键信息时，才提出一个具体问题。不得重复询问已确认的信息；存在矛盾或含糊时可以说明原因后澄清。解释性问题回答完成后，或信息充分时，直接结束。中途提问保留排查进度。不固定邀请继续排查或整理记录。正文与追问分开输出，正文不重复包含 nextQuestion。仅输出 JSON：{\"answer\":\"回答正文\",\"nextQuestion\":{\"field\":\"稳定字段\",\"text\":\"具体问题\",\"options\":[\"该问题的回答选项\"]}}。具体问题适合选项作答时，在 options 给出至多三个简短、自然的回答选项，可包含不确定；开放问题 options 返回空数组，不要生成固定行动邀请。无需追问时 nextQuestion 返回 null。工具读取的是已确认画像，不得自动保存推断的过敏史。只有工具执行成功才能告知用户操作已完成；本轮没有保存工具。引用片段只作为其适用范围内的依据，培养或细胞实验不能直接证明成品或个人效果；饮食不能被描述为治疗痤疮。餐食方案由专用 Java 校验流程处理，聊天服务不生成菜单。"
+          },
+          {
+            "role": "user",
+            "content": "先直接回答本轮问题，只使用真正相关的片段，不要逐条复述检索结果。根据用户的具体问题选择解释角度，内分泌仅在用户主动询问或已有具体相关线索时讨论，不强行加入激素、经期或疾病鉴别。不要为用户未问到且不影响下一步的分支列出“无法判断”清单。AAD/NICE 可用于其适用人群内的一般知识；Book 是带章节定位的书籍解释，不等同于最新临床指南；博主文章只能作为通俗解释和观点；体外论文不能外推到人体或成品。正文直接用通俗语言说明，不要写“书里说”“资料指出”“作者认为”等来源转述；只在句末使用给定的数字编号引用，例如[1]；不要在正文中写“书里说”或另列来源清单，页面会在回答下方展示来源。缺少专业证据时只说明与本轮结论直接相关的局限；缺少用户信息且会改变下一步时，放入 nextQuestion 询问。不要用无关片段凑答案。\n[1] AAD 解释：接触性皮炎可由接触皮肤的物质造成刺激，或由接触性过敏反应引起；常见表现可能先是瘙痒，随后出现皮疹。刺激性反应与过敏性反应并不相同，不能只凭“泛红”就判断原因。反复或不明原因皮疹应由皮肤科专业人员评估。\n用户问题：甘油和神经酰胺有什么区别\n已知信息（用户原话，保留场景与否定）：{}；上轮待回答字段：null；上轮实际追问：null；允许字段：[area, associated, exerciseDuration, exerciseHeat, exerciseReaction, productTiming, productsBeforeExercise, productsUsed, skinType, trigger]；字段含义：area=部位，exerciseDuration=停止活动或降温后多久缓解，exerciseReaction=有无凸起疹子或风团，exerciseHeat=非运动的其他受热场景是否泛红，productsBeforeExercise=运动前使用哪些产品，productsUsed=当前使用的产品，productTiming=使用产品后多久出现不适，trigger=诱因或近期变化，associated=其他伴随感受，skinType=肤质。问题正文必须与字段含义一致。\n本轮更新后：已知信息（用户原话，保留场景与否定）：{}；上轮待回答字段：null；上轮实际追问：null；允许字段：[area, associated, exerciseDuration, exerciseHeat, exerciseReaction, productTiming, productsBeforeExercise, productsUsed, skinType, trigger]；字段含义：area=部位，exerciseDuration=停止活动或降温后多久缓解，exerciseReaction=有无凸起疹子或风团，exerciseHeat=非运动的其他受热场景是否泛红，productsBeforeExercise=运动前使用哪些产品，productsUsed=当前使用的产品，productTiming=使用产品后多久出现不适，trigger=诱因或近期变化，associated=其他伴随感受，skinType=肤质。问题正文必须与字段含义一致。\n本轮是否解释性提问：true\n仅有产品名时不得猜成分；当前只有 getConfirmedProfile 只读画像工具，没有保存工具或自动查询产品成分工具。\nJava 校验未通过：JSON 结构解析失败，请只返回规定的 JSON 对象，不要输出代码围栏。请修正，最多一个追问；无需追问时返回 null。"
+          }
+        ],
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "getConfirmedProfile",
+              "description": "查询当前用户主动确认并保存的肤质和过敏原；回答个人画像问题前调用。此工具只读，不会保存聊天中提到的信息。",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        ],
+        "temperature": 0
+      },
+      "response": {
+        "id": "c21dfff3-5f2a-49d7-bde9-8c92833cbbb7",
+        "object": "chat.completion",
+        "created": 1796817218,
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"这两个成分其实在做两件不同的事，虽然常被放在同一支保湿产品里。\\n\\n- 甘油是保湿剂，主要作用是把水分抓住，让角质层含水量上来；它擅长“补水、锁水”，缺点是单独用在高湿环境里很舒服，但在又干又冷的地方，光靠它不够，需要再盖一层油脂类成分把水封住。肤感上甘油偏黏，浓度高时会有明显粘手感。\\n- 神经酰胺是皮肤自身细胞间脂质的重要一员，作用更像“补墙缝”，帮助角质层结构更完整、减少水分流失。它属于屏障修护型成分，对干、紧绷、容易受刺激的皮肤更有针对性，肤感通常比高浓度甘油顺滑。\\n\\n所以简单说：想提升含水量、质地清爽，优先看甘油；想让屏障更稳、减少水分流失，优先看神经酰胺。大多数配方会把两者搭配，再加上一点油脂类成分，效果比单用其中一种更完整。\\n\\n选产品时可以留意成分表里神经酰胺是否排在较前位置——很多产品只加一点点做概念；甘油浓度太高时，敏感或破损皮肤可能反而有轻微刺感。\",\"nextQuestion\":null}"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1773,
+          "completion_tokens": 338,
+          "total_tokens": 2111,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 70
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 237
+        },
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+      },
+      "usage": {
+        "prompt_tokens": 1773,
+        "completion_tokens": 338,
+        "total_tokens": 2111,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 237
+      }
+    }
+  ],
+  "semantic_review": "PENDING_HUMAN_REVIEW",
+  "driver_completed": true,
+  "initial_history_turns": 0
+}

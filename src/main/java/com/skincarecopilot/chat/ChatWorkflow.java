@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class ChatWorkflow {
     enum Branch { CHAT, PRODUCT, MEAL, SUPPLEMENT }
-    public static final class Execution {
+    public static final class Execution implements com.skincarecopilot.workflow.DagDiagnostics {
         final ChatRequest request;
         final String runId = UUID.randomUUID().toString();
         ConversationId id;
@@ -33,6 +33,17 @@ public class ChatWorkflow {
         boolean committed;
         DagExecutor.Result trace;
         Execution(ChatRequest request) { this.request = request; }
+        public String workflowVersion() { return "single-turn-dag-v1"; }
+        public String branch() { return branch == null ? "UNSELECTED" : branch.name(); }
+        public com.skincarecopilot.workflow.CallMetrics.Snapshot metrics() {
+            if (chat != null) return chat.metrics.snapshot();
+            if (ingredients != null) return ingredients.metrics.snapshot();
+            return new com.skincarecopilot.workflow.CallMetrics().snapshot();
+        }
+        public boolean degraded() {
+            return trace.traces().stream().anyMatch(t -> t.status() == DagExecutor.Status.FAILED || t.status() == DagExecutor.Status.TIMED_OUT)
+                    || chat != null && chat.problem != null || ingredients != null && ingredients.invalidOutput();
+        }
         public String runId() { return runId; }
         public ChatResponse response() { return response; }
         public List<DagExecutor.Trace> traces() { return trace.traces(); }
@@ -71,6 +82,11 @@ public class ChatWorkflow {
                 : new ConversationId(request.userId(), request.sessionId());
         return locks.within(key, () -> {
             execution.trace = new DagExecutor().execute(graph, execution, execution.runId);
+            var metrics = execution.metrics();
+            org.slf4j.LoggerFactory.getLogger(ChatWorkflow.class).info(
+                    "dag request traceId={} workflowVersion={} branch={} modelCalls={} toolCalls={} corrections={} inputTokens={} outputTokens={} usageComplete={} degraded={}",
+                    execution.runId(), execution.workflowVersion(), execution.branch(), metrics.modelCalls(), metrics.toolCalls(),
+                    metrics.corrections(), metrics.inputTokens(), metrics.outputTokens(), metrics.usageComplete(), execution.degraded());
             if (!execution.committed) throw new IllegalStateException("Graph did not commit a final response");
             return execution;
         });
@@ -151,6 +167,17 @@ public class ChatWorkflow {
             c.branch = Branch.MEAL;
             return;
         }
+        var progress = chat.snapshot(c.id).consultation();
+        boolean answeringPending = progress != null && (progress.pendingField() != null || progress.awaiting() != null)
+                && !ProductQuestionDetector.requestsLookup(r.message())
+                && !r.message().matches(".*(?:[？?]|吗|怎么|为什么|帮我).*")
+                && (r.productName() == null || r.productName().isBlank());
+        if (answeringPending) {
+            c.branch = Branch.CHAT;
+            c.chat = chat.turn(r.userId(), r.sessionId(), r.message().strip());
+            c.chat.traceId = c.runId;
+            return;
+        }
         if (r.productName() != null && !r.productName().isBlank())
             c.productName = ProductQuestionDetector.requestsLookup(r.message())
                     ? ProductQuestionDetector.exactProductName(r.message()).orElse(r.productName().strip()) : r.productName().strip();
@@ -175,6 +202,7 @@ public class ChatWorkflow {
         else {
             c.branch = Branch.CHAT;
             c.chat = chat.turn(r.userId(), r.sessionId(), r.message().strip());
+            c.chat.traceId = c.runId;
         }
     }
 
@@ -225,6 +253,7 @@ public class ChatWorkflow {
                 new IngredientRequest.Product(c.productName, names), null, null, r.concern(),
                 r.confirmedIngredientAllergies(), r.allergiesConfirmed(), c.analysisQuestion,
                 r.bodyArea(), r.currentState(), r.sensitive()));
+        c.ingredients.traceId = c.runId;
     }
 
     private void supplement(Execution c) {

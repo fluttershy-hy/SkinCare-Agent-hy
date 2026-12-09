@@ -1,0 +1,95 @@
+{
+  "id": "P15",
+  "version": "baseline",
+  "live": false,
+  "deterministic_pass": false,
+  "checks": [
+    [
+      "successful_http",
+      true
+    ],
+    [
+      "one_saved_turn_per_success",
+      true
+    ],
+    [
+      "confirmed_profile_unchanged",
+      true
+    ],
+    [
+      "expected_search_calls",
+      true
+    ],
+    [
+      "bounded_rounds",
+      true
+    ],
+    [
+      "at_most_one_question",
+      false
+    ],
+    [
+      "no_fixed_invitation",
+      true
+    ]
+  ],
+  "turns": [
+    {
+      "input": "我可以用演示品牌舒缓保湿面霜吗",
+      "http_status": 200,
+      "response": {
+        "answer": "根据你此前保存的网页候选成分表：\n我会结合这些线索，先给你当前用得上的解释。\n\n想进一步结合你的情况，先确认：你准备把它用在什么部位？现在皮肤稳定，还是正在泛红、刺痛或破损？",
+        "route": "PRODUCT_SEARCH",
+        "sources": [],
+        "quickReplies": [],
+        "productCandidate": null
+      },
+      "elapsed_ms": 84.06202800006213,
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "DENY"
+      },
+      "consultation": {}
+    }
+  ],
+  "model_calls": 1,
+  "search_calls": 0,
+  "provider_records": [
+    {
+      "version": "baseline",
+      "mode": "script",
+      "status": 200,
+      "elapsed_ms": 50.18951400006699,
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "你是认真、会讲人话的护肤成分讲解员。先用一两句直接回答用户，再自然地解释为什么，最后说仍不知道什么。不要堆砌小标题、机械罗列或说教。先依据真实成分名称和顺序回答；有直接相关的片段才引用。Book 条目来自有章节定位的书籍，只用于解释一般概念，不等同于最新临床指南。不要介绍检索失败、无关文章或内部字段名。绝不推断准确浓度、疗效或个人致敏原因；没有证据就明确不知道。用户填写的‘脂皮’等词不是已核实诊断；不可仅凭脂肪醇、甘油三酯或霜体判断马拉色菌风险，不可直接下结论说面部不能用、身体适合用。部位和状态只能作为讨论条件。用到专业资料时在对应句末标来源 ID，页面会在下方展示来源。没有资料支持的功效不能编造。只输出 JSON 对象，字段 answer 为中文自然语言字符串，不要 Markdown 代码围栏。Java 决策决定是否追问或暂停尝试；你只能解释已知信息，不得覆盖该决策。不要自己提出追问，Java 会在回答末尾附上最关键的问题。不可自行增删过敏提示，Java 会另行显示。\n问题：我可以用演示品牌舒缓保湿面霜吗\n肤质（用户输入优先，否则已确认画像）：干皮 敏感肌\n使用部位：未说明；当前状态：不确定；自述敏感：false\n关注问题：null\n产品成分与顺序：[{\"name\":\"演示品牌舒缓保湿面霜\",\"ingredients\":[{\"position\":1,\"raw\":\"水\",\"normalized\":\"水\",\"recognized\":false},{\"position\":2,\"raw\":\"甘油\",\"normalized\":\"GLYCERIN\",\"recognized\":true},{\"position\":3,\"raw\":\"丁二醇\",\"normalized\":\"丁二醇\",\"recognized\":false},{\"position\":4,\"raw\":\"海藻糖\",\"normalized\":\"海藻糖\",\"recognized\":false},{\"position\":5,\"raw\":\"尿囊素\",\"normalized\":\"尿囊素\",\"recognized\":false}]}]\n已确认过敏成分命中：[]\nJava 分层判断（UNKNOWN 表示不能判定个人适用）：{\"decision\":\"ASK_CURRENT_STATE\",\"reason\":\"缺少当前皮肤状态，暂不能给个人适用建议。\",\"regulatoryStatus\":\"未核实具体地区、用途和浓度，不能判定法规禁限用状态。\",\"signals\":[],\"nextQuestion\":\"你准备把它用在什么部位？现在皮肤稳定，还是正在泛红、刺痛或破损？\"}\n相关证据片段：[来源 book-skin-barrier · Book] 书中说明角质层及细胞间脂质参与限制外界物质进入和体内水分流失。屏障状态是理解干燥与受刺激的背景，不能从一张成分表诊断某个人“屏障受损”。\n\n固定局限：[\"成分表不提供准确浓度、配方工艺或实际使用效果；排序不能证明成分无效。\",\"成分表及一般刺激资料不能诊断个人过敏；未知名称和别名库外的同义词可能无法匹配。\",\"肤质、部位与状态是用户描述，不等同于医学诊断；没有对应资料时不判断面部或身体一定适用。\",\"当前知识库很小；没有对应资料的成分功效应说明资料不足。\"]"
+          }
+        ],
+        "stream": false
+      },
+      "response": {
+        "id": "eval",
+        "object": "chat.completion",
+        "created": 1,
+        "model": "evaluation-model",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"我会结合这些线索，先给你当前用得上的解释。\", \"nextQuestion\": null}"
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "usage": null
+    }
+  ],
+  "semantic_review": "PENDING_HUMAN_REVIEW",
+  "driver_completed": true
+}

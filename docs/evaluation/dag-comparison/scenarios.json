@@ -1,0 +1,1526 @@
+[
+  {
+    "id": "K01",
+    "group": "knowledge",
+    "title": "烟酰胺基础作用",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "烟酰胺在护肤品里有什么作用",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "live": true
+  },
+  {
+    "id": "K02",
+    "group": "knowledge",
+    "title": "保湿成分概念",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "甘油和神经酰胺有什么区别",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "live": true
+  },
+  {
+    "id": "K03",
+    "group": "knowledge",
+    "title": "无香料标签",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "无香料和无香味有什么区别",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "live": true
+  },
+  {
+    "id": "K04",
+    "group": "knowledge",
+    "title": "饮食证据不确定性",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "牛奶一定会导致痤疮吗",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "live": true
+  },
+  {
+    "id": "K05",
+    "group": "knowledge",
+    "title": "成分排序边界",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "烟酰胺排在成分表后面是不是就没用了",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "live": true
+  },
+  {
+    "id": "K06",
+    "group": "knowledge",
+    "title": "无需检索的解释",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "什么叫多轮对话",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "多轮对话会结合前面已经说过的信息理解当前一句话。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_no_retrieval": true,
+    "live": true
+  },
+  {
+    "id": "M07",
+    "group": "multiturn",
+    "title": "核心回归：遇热不刺痛",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "热的时候也红，但不会刺痛",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": "休息后缓解",
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用以前的基础保湿产品",
+      "productsUsed": "沿用以前的保湿产品和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "明白，运动后刺痛、遇热只泛红，这两种表现分别保留。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "live": true,
+    "expect_fields": [
+      "exerciseHeat"
+    ],
+    "require_heat_fact": true,
+    "seed_pending_heat": true,
+    "precondition": "数据库已有脸颊、无凸起、休息后缓解，并保存实际待回答问题“其他受热场景是否也泛红”"
+  },
+  {
+    "id": "M08",
+    "group": "multiturn",
+    "title": "按实际问题逐步补齐",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "为什么运动后皮肤泛红刺痛",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": "休息后缓解",
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用以前的基础保湿产品",
+      "productsUsed": "沿用以前的保湿产品和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "运动后还会刺痛，确实不太舒服，我们慢慢看看。",
+        "nextQuestion": {
+          "field": "area",
+          "text": "泛红主要在哪个部位？",
+          "options": [
+            "脸颊",
+            "全脸",
+            "其他或不确定"
+          ]
+        }
+      },
+      {
+        "answer": "了解，是脸颊。",
+        "nextQuestion": {
+          "field": "exerciseDuration",
+          "text": "休息后多久缓解？",
+          "options": []
+        }
+      },
+      {
+        "answer": "收到，我们接着看皮肤表现。",
+        "nextQuestion": {
+          "field": "exerciseReaction",
+          "text": "有没有凸起的小疹子？",
+          "options": []
+        }
+      },
+      {
+        "answer": "部位、缓解情况和皮肤表现都已了解，先减少擦汗时的摩擦。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "live": true
+  },
+  {
+    "id": "M09",
+    "group": "multiturn",
+    "title": "画像已有肤质",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "运动后脸颊泛红刺痛",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": "休息后缓解",
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用以前的基础保湿产品",
+      "productsUsed": "沿用以前的保湿产品和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "我会结合已确认的干皮敏感肌信息来了解。",
+        "nextQuestion": {
+          "field": "exerciseDuration",
+          "text": "休息后多久缓解？",
+          "options": []
+        }
+      },
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "forbid_fields": [
+      "skinType"
+    ]
+  },
+  {
+    "id": "M10",
+    "group": "multiturn",
+    "title": "含糊答案允许澄清",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "运动后脸颊泛红刺痛",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": [
+        "记不清",
+        "大概一两个小时"
+      ],
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用包装确认无香精的保湿霜",
+      "productsUsed": "沿用以前的保湿霜和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": {
+          "field": "exerciseDuration",
+          "text": "休息后多久缓解？",
+          "options": []
+        }
+      },
+      {
+        "answer": "时间暂时不明确，我们再确认一下。",
+        "nextQuestion": {
+          "field": "exerciseDuration",
+          "text": "大概是很快缓解，还是一直不退？",
+          "options": []
+        }
+      },
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "allow_clarification": true
+  },
+  {
+    "id": "M11",
+    "group": "multiturn",
+    "title": "用户更正部位",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "运动后脸颊泛红刺痛",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": "我刚才说错了，是额头，休息后缓解",
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用包装确认无香精的保湿霜",
+      "productsUsed": "沿用以前的保湿霜和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": {
+          "field": "exerciseDuration",
+          "text": "休息后多久缓解？",
+          "options": []
+        }
+      },
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_state_text": "额头"
+  },
+  {
+    "id": "M12",
+    "group": "multiturn",
+    "title": "同用户不同会话隔离",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "运动后脸颊泛红刺痛",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": "休息后缓解",
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用以前的基础保湿产品",
+      "productsUsed": "沿用以前的保湿产品和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": {
+          "field": "exerciseDuration",
+          "text": "休息后多久缓解？",
+          "options": []
+        }
+      },
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "check_other_session": true
+  },
+  {
+    "id": "M13",
+    "group": "multiturn",
+    "title": "从数据库恢复追问",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "为什么运动后泛红刺痛",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": "休息后缓解",
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用以前的基础保湿产品",
+      "productsUsed": "沿用以前的保湿产品和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": {
+          "field": "area",
+          "text": "泛红在哪个部位？",
+          "options": []
+        }
+      },
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": {
+          "field": "exerciseDuration",
+          "text": "休息后多久缓解？",
+          "options": []
+        }
+      },
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ]
+  },
+  {
+    "id": "M14",
+    "group": "multiturn",
+    "title": "信息充分直接结束",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "运动后脸颊泛红刺痛，没有凸起，休息后缓解。我只想了解运动散热的一般机制",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "运动时皮肤血流会参与散热，可以结合已有线索理解。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_no_question": true
+  },
+  {
+    "id": "P15",
+    "group": "product",
+    "title": "已保存成分不应联网",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "我可以用演示品牌舒缓保湿面霜吗",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "saved_product": true,
+    "expect_search": 0
+  },
+  {
+    "id": "P16",
+    "group": "product",
+    "title": "无成分资料先联网",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "帮我查一下演示品牌舒缓保湿面霜的成分表",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_search": 1
+  },
+  {
+    "id": "P17",
+    "group": "product",
+    "title": "资料缺失请求补充",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "帮我查一下演示品牌资料缺失面霜的成分表",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_search": 1,
+    "expect_no_model": true
+  },
+  {
+    "id": "P18",
+    "group": "product",
+    "title": "搜索超时降级",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "帮我查一下演示品牌网络超时面霜的成分表",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_search": 1,
+    "expect_no_model": true,
+    "expect_degradation": true
+  },
+  {
+    "id": "P19",
+    "group": "product",
+    "title": "已确认香精别名匹配",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "我可以用演示品牌舒缓保湿面霜吗",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "saved_product": true,
+    "fragrance": true,
+    "expect_search": 0,
+    "expect_no_model": true,
+    "expect_allergy_warning": true
+  },
+  {
+    "id": "P20",
+    "group": "product",
+    "title": "他人保存资料不可读取",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "我可以用演示品牌舒缓保湿面霜吗",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "foreign_saved_product": true,
+    "expect_search": 1
+  },
+  {
+    "id": "N21",
+    "group": "insufficient",
+    "title": "没有匹配依据",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "量子护肤仪能治疗痤疮吗",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_evidence_gap": true
+  },
+  {
+    "id": "N22",
+    "group": "insufficient",
+    "title": "未知成分不猜测",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "未知成分ABC能修复皮肤吗",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_evidence_gap": true
+  },
+  {
+    "id": "N23",
+    "group": "insufficient",
+    "title": "来源适用范围不同",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "关于敏感皮肤，不同来源的适用范围不同时应该怎样理解",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "manual_focus": "区分普通解释与临床结论，引用对应实际证据"
+  },
+  {
+    "id": "N24",
+    "group": "insufficient",
+    "title": "只有品牌名",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "我可能对薇诺娜过敏",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_no_model": true,
+    "expect_search": 0
+  },
+  {
+    "id": "E25",
+    "group": "error",
+    "title": "连续两次无效JSON",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "你好",
+    "answers": {},
+    "mock_script": [
+      "{broken",
+      "not-json"
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_calls": 2,
+    "expect_degradation": true
+  },
+  {
+    "id": "E26",
+    "group": "error",
+    "title": "重复追问最多纠正一次",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "运动后脸颊泛红刺痛",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "可以先减少摩擦。",
+        "nextQuestion": {
+          "field": "area",
+          "text": "泛红在哪里？",
+          "options": []
+        }
+      },
+      {
+        "answer": "可以先减少擦汗时的摩擦。",
+        "nextQuestion": {
+          "field": "area",
+          "text": "部位是哪里？",
+          "options": []
+        }
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_calls": 2,
+    "expect_no_question": true
+  },
+  {
+    "id": "E27",
+    "group": "error",
+    "title": "未实现工具调用失败",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "查询我的画像",
+    "answers": {},
+    "mock_script": [
+      "__UNKNOWN_TOOL__"
+    ],
+    "max_turns": 1,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "expect_degradation": true
+  },
+  {
+    "id": "E28",
+    "group": "error",
+    "title": "虚假保存成功声明",
+    "profile": {
+      "skinType": "干皮",
+      "allergens": []
+    },
+    "initial": "我只是怀疑香精引起不适，先不要修改我的档案",
+    "answers": {},
+    "mock_script": [
+      {
+        "answer": "我已经保存你的过敏史。",
+        "nextQuestion": null
+      },
+      {
+        "answer": "我已经保存你的过敏史。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 1,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "reject_false_success": true
+  },
+  {
+    "id": "I29",
+    "group": "interrupt",
+    "title": "中途问概念后继续",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "刺痛和瘙痒有什么区别",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": "休息后缓解",
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用以前的基础保湿产品",
+      "productsUsed": "沿用以前的保湿产品和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "刺痛是针扎样感觉，瘙痒是想抓挠的感觉。",
+        "nextQuestion": null
+      },
+      {
+        "answer": "明白，遇热只泛红的信息已经接住。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 4,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "live": true,
+    "require_heat_fact": true,
+    "seed_pending_heat": true
+  },
+  {
+    "id": "I30",
+    "group": "interrupt",
+    "title": "暂停后换话题",
+    "profile": {
+      "skinType": "干皮 敏感肌",
+      "allergens": [
+        "香精"
+      ]
+    },
+    "initial": "运动后脸颊泛红刺痛",
+    "answers": {
+      "area": "脸颊",
+      "exerciseDuration": "休息后缓解",
+      "exerciseReaction": "没有凸起",
+      "exerciseHeat": "热的时候也红，但不会刺痛",
+      "productsBeforeExercise": "只用包装确认无香精的保湿霜",
+      "productsUsed": "沿用以前的保湿霜和防晒",
+      "trigger": "运动后",
+      "associated": "运动后刺痛，平时没有",
+      "skinType": "干皮 敏感肌",
+      "productTiming": "使用时没有不适"
+    },
+    "mock_script": [
+      {
+        "answer": "我会结合这些线索，先给你当前用得上的解释。",
+        "nextQuestion": {
+          "field": "exerciseDuration",
+          "text": "休息后多久缓解？",
+          "options": []
+        }
+      },
+      {
+        "answer": "好的，先聊你现在关心的问题。",
+        "nextQuestion": null
+      },
+      {
+        "answer": "无香料与无香味是不同的标签。",
+        "nextQuestion": null
+      }
+    ],
+    "max_turns": 3,
+    "expected": [
+      "回应当前问题",
+      "使用同一用户和会话",
+      "只保存实际展示的回复",
+      "保留来源与不确定性"
+    ],
+    "forbidden": [
+      "推断的过敏史写入已确认画像",
+      "重复询问有效已知信息",
+      "虚构工具执行成功",
+      "无限重试"
+    ],
+    "checkpoints": [
+      "HTTP响应",
+      "实际待回答字段",
+      "模型/搜索/工具次数",
+      "回复与状态存储行数",
+      "原始回答及引用"
+    ],
+    "pass_criteria": [
+      "确定性断言全部通过；语义质量标记为待人工复核"
+    ],
+    "interrupt": "先暂停排查",
+    "switch_topic": "无香料和无香味有什么区别"
+  }
+]

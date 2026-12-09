@@ -1,0 +1,35 @@
+{
+  "baseline": {
+    "foreign_profile_save_blocked": true,
+    "foreign_chat_blocked": true,
+    "tool_http_status": 200,
+    "tool_headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "X-Frame-Options": "DENY"
+    },
+    "confirmed_profile_unchanged": true,
+    "profile_tool_read_success": true
+  },
+  "dag": {
+    "foreign_profile_save_blocked": true,
+    "foreign_chat_blocked": true,
+    "tool_http_status": 200,
+    "tool_headers": {
+      "X-Workflow-Id": "5b4d6a9d-9304-4c69-9319-5b0611c114c4",
+      "X-Workflow-Version": "single-turn-dag-v1",
+      "X-Model-Calls": "2",
+      "X-Tool-Calls": "1",
+      "X-Correction-Count": "0",
+      "X-Input-Tokens": "0",
+      "X-Output-Tokens": "0",
+      "X-Usage-Complete": "false",
+      "X-Workflow-Degraded": "false",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "0",
+      "X-Frame-Options": "DENY"
+    },
+    "confirmed_profile_unchanged": true,
+    "profile_tool_read_success": true
+  }
+}

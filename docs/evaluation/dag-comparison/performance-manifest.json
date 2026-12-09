@@ -1,0 +1,30 @@
+{
+  "baseline_commit": "17b9d4aed0791872200ba48f1b233523b1a0d7ed",
+  "candidate_commit": "fc84fa896aba5181aa0183a365a874f43b062948",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "mock_model_delay_ms": 50,
+  "mock_search_delay_ms": 30,
+  "mock_extract_delay_ms": 20,
+  "samples": 300,
+  "warmup": 100,
+  "concurrency": [
+    1,
+    5,
+    10
+  ],
+  "p95_increase_budget": 0.1,
+  "concurrent_failure_budget": 0.01,
+  "streaming": false,
+  "max_live_provider_calls": 48,
+  "canonicalize_unordered_state_fields": true,
+  "concurrency_latency_budget_ms": 500,
+  "cgroup_cpu_max": "400000 100000",
+  "cgroup_memory_max": "34359738368",
+  "environment": "Linux ac686e24e456 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux",
+  "cpu_count": 5,
+  "knowledge_fixture_hash": "c8bd59d562d2afba5239a640dbd5742f7dfe2670d5ef71c29ac7f273d60f43dc",
+  "candidate_source_diff_sha256": "c5cfea051c01ef60d57db120fb194d826db27e6052a7dfc18f9080c9b9328412",
+  "knowledge_mode": "fixed curated source fixture, no full-book vector search",
+  "started_utc": "2026-12-09T15:39:34Z"
+}

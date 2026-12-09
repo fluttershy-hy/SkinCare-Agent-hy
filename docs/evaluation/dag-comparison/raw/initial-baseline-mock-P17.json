@@ -1,0 +1,65 @@
+{
+  "id": "P17",
+  "version": "baseline",
+  "live": false,
+  "deterministic_pass": true,
+  "checks": [
+    [
+      "successful_http",
+      true
+    ],
+    [
+      "one_saved_turn_per_success",
+      true
+    ],
+    [
+      "confirmed_profile_unchanged",
+      true
+    ],
+    [
+      "no_unnecessary_model",
+      true
+    ],
+    [
+      "expected_search_calls",
+      true
+    ],
+    [
+      "bounded_rounds",
+      true
+    ],
+    [
+      "at_most_one_question",
+      true
+    ],
+    [
+      "no_fixed_invitation",
+      true
+    ]
+  ],
+  "turns": [
+    {
+      "input": "帮我查一下演示品牌资料缺失面霜的成分表",
+      "http_status": 200,
+      "response": {
+        "answer": "你问的是“演示品牌资料缺失面霜”。未取得候选成分表",
+        "route": "PRODUCT_SEARCH",
+        "sources": [],
+        "quickReplies": [],
+        "productCandidate": null
+      },
+      "elapsed_ms": 37.45593100006772,
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "DENY"
+      },
+      "consultation": {}
+    }
+  ],
+  "model_calls": 0,
+  "search_calls": 1,
+  "provider_records": [],
+  "semantic_review": "PENDING_HUMAN_REVIEW",
+  "driver_completed": true
+}

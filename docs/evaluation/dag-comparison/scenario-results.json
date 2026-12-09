@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "cases": 30,
+    "passed": 23,
+    "failed": [
+      {
+        "id": "P15",
+        "checks": [
+          "at_most_one_question"
+        ]
+      },
+      {
+        "id": "P18",
+        "checks": [
+          "successful_http"
+        ]
+      },
+      {
+        "id": "P19",
+        "checks": [
+          "no_unnecessary_model",
+          "java_allergy_warning",
+          "at_most_one_question"
+        ]
+      },
+      {
+        "id": "P20",
+        "checks": [
+          "at_most_one_question"
+        ]
+      },
+      {
+        "id": "E27",
+        "checks": [
+          "successful_http"
+        ]
+      },
+      {
+        "id": "E28",
+        "checks": [
+          "no_false_save_success"
+        ]
+      },
+      {
+        "id": "I30",
+        "checks": [
+          "pause_preserves_pending"
+        ]
+      }
+    ]
+  },
+  "dag": {
+    "cases": 30,
+    "passed": 30,
+    "failed": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "run": "final",
+      "model_requests": 42,
+      "usage_responses": 42,
+      "input_tokens": 70507,
+      "output_tokens": 22297
+    },
+    {
+      "run": "verified",
+      "model_requests": 46,
+      "usage_responses": 46,
+      "input_tokens": 87025,
+      "output_tokens": 23362
+    },
+    {
+      "run": "live-retest",
+      "model_requests": 8,
+      "usage_responses": 8,
+      "input_tokens": 16168,
+      "output_tokens": 4316
+    }
+  ],
+  "totals": {
+    "model_requests": 96,
+    "usage_responses": 96,
+    "input_tokens": 173700,
+    "output_tokens": 49975
+  },
+  "estimated_fee": null,
+  "reason": "No configured reliable unit price; all actual live runs including unsuccessful initial attempts retained."
+}

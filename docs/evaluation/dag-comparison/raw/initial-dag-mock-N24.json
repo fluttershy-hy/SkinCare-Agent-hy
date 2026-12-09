@@ -1,0 +1,74 @@
+{
+  "id": "N24",
+  "version": "dag",
+  "live": false,
+  "deterministic_pass": true,
+  "checks": [
+    [
+      "successful_http",
+      true
+    ],
+    [
+      "one_saved_turn_per_success",
+      true
+    ],
+    [
+      "confirmed_profile_unchanged",
+      true
+    ],
+    [
+      "no_unnecessary_model",
+      true
+    ],
+    [
+      "expected_search_calls",
+      true
+    ],
+    [
+      "bounded_rounds",
+      true
+    ],
+    [
+      "at_most_one_question",
+      true
+    ],
+    [
+      "no_fixed_invitation",
+      true
+    ]
+  ],
+  "turns": [
+    {
+      "input": "我可能对薇诺娜过敏",
+      "http_status": 200,
+      "response": {
+        "answer": "请提供包装上的具体产品全名，我可以帮你查成分表。",
+        "route": "PRODUCT_SEARCH",
+        "sources": [],
+        "quickReplies": [],
+        "productCandidate": null
+      },
+      "elapsed_ms": 11.791811999955826,
+      "headers": {
+        "X-Workflow-Id": "2cf0c435-ac20-42ab-a86f-ce297e8098c2",
+        "X-Workflow-Version": "single-turn-dag-v1",
+        "X-Model-Calls": "0",
+        "X-Tool-Calls": "0",
+        "X-Correction-Count": "0",
+        "X-Input-Tokens": "0",
+        "X-Output-Tokens": "0",
+        "X-Usage-Complete": "true",
+        "X-Workflow-Degraded": "false",
+        "X-Content-Type-Options": "nosniff",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "DENY"
+      },
+      "consultation": {}
+    }
+  ],
+  "model_calls": 0,
+  "search_calls": 0,
+  "provider_records": [],
+  "semantic_review": "PENDING_HUMAN_REVIEW",
+  "driver_completed": true
+}

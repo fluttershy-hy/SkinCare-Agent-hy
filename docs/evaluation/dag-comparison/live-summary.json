@@ -1,0 +1,34 @@
+[
+  {
+    "version": "baseline",
+    "cases": 9,
+    "http_turns": 15,
+    "model_requests": 25,
+    "usage_responses": 25,
+    "input_tokens": 44945,
+    "output_tokens": 12858,
+    "cached_input_tokens": 27392,
+    "reasoning_tokens": 7493,
+    "p50_ms": 5823.065456000222,
+    "observed_max_ms": 13509.315504999904,
+    "p95_ms": null,
+    "p95_reason": "样本少且场景混合，不能可靠估计真实模型 P95",
+    "estimated_fee": null
+  },
+  {
+    "version": "dag",
+    "cases": 9,
+    "http_turns": 15,
+    "model_requests": 21,
+    "usage_responses": 21,
+    "input_tokens": 42080,
+    "output_tokens": 10504,
+    "cached_input_tokens": 21760,
+    "reasoning_tokens": 5826,
+    "p50_ms": 5396.618316999593,
+    "observed_max_ms": 11176.431350000257,
+    "p95_ms": null,
+    "p95_reason": "样本少且场景混合，不能可靠估计真实模型 P95",
+    "estimated_fee": null
+  }
+]

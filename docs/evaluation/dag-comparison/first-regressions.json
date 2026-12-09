@@ -1,0 +1,70 @@
+{
+  "baseline": [
+    {
+      "id": "P15",
+      "failed_checks": [
+        "at_most_one_question"
+      ]
+    },
+    {
+      "id": "P18",
+      "failed_checks": [
+        "successful_http"
+      ]
+    },
+    {
+      "id": "P19",
+      "failed_checks": [
+        "no_unnecessary_model",
+        "java_allergy_warning",
+        "at_most_one_question"
+      ]
+    },
+    {
+      "id": "P20",
+      "failed_checks": [
+        "at_most_one_question"
+      ]
+    },
+    {
+      "id": "E27",
+      "failed_checks": [
+        "successful_http"
+      ]
+    },
+    {
+      "id": "E28",
+      "failed_checks": [
+        "no_false_save_success"
+      ]
+    }
+  ],
+  "dag": [
+    {
+      "id": "P15",
+      "failed_checks": [
+        "at_most_one_question"
+      ]
+    },
+    {
+      "id": "P19",
+      "failed_checks": [
+        "no_unnecessary_model",
+        "java_allergy_warning",
+        "at_most_one_question"
+      ]
+    },
+    {
+      "id": "P20",
+      "failed_checks": [
+        "at_most_one_question"
+      ]
+    },
+    {
+      "id": "E28",
+      "failed_checks": [
+        "no_false_save_success"
+      ]
+    }
+  ]
+}

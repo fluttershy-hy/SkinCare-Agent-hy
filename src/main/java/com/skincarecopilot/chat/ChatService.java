@@ -25,6 +25,7 @@ public class ChatService {
     private final String apiKey;
     private final String baseUrl;
     private final String modelName;
+    private volatile OpenAiChatModel sharedModel;
     private final ProfileService profiles;
     private final ChatMemoryRegistry memories;
     private final KnowledgeService knowledge;
@@ -84,6 +85,8 @@ public class ChatService {
 
     /** 单轮临时数据只引用原有咨询状态，不保存第二份跨轮事实。 */
     public static final class Turn {
+        final com.skincarecopilot.workflow.CallMetrics metrics = new com.skincarecopilot.workflow.CallMetrics();
+        String traceId = java.util.UUID.randomUUID().toString();
         final ConversationId id;
         final String message;
         boolean explanatory;
@@ -148,7 +151,7 @@ public class ChatService {
             t.response = new ChatResponse("如果出现呼吸困难、喉咙或舌头肿胀，请立即呼叫当地急救电话或前往急诊。", ChatRoute.COMBINED, List.of());
             return;
         }
-        t.explanatory = SkinConsultation.explanatory(t.message);
+        t.explanatory = SkinConsultation.explanatory(t.message) || SkinConsultation.pauseRequested(t.message);
         t.previousState = consultation.context(t.id);
         consultation.accept(t.id, t.message, profiles.find(t.id.userId()).map(profile -> profile.skinType()).orElse(""));
     }
@@ -163,7 +166,7 @@ public class ChatService {
         if (t.groundedFollowUp || (t.route == ChatRoute.SMALL_TALK && !t.explanatory && consultation.snapshot(t.id) != null
                 && router.route(consultation.snapshot(t.id).original()) != ChatRoute.SMALL_TALK))
             t.route = ChatRoute.COMBINED;
-        log.info("route={} userId={} sessionId={}", t.route, t.id.userId(), t.id.sessionId());
+        log.info("dag route traceId={} route={}", t.traceId, t.route);
     }
 
     boolean needsRetrieval(Turn t) {
@@ -209,14 +212,23 @@ public class ChatService {
         if (apiKey.isBlank()) throw new ModelNotConfiguredException();
         var memory = memories.get(t.id);
         t.before = List.copyOf(memory.messages());
-        var model = OpenAiChatModel.builder().apiKey(apiKey).baseUrl(baseUrl).modelName(modelName)
-                .timeout(java.time.Duration.ofSeconds(25)).maxRetries(0).build();
-        t.assistant = AiServices.builder(Assistant.class).chatModel(model)
+        t.assistant = AiServices.builder(Assistant.class).chatModel(model())
                 .chatMemoryProvider(memoryId -> memories.get((ConversationId) memoryId))
-                .tools(new ProfileTools(profiles, t.id.userId())).maxToolCallingRoundTrips(1).build();
+                .tools(new ProfileTools(profiles, t.id.userId(), t.metrics::toolCalled)).maxToolCallingRoundTrips(2).build();
     }
 
-    void generate(Turn t) { t.raw = t.assistant.chat(t.id, t.prompt); }
+    private OpenAiChatModel model() {
+        if (sharedModel == null) synchronized (this) {
+            if (sharedModel == null) sharedModel = OpenAiChatModel.builder().apiKey(apiKey).baseUrl(baseUrl).modelName(modelName)
+                    .timeout(java.time.Duration.ofSeconds(25)).maxRetries(0).responseFormat("json_object")
+                    .listeners(com.skincarecopilot.workflow.RequestModelMetrics.LISTENER).build();
+        }
+        return sharedModel;
+    }
+
+    void generate(Turn t) {
+        t.raw = com.skincarecopilot.workflow.RequestModelMetrics.within(t.metrics, () -> t.assistant.chat(t.id, t.prompt));
+    }
 
     void validate(Turn t) {
         t.accepted = null;
@@ -229,11 +241,12 @@ public class ChatService {
         } catch (java.io.IOException | IllegalArgumentException exception) {
             t.problem = "JSON 结构解析失败，请只返回规定的 JSON 对象，不要输出代码围栏";
         }
-        log.info("dag validation userId={} sessionId={} valid={} reason={}",
-                t.id.userId(), t.id.sessionId(), t.accepted != null, t.problem);
+        log.info("dag validation traceId={} valid={} reason={}", t.traceId, t.accepted != null,
+                t.problem == null ? "NONE" : t.problem.split("：", 2)[0]);
     }
 
     void correct(Turn t) {
+        t.metrics.corrected();
         var memory = memories.get(t.id);
         memory.clear();
         t.before.forEach(memory::add);

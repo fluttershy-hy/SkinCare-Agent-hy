@@ -43,6 +43,17 @@ class IngredientServiceTest {
     }
 
     @Test
+    void appliesConfirmedProfileAllergensWithoutReenteringThem() {
+        when(profiles.find("demo")).thenReturn(Optional.of(new com.skincarecopilot.profile.Profile("demo", "干皮", List.of("香精"))));
+        var result = service.analyze(new IngredientRequest("demo", new IngredientRequest.Product("A", "水、Parfum、甘油"),
+                null, null, null, List.of(), false, "适合我吗"));
+        assertEquals(1, result.allergyAlerts().size());
+        assertEquals("Parfum", result.allergyAlerts().get(0).matchedIngredient());
+        assertTrue(result.answer().startsWith("已确认过敏成分命中"));
+        verify(profiles, never()).saveConfirmed(anyString(), any());
+    }
+
+    @Test
     void refusesUnconfirmedAllergyInput() {
         var request = new IngredientRequest("demo", new IngredientRequest.Product("A", "香精"),
                 null, null, null, List.of("香精"), false, "能用吗？");
@@ -67,7 +78,8 @@ class IngredientServiceTest {
         var unknown = service.analyze(new IngredientRequest("demo", product, null,
                 "敏感肌", "保湿", List.of(), false, "这款适合敏感肌吗？"));
         assertEquals("ASK_CURRENT_STATE", unknown.assessment().decision());
-        assertTrue(unknown.answer().contains("现在皮肤稳定"));
+        assertTrue(unknown.assessment().nextQuestion().contains("什么部位"));
+        assertEquals(1, unknown.assessment().nextQuestion().chars().filter(c -> c == '？').count());
 
         var uncomfortable = service.analyze(new IngredientRequest("demo", product, null,
                 "敏感肌", "保湿", List.of(), false, "我现在脸上泛红刺痛，这款能用吗？"));

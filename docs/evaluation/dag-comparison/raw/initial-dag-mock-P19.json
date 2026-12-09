@@ -1,0 +1,78 @@
+{
+  "id": "P19",
+  "version": "dag",
+  "live": false,
+  "deterministic_pass": true,
+  "checks": [
+    [
+      "successful_http",
+      true
+    ],
+    [
+      "one_saved_turn_per_success",
+      true
+    ],
+    [
+      "confirmed_profile_unchanged",
+      true
+    ],
+    [
+      "no_unnecessary_model",
+      true
+    ],
+    [
+      "expected_search_calls",
+      true
+    ],
+    [
+      "java_allergy_warning",
+      true
+    ],
+    [
+      "bounded_rounds",
+      true
+    ],
+    [
+      "at_most_one_question",
+      true
+    ],
+    [
+      "no_fixed_invitation",
+      true
+    ]
+  ],
+  "turns": [
+    {
+      "input": "我可以用演示品牌舒缓保湿面霜吗",
+      "http_status": 200,
+      "response": {
+        "answer": "根据你此前保存的网页候选成分表：\n已确认过敏成分命中：演示品牌舒缓保湿面霜第 5 项 Parfum（对应已确认：香精）；请避免把这款产品视为适合自己，向专业人员核实。\n\n这款产品的成分表与本次已确认过敏成分发生名称匹配，因此不能把它当作经过校验的可用选择。即使另一款没有命中，也不代表它对你一定安全；仅凭成分表无法确定个人反应、保湿效果或面部与身体的适用性。",
+        "route": "PRODUCT_SEARCH",
+        "sources": [],
+        "quickReplies": [],
+        "productCandidate": null
+      },
+      "elapsed_ms": 9.936633000052097,
+      "headers": {
+        "X-Workflow-Id": "72b3979a-891a-45f7-bca0-2e66e8043198",
+        "X-Workflow-Version": "single-turn-dag-v1",
+        "X-Model-Calls": "0",
+        "X-Tool-Calls": "0",
+        "X-Correction-Count": "0",
+        "X-Input-Tokens": "0",
+        "X-Output-Tokens": "0",
+        "X-Usage-Complete": "true",
+        "X-Workflow-Degraded": "false",
+        "X-Content-Type-Options": "nosniff",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "DENY"
+      },
+      "consultation": {}
+    }
+  ],
+  "model_calls": 0,
+  "search_calls": 0,
+  "provider_records": [],
+  "semantic_review": "PENDING_HUMAN_REVIEW",
+  "driver_completed": true
+}

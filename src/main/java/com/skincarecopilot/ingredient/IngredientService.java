@@ -24,6 +24,7 @@ public class IngredientService {
     private final IngredientEvidenceService evidenceService;
     private final ObjectMapper json;
     private final String apiKey, baseUrl, modelName;
+    private volatile OpenAiChatModel sharedModel;
 
     public IngredientService(ProfileService profiles, ProductAnalysisPlanner planner,
             ProductEvidenceSelector evidenceSelector, ProductAnswerValidator answerValidator,
@@ -63,6 +64,8 @@ public class IngredientService {
     }
 
     public static final class Work {
+        public final com.skincarecopilot.workflow.CallMetrics metrics = new com.skincarecopilot.workflow.CallMetrics();
+        public String traceId = java.util.UUID.randomUUID().toString();
         final IngredientRequest request;
         List<IngredientResponse.Product> products;
         String skinType;
@@ -81,6 +84,7 @@ public class IngredientService {
         String problem;
         IngredientResponse result;
         Work(IngredientRequest request) { this.request = request; }
+        public boolean invalidOutput() { return problem != null; }
         public IngredientResponse result() { return result; }
     }
 
@@ -90,7 +94,7 @@ public class IngredientService {
         Work w = work(request);
         var graph = com.skincarecopilot.workflow.DagGraph.<Work>builder();
         defineNodes(graph, java.util.function.Function.identity());
-        new com.skincarecopilot.workflow.DagExecutor().execute(graph.build("ingredient.prepare"), w, request == null ? "invalid" : request.userId());
+        new com.skincarecopilot.workflow.DagExecutor().execute(graph.build("ingredient.prepare"), w, w.traceId);
         return w.result;
     }
 
@@ -136,7 +140,9 @@ public class IngredientService {
         w.skinType = profiles.find(request.userId()).map(p -> p.skinType()).orElse("");
         if (request.skinType() != null && !request.skinType().isBlank()) w.skinType = request.skinType().strip();
         if (w.skinType.length() > 80) throw new IllegalArgumentException("肤质不能超过 80 字符");
-        w.confirmed = confirmedForRequest(request.confirmedIngredientAllergies(), request.allergiesConfirmed());
+        var confirmed = new java.util.LinkedHashSet<>(confirmedForRequest(request.confirmedIngredientAllergies(), request.allergiesConfirmed()));
+        profiles.find(request.userId()).ifPresent(profile -> confirmed.addAll(profile.allergens()));
+        w.confirmed = List.copyOf(confirmed);
     }
 
     public void match(Work w) {
@@ -192,10 +198,18 @@ public class IngredientService {
 
     public boolean canGenerate(Work w) { return !apiKey.isBlank() && w.alerts.isEmpty(); }
 
+    private OpenAiChatModel model() {
+        if (sharedModel == null) synchronized (this) {
+            if (sharedModel == null) sharedModel = OpenAiChatModel.builder().apiKey(apiKey).baseUrl(baseUrl).modelName(modelName)
+                    .timeout(java.time.Duration.ofSeconds(25)).maxRetries(0).responseFormat("json_object")
+                    .listeners(com.skincarecopilot.workflow.RequestModelMetrics.LISTENER).build();
+        }
+        return sharedModel;
+    }
+
     public void generate(Work w) {
-        var model = OpenAiChatModel.builder().apiKey(apiKey).baseUrl(baseUrl).modelName(modelName)
-                .timeout(java.time.Duration.ofSeconds(25)).maxRetries(0).build();
-        w.raw = AiServices.create(Analyzer.class, model).answer(w.prompt);
+        w.raw = com.skincarecopilot.workflow.RequestModelMetrics.within(w.metrics,
+                () -> AiServices.create(Analyzer.class, model()).answer(w.prompt));
     }
 
     public void validate(Work w) {
@@ -208,9 +222,12 @@ public class IngredientService {
                 w.problem = "模型未返回有效分析或引用了未提供的来源";
             else w.answer = answer;
         } catch (Exception exception) { w.problem = "输出必须为包含有效 answer 的 JSON 对象"; }
+        org.slf4j.LoggerFactory.getLogger(IngredientService.class).info("dag validation traceId={} valid={} reason={}",
+                w.traceId, w.problem == null, w.problem == null ? "NONE" : w.problem);
     }
 
     public void correct(Work w) {
+        w.metrics.corrected();
         w.prompt += "\nJava 校验未通过：" + w.problem + "。请修正本次输出。";
         generate(w);
     }

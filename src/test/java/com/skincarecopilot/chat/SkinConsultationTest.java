@@ -52,6 +52,19 @@ class SkinConsultationTest {
         assertEquals("热的时候也红，但不刺痛", flow.facts(id).get("exerciseHeat"));
     }
 
+    @Test void pauseDoesNotConsumeThePendingAnswer() {
+        var flow = new SkinConsultation();
+        var id = new ConversationId("u", "pause");
+        flow.accept(id, "运动后脸颊泛红刺痛", "干皮");
+        flow.presented(id, new ModelChatTurn.Question("exerciseHeat", "其他受热场景是否也泛红？"), false);
+        var before = flow.snapshot(id);
+        flow.accept(id, "先暂停排查", "干皮");
+        flow.presented(id, null, true);
+        assertEquals(before, flow.snapshot(id));
+        assertTrue(SkinConsultation.explanatory("牛奶一定会导致痤疮吗"));
+        assertFalse(SkinConsultation.explanatory("为什么运动后皮肤泛红刺痛"));
+    }
+
     @Test void urgentNegationIsPreserved() {
         var flow = new SkinConsultation();
         assertTrue(flow.urgent("泛红并且呼吸困难"));
