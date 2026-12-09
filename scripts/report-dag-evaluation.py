@@ -123,6 +123,8 @@ def main():
         cells=[next(r for r in perf if r['version']==v and r['branch']==pair['branch'] and r['concurrency']==pair['concurrency']) for v in ['baseline','dag']]
         a,b=cells
         lines.append(f"|{pair['branch']}|{pair['concurrency']}|{a['p50_ms']:.2f}|{b['p50_ms']:.2f}|{a['p95_ms']:.2f}|{b['p95_ms']:.2f}|{pair['increase']:+.1%}|{'通过' if pair['within_10_percent'] else '未通过'}|")
+    failures = [dict(version=r['version'], branch=r['branch'], concurrency=r['concurrency'], **sample) for r in perf for sample in r['raw'] if sample['failed']]
+    write(OUT/'performance-failures.json', failures)
     total=sum(r['samples'] for r in perf)
     lines += ['', f"正式负载共 {total} 次请求。HTTP/业务降级失败 {sum(r['failed'] for r in perf)} 次，超时 {sum(r['timeout'] for r in perf)} 次。每个版本每个格子均有 300 个正式样本。", '',
         '模型请求次数来自模拟服务实际收到的请求；当前版同时记录模型 listener 次数、工具次数和纠错次数。模拟服务没有返回 token 用量，模拟 token 记为不可获取。正常路径的调用次数对照见 performance-comparison.json，按成功请求判断每轮调用是否增加，另保留供应商实际收到的总次数；网络失败导致少收到的请求不作为节省调用。', '',
@@ -153,6 +155,9 @@ def main():
         'python3 scripts/evaluate-dag.py --samples 300 --warmup 100',
         'python3 scripts/evaluate-dag.py --only-live --live --candidate-only --scenario-ids M07,I29 --max-live-calls 16 --output target/dag-comparison/live-retest', '```', '',
         '默认命令只使用本地模拟服务。显式 --live 才使用环境中的真实模型密钥。密钥不进入报告或 Java 测试服务。完整编译、服务和测试日志保留在 target/dag-comparison/。']
+    if failures:
+        highest = max(r['failed']/r['samples'] for r in perf)
+        lines += ['', f"最终压测有 {len(failures)} 次模型节点失败后降级，已按业务失败计入，单组最高失败率 {highest:.2%}。底层传输根因尚未确定，不能宣称已消除。详见 performance-failures.json 的 traceId。"]
     unit_file = OUT/'junit-results.json'
     if unit_file.exists():
         unit = read(unit_file)['totals']
