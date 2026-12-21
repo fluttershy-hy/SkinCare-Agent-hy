@@ -1,0 +1,8 @@
+{
+  "version": "demo-v1", "seed": 202612,
+  "priceRanges": {"面霜":[45,160],"乳液":[35,130],"精华":[60,220],"防晒":[40,180],"洁面":[25,100],"其他护肤":[20,120]},
+  "warehouses": [{"id":"demo-sh","region":"上海"},{"id":"demo-bj","region":"华北"},{"id":"demo-gz","region":"华南"}],
+  "destinations": ["上海","华东","华北","华南","偏远"],
+  "shipping": {"firstWeightG":500,"extraWeightG":500,"sameCityFee":3,"sameRegionFee":5,"crossRegionFee":8,"extraFee":2,"freeThreshold":200,"thresholdBasis":"DISCOUNTED_GOODS"},
+  "tax": {"上海":"0.01","华东":"0.01","华北":"0.02","华南":"0.03","偏远":"0.00","basis":"DISCOUNTED_GOODS_PLUS_SHIPPING"}
+}

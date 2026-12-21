@@ -4,6 +4,7 @@ import {startThinking, stopThinking} from './animation.js';
 import {initProfile, currentProfile, loadProfile} from './profile.js';
 import {initTheme} from './theme.js';
 import {initTools} from './tools.js';
+import {appendRecommendations} from './recommendations.js';
 const byId = id => document.getElementById(id);
 const value = id => byId(id).value.trim();
 // 对话 ID 只用于区分会话。getRandomValues 在普通 HTTP 页面也可用。
@@ -144,6 +145,7 @@ async function send(input) {
     stopThinking();
     message('SkinCare Agent', data.answer);
     appendSources(data.sources);
+    appendRecommendations(data.recommendation, byId("messages"));
     appendQuickReplies(data.quickReplies);
     confirmProduct(data.productCandidate);
     loadSessions();
@@ -204,6 +206,7 @@ async function loadHistory() {
       }
       message('SkinCare Agent', turn.response.answer);
       appendSources(turn.response.sources);
+      appendRecommendations(turn.response.recommendation, byId("messages"));
     }
     if (turns.length) appendQuickReplies(turns.at(-1).response.quickReplies);
   } catch (error) { if (version === viewVersion) message('提示', `读取历史记录失败：${error.message}`, false, true); }

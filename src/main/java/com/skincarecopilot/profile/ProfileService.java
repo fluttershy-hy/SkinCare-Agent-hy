@@ -32,7 +32,7 @@ public class ProfileService {
             throw new IllegalArgumentException("过敏原最多 20 项，每项最多 80 字符");
         }
         // 只有用户明确确认的请求才会进入数据库；聊天和模型工具均不调用此方法。
-        jdbc.update("MERGE INTO user_profile (user_id, skin_type) KEY(user_id) VALUES (?, ?)", userId, skinType);
+        com.skincarecopilot.storage.SqlUpsert.write(jdbc,"user_profile",List.of("user_id","skin_type"),List.of("user_id"),userId,skinType);
         jdbc.update("DELETE FROM user_allergen WHERE user_id = ?", userId);
         for (String allergen : allergens) {
             jdbc.update("INSERT INTO user_allergen (user_id, allergen) VALUES (?, ?)", userId, allergen);

@@ -11,6 +11,13 @@ record ModelChatTurn(String answer, Question nextQuestion) {
     private static final String WRITE_CLAIM = "(?:已经|已|帮你|为你).{0,8}(?:保存|登记|更新|记录).{0,12}(?:画像|过敏史|过敏原|过敏记录|档案)";
     private static final ObjectMapper JSON = new ObjectMapper().enable(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
 
+    static String parseFailure(Exception exception) {
+        if (exception instanceof IllegalArgumentException) return exception.getMessage();
+        if (exception instanceof com.fasterxml.jackson.core.io.JsonEOFException) return "JSON 未结束";
+        if (exception instanceof com.fasterxml.jackson.core.JsonParseException) return "非法 JSON 语法";
+        return "JSON 对象后仍有额外内容，或无法读取对象";
+    }
+
     static ModelChatTurn parse(String raw) throws java.io.IOException {
         if (raw == null || raw.length() > 16000) throw new IllegalArgumentException("输出为空或过长");
         JsonNode root = JSON.readTree(raw);

@@ -71,8 +71,7 @@ public class ConversationStore {
     public void saveTurn(String userId, String sessionId, String kind, String question, ChatResponse response, ChatService.SessionState state, String productName) {
         save(userId, sessionId, kind, question, response, response.route() == ChatRoute.PRODUCT_SEARCH && productName != null ? productName.strip() : null);
         try {
-            jdbc.update("MERGE INTO consultation_state(user_id, session_id, state_json) KEY(user_id, session_id) VALUES (?, ?, ?)",
-                    userId, sessionId, json.writeValueAsString(state));
+            com.skincarecopilot.storage.SqlUpsert.write(jdbc,"consultation_state",List.of("user_id","session_id","state_json"),List.of("user_id","session_id"),userId,sessionId,json.writeValueAsString(state));
         } catch (JsonProcessingException e) { throw new IllegalStateException("无法保存咨询进度", e); }
     }
     record ProductContext(String name, String question) {}

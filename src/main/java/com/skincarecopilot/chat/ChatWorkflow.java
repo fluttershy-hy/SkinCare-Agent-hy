@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 /** /api/chat 的单轮图。节点只修改本次执行数据，跨轮事实仍由 ChatService 的 Step 管理。 */
 @Service
 public class ChatWorkflow {
-    enum Branch { CHAT, PRODUCT, MEAL, SUPPLEMENT }
+    enum Branch { CHAT, PRODUCT, MEAL, SUPPLEMENT, RECOMMENDATION }
     public static final class Execution implements com.skincarecopilot.workflow.DagDiagnostics {
         final ChatRequest request;
         final String runId = UUID.randomUUID().toString();
@@ -29,20 +29,27 @@ public class ChatWorkflow {
         List<String> tableMatches = List.of();
         IngredientService.Work ingredients;
         ChatService.Turn chat;
+        com.skincarecopilot.recommendation.RecommendationService.Work recommendation;
         ChatResponse response;
         boolean committed;
         DagExecutor.Result trace;
         Execution(ChatRequest request) { this.request = request; }
-        public String workflowVersion() { return "single-turn-dag-v1"; }
+        public String workflowVersion() { return "single-turn-dag-v3-collaboration"; }
         public String branch() { return branch == null ? "UNSELECTED" : branch.name(); }
         public com.skincarecopilot.workflow.CallMetrics.Snapshot metrics() {
             if (chat != null) return chat.metrics.snapshot();
             if (ingredients != null) return ingredients.metrics.snapshot();
+            if(recommendation!=null&&recommendation.collaborationRun!=null)return recommendation.collaborationRun.metrics.snapshot();
+            if (recommendation != null) return new com.skincarecopilot.workflow.CallMetrics.Snapshot(0,
+                    recommendation.budget.searches + recommendation.budget.verifications, 0, 0, 0, true);
             return new com.skincarecopilot.workflow.CallMetrics().snapshot();
         }
         public boolean degraded() {
             return trace.traces().stream().anyMatch(t -> t.status() == DagExecutor.Status.FAILED || t.status() == DagExecutor.Status.TIMED_OUT)
-                    || chat != null && chat.problem != null || ingredients != null && ingredients.invalidOutput();
+                    || chat != null && chat.problem != null || ingredients != null && ingredients.invalidOutput()
+                    || recommendation != null && (!recommendation.budget.issues.isEmpty()
+                        || recommendation.collaborationRun!=null&&(!recommendation.collaborationRun.issues.isEmpty()
+                            || recommendation.collaborationRun.tasks.stream().anyMatch(t->t.status()==com.skincarecopilot.commerce.Collaboration.Status.FAILED)));
         }
         public String runId() { return runId; }
         public ChatResponse response() { return response; }
@@ -58,10 +65,13 @@ public class ChatWorkflow {
     private final ConversationStore conversations;
     private final DagGraph<Execution> graph;
     private final ConversationLocks locks;
+    private final com.skincarecopilot.recommendation.RecommendationService recommendations;
 
     public ChatWorkflow(ChatService chat, ProductSearchService search, ProductIngredientStore products,
                         OfficialProductCatalog catalog, OfficialIngredientService extractor,
-                        IngredientService ingredients, MealPlanService meals, ConversationStore conversations, ConversationLocks locks) {
+                        IngredientService ingredients, MealPlanService meals, ConversationStore conversations, ConversationLocks locks,
+                        com.skincarecopilot.recommendation.RecommendationService recommendations) {
+        this.recommendations = recommendations;
         this.chat = chat;
         this.search = search;
         this.products = products;
@@ -87,6 +97,12 @@ public class ChatWorkflow {
                     "dag request traceId={} workflowVersion={} branch={} modelCalls={} toolCalls={} corrections={} inputTokens={} outputTokens={} usageComplete={} degraded={}",
                     execution.runId(), execution.workflowVersion(), execution.branch(), metrics.modelCalls(), metrics.toolCalls(),
                     metrics.corrections(), metrics.inputTokens(), metrics.outputTokens(), metrics.usageComplete(), execution.degraded());
+            if (execution.recommendation != null) org.slf4j.LoggerFactory.getLogger(ChatWorkflow.class).info(
+                    "recommendation traceId={} revision={} searches={} verifications={} reused={} results={} issues={}",
+                    execution.runId, execution.recommendation.requirements.revision(), execution.recommendation.budget.searches,
+                    execution.recommendation.budget.verifications, execution.recommendation.reused,
+                    execution.recommendation.assessed.stream().map(a -> a.candidate().id() + "=" + a.status()).toList(),
+                    execution.recommendation.budget.issues);
             if (!execution.committed) throw new IllegalStateException("Graph did not commit a final response");
             return execution;
         });
@@ -106,6 +122,26 @@ public class ChatWorkflow {
          .node("response.join", this::join)
          .node("response.fallback", c -> c.response = new ChatResponse("这次检索或生成暂不可用，请稍后重试。"))
          .node("response.save", this::save);
+        g.node("recommendation.prepare", this::prepareRecommendation)
+         .node("recommendation.acquire", c -> recommendations.acquire(c.recommendation))
+         .node("recommendation.verify", c -> recommendations.verify(c.recommendation))
+         .node("recommendation.check", c -> recommendations.check(c.recommendation))
+         .node("recommendation.quote", c -> recommendations.quote(c.recommendation))
+         .node("recommendation.rank", c -> recommendations.rank(c.recommendation))
+         .node("recommendation.generate", c -> {recommendations.summarize(c.recommendation);recommendations.render(c.recommendation);})
+         .node("recommendation.validate", c -> recommendations.validate(c.recommendation));
+        g.when("business.route", "recommendation.prepare", c -> c.branch == Branch.RECOMMENDATION)
+         .when("recommendation.prepare", "recommendation.acquire", c -> c.recommendation.questionField == null)
+         .when("recommendation.prepare", "recommendation.generate", c -> c.recommendation.questionField != null)
+         .edge("recommendation.acquire", "recommendation.verify")
+         .edge("recommendation.verify", "recommendation.check")
+         .edge("recommendation.check", "recommendation.quote")
+         .edge("recommendation.quote", "recommendation.rank")
+         .edge("recommendation.rank", "recommendation.generate")
+         .edge("recommendation.generate", "recommendation.validate")
+         .edge("recommendation.validate", "response.join");
+        for (String node : List.of("recommendation.acquire", "recommendation.verify", "recommendation.rank", "recommendation.quote", "recommendation.generate", "recommendation.validate"))
+            g.onFailure(node, "response.fallback");
         chat.defineChatNodes(g, c -> c.chat);
         ingredients.defineNodes(g, c -> c.ingredients);
         for (int i = 0; i < 5; i++) {
@@ -167,7 +203,12 @@ public class ChatWorkflow {
             c.branch = Branch.MEAL;
             return;
         }
-        var progress = chat.snapshot(c.id).consultation();
+        var session = chat.snapshot(c.id);
+        var progress = session.consultation();
+        if (recommendations.handles(r.message(), session.recommendation(), progress == null ? null : progress.pendingField())) {
+            c.branch = Branch.RECOMMENDATION;
+            return;
+        }
         boolean answeringPending = progress != null && (progress.pendingField() != null || progress.awaiting() != null)
                 && !ProductQuestionDetector.requestsLookup(r.message())
                 && !r.message().matches(".*(?:[？?]|吗|怎么|为什么|帮我).*")
@@ -204,6 +245,15 @@ public class ChatWorkflow {
             c.chat = chat.turn(r.userId(), r.sessionId(), r.message().strip());
             c.chat.traceId = c.runId;
         }
+    }
+
+    private void prepareRecommendation(Execution c) {
+        var state = chat.snapshot(c.id);
+        c.recommendation = recommendations.prepare(c.request, state.recommendation(),
+                state.consultation() == null ? null : state.consultation().pendingField(),
+                state.consultation() == null || state.consultation().answers() == null ? null
+                        : state.consultation().answers().get("recommendationCurrency"));
+        recommendations.startCollaboration(c.recommendation,c.runId);
     }
 
     private void loadProduct(Execution c) {
@@ -269,6 +319,12 @@ public class ChatWorkflow {
 
     private void join(Execution c) {
         if (c.response != null) return;
+        if (c.branch == Branch.RECOMMENDATION) {
+            c.response = c.recommendation.response;
+            chat.recommendationPresented(c.id, c.recommendation.state(), c.request.message(),
+                    c.recommendation.questionField, c.recommendation.questionText);
+            return;
+        }
         if (c.branch == Branch.CHAT) {
             c.response = c.chat.response;
             return;

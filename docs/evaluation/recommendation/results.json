@@ -1,0 +1,319 @@
+{
+  "defaultCommand": "mvn -q test",
+  "totals": {
+    "tests": 147,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2
+  },
+  "suites": [
+    {
+      "name": "com.skincarecopilot.acne.AcnePhotoControllerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.acne.AcnePhotoServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.auth.AuthenticationIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.ChatControllerTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.ChatMemoryIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.ChatRouterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.ChatRoutingIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.ChatWorkflowDagTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.ConversationStoreTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.ModelFollowupIntegrationTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.PhotoConversationMemoryTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.SkinConsultationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.ingredient.CreatorArticleServiceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.ingredient.IngredientEvidenceServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.ingredient.IngredientNamesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.ingredient.IngredientServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.ingredient.ProductAnalysisWorkflowTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.ingredient.ProductAnswerValidatorTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.BookDatabaseIndexTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.BookPageSearchTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.BookVectorIndexTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.HybridRetrievalTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.KnowledgeControllerTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.KnowledgeImporterTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.KnowledgeRelevanceFilterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.KnowledgeSearchTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.knowledge.LocalRerankerTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "name": "com.skincarecopilot.meal.MealAllergenValidatorTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.meal.MealPlanServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.product.CandidateConfirmationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.product.OfficialIngredientServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.product.OfficialProductCatalogTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.product.ProductQuestionDetectorTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.product.ProductSearchServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.product.SavedProductControllerTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.profile.ProfileControllerTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.workflow.DagExecutorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.workflow.RequestModelMetricsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.chat.RecommendationLiveTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "name": "com.skincarecopilot.chat.RecommendationIntegrationTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.skincarecopilot.recommendation.RecommendationSourceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "recommendationDeterministicTests": 19,
+  "sourceData": "固定测试商品，不是真实商品数据，不使用参考项目评测结果",
+  "developmentFix": "澄清条件时保留原候选缓存标识；没有抓取时间的旧澄清状态不能冒充有效缓存。",
+  "live": {
+    "command": "SKINCARE_RECOMMEND_LIVE=true mvn -q -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dtest=RecommendationLiveTest test",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "requestElapsedMs": 5658,
+    "followupElapsedMs": 123,
+    "candidates": 5,
+    "obfCandidates": 3,
+    "searches": 2,
+    "verificationAttempts": 2,
+    "issues": [],
+    "followupSearches": 0,
+    "followupVerificationAttempts": 0,
+    "followupReused": true,
+    "modelCalls": 0,
+    "limits": "真实小样本，非性能基准；外部候选完整性与配方版本未知，未当成全部通过。全文书籍目录未载入。"
+  }
+}

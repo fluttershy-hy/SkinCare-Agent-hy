@@ -29,10 +29,9 @@ public class ProductIngredientStore {
         String key = key(productName);
         if (key.isBlank() || key.length() > 120 || ingredients == null || ingredients.isBlank()
                 || ingredients.length() > 6000) throw new IllegalArgumentException("产品名或成分表无效");
-        jdbc.update("MERGE INTO user_product_ingredients "
-                        + "(user_id, product_key, product_name, ingredients_text, source_label, source_url) "
-                        + "KEY(user_id, product_key) VALUES (?, ?, ?, ?, ?, ?)",
-                userId, key, productName.strip(), ingredients.strip(), label, url);
+        com.skincarecopilot.storage.SqlUpsert.write(jdbc,"user_product_ingredients",
+                List.of("user_id","product_key","product_name","ingredients_text","source_label","source_url"),
+                List.of("user_id","product_key"),userId,key,productName.strip(),ingredients.strip(),label,url);
     }
 
     public Optional<SavedProduct> find(String userId, String productName) {

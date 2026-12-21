@@ -1,0 +1,255 @@
+{
+  "dataMode" : "真实 Open Beauty Facts / 搜索 / 网页提取，虚构账号，使用现有本地精选知识库",
+  "elapsedMs" : 5790,
+  "response" : {
+    "answer" : "按这次的基础保湿需求整理了候选，类别为保湿产品。\n\n仍待核实的候选，暂不能确认符合全部条件\n- CeraVe Moisturizing Cream：明确约束先检查，1 项通过；类别按产品名称/资料匹配，功效仍需成品证据，未保证效果。已检查 类别。待核实 完整成分表（成分表缺失或完整性未核实）。待核实 避开 香精（资料不完整，未命中也无法排除）。来源 已收录品牌产品页。配方版本尚未确认\n- Moisturising Lotion / Loción Hidratante：明确约束先检查，1 项通过；类别按产品名称/资料匹配，功效仍需成品证据，未保证效果。已检查 类别。待核实 完整成分表（成分表缺失或完整性未核实）。待核实 避开 香精（资料不完整，未命中也无法排除）。来源 Open Beauty Facts 社区数据库。配方版本尚未确认\n- Facial Moisturising Lotion AM SPF 30 / Loción Hidratante de Rostro：明确约束先检查，1 项通过；类别按产品名称/资料匹配，功效仍需成品证据，未保证效果。已检查 类别。待核实 完整成分表（成分表缺失或完整性未核实）。待核实 避开 香精（资料不完整，未命中也无法排除）。来源 Open Beauty Facts 社区数据库。配方版本尚未确认\n成分未命中仅指当前资料与别名表检查结果，不代表绝对安全或不会过敏。完整表仍不能保证成品效果。\n资料获取说明：Open Beauty Facts 查询失败：IllegalArgumentException",
+    "route" : "RECOMMENDATION",
+    "sources" : [ {
+      "id" : "catalog:3606000537729",
+      "publisher" : "已收录品牌产品页",
+      "title" : "CeraVe Moisturizing Cream",
+      "section" : "产品资料，配方版本 未知",
+      "url" : "https://www.cerave.com/skincare/moisturizers/moisturizing-cream",
+      "verifiedOn" : "2026-12-15T07:27:19.526405451Z",
+      "excerpt" : "目录记录的 SKU 不等于配方修订版本"
+    }, {
+      "id" : "obf:3337875597210",
+      "publisher" : "Open Beauty Facts 社区数据库",
+      "title" : "Moisturising Lotion / Loción Hidratante",
+      "section" : "产品资料，配方版本 未知",
+      "url" : "https://world.openbeautyfacts.org/product/3337875597210",
+      "verifiedOn" : "2026-12-15T07:27:21.371171238Z",
+      "excerpt" : "社区产品记录，成分完整性与市场配方尚未核实"
+    }, {
+      "id" : "obf:3337875840620",
+      "publisher" : "Open Beauty Facts 社区数据库",
+      "title" : "Facial Moisturising Lotion AM SPF 30 / Loción Hidratante de Rostro",
+      "section" : "产品资料，配方版本 未知",
+      "url" : "https://world.openbeautyfacts.org/product/3337875840620",
+      "verifiedOn" : "2026-12-15T07:27:21.372645422Z",
+      "excerpt" : "社区产品记录，成分完整性与市场配方尚未核实"
+    }, {
+      "id" : "book-practical-moisturizer-evaluation",
+      "publisher" : "Book",
+      "title" : "实用美容皮肤科学（2018年版，ISBN 9787117262040）",
+      "section" : "第二十三章 医学护肤品的来历、定义、功效性评价 · 保湿类护肤品功效性评价",
+      "url" : "book:9787117262040",
+      "verifiedOn" : "2026-11-18",
+      "excerpt" : "书中把经表皮水分流失（TEWL）和角质层含水量列为评价保湿产品的重要客观指标。成分表只能提示配方可能具有的保湿思路，不能替代成品的功效测试，也不能单凭成分名称证明保湿效果或个人适用性。"
+    }, {
+      "id" : "eczema-child-emollients",
+      "publisher" : "NICE",
+      "title" : "Atopic eczema in under 12s: diagnosis and management",
+      "section" : "1.5 Treatment · 1.5.1.1 and 1.5.1.4",
+      "url" : "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
+      "verifiedOn" : "2026-10-24",
+      "excerpt" : "NICE 针对 12 岁以下特应性湿疹患儿建议：为患儿提供无香料润肤剂选择，供日常保湿。具体产品及使用方式应结合患儿情况与专业建议。"
+    } ],
+    "quickReplies" : [ ],
+    "productCandidate" : null,
+    "recommendation" : {
+      "requirements" : {
+        "revision" : 1,
+        "skinType" : "干皮",
+        "goal" : "基础保湿",
+        "category" : "保湿产品",
+        "avoid" : [ "FRAGRANCE" ],
+        "budget" : null,
+        "currency" : null,
+        "market" : null,
+        "version" : null,
+        "preferences" : [ ],
+        "conflict" : null
+      },
+      "results" : [ {
+        "candidate" : {
+          "id" : "catalog:3606000537729",
+          "name" : "CeraVe Moisturizing Cream",
+          "quantity" : null,
+          "category" : "面霜",
+          "market" : "US",
+          "version" : null,
+          "url" : "https://www.cerave.com/skincare/moisturizers/moisturizing-cream",
+          "fetchedAt" : "2026-12-15T07:27:19.526405451Z",
+          "ingredients" : [ ],
+          "completeness" : "UNKNOWN",
+          "origin" : "CATALOG",
+          "evidence" : "目录记录的 SKU 不等于配方修订版本",
+          "price" : null,
+          "currency" : null,
+          "priceVerified" : false
+        },
+        "checks" : [ {
+          "constraint" : "完整成分表",
+          "status" : "UNKNOWN",
+          "reason" : "成分表缺失或完整性未核实"
+        }, {
+          "constraint" : "类别",
+          "status" : "PASS",
+          "reason" : "名称/资料标识类别：面霜"
+        }, {
+          "constraint" : "避开 香精",
+          "status" : "UNKNOWN",
+          "reason" : "资料不完整，未命中也无法排除"
+        } ],
+        "status" : "UNKNOWN",
+        "rankingReasons" : [ "明确约束先检查，1 项通过", "类别按产品名称/资料匹配，功效仍需成品证据，未保证效果" ],
+        "versionMatch" : "UNKNOWN"
+      }, {
+        "candidate" : {
+          "id" : "obf:3337875597210",
+          "name" : "Moisturising Lotion / Loción Hidratante",
+          "quantity" : "236ml",
+          "category" : "乳液",
+          "market" : null,
+          "version" : null,
+          "url" : "https://world.openbeautyfacts.org/product/3337875597210",
+          "fetchedAt" : "2026-12-15T07:27:21.371171238Z",
+          "ingredients" : [ "AQUA/WATER", "GLYCERIN", "CAPRYLIC/CAPRIC TRIGLYCERIDE", "CETEARYL ALCOHOL", "CETYL ALCOHOL", "DIMETHICONE", "PHENOXYETHANOL", "POLYSORBATE 20", "CETEARETH-20", "BEHENTRIMONIUM METHOSULFATE", "POLYGLYCERYL-3 DIISOSTEARATE", "SODIUM LAUROYL LACTYLATE", "ETHYLHEXYLGLYCERIN", "POTASSIUM PHOSPHATE", "DISODIUM EDTA", "DIPOTASSIUM PHOSPHATE", "CERAMIDE NP", "CERAMIDE AP", "PHYTO SPHINGOSINE", "CHOLESTEROL", "XANTHAN GUM", "CARBOMER", "SODIUM HYALURONATE", "TOCOPHEROL", "CERAMIDE EOP." ],
+          "completeness" : "UNKNOWN",
+          "origin" : "OPEN_BEAUTY_FACTS",
+          "evidence" : "社区产品记录，成分完整性与市场配方尚未核实",
+          "price" : null,
+          "currency" : null,
+          "priceVerified" : false
+        },
+        "checks" : [ {
+          "constraint" : "完整成分表",
+          "status" : "UNKNOWN",
+          "reason" : "成分表缺失或完整性未核实"
+        }, {
+          "constraint" : "类别",
+          "status" : "PASS",
+          "reason" : "名称/资料标识类别：乳液"
+        }, {
+          "constraint" : "避开 香精",
+          "status" : "UNKNOWN",
+          "reason" : "资料不完整，未命中也无法排除"
+        } ],
+        "status" : "UNKNOWN",
+        "rankingReasons" : [ "明确约束先检查，1 项通过", "类别按产品名称/资料匹配，功效仍需成品证据，未保证效果" ],
+        "versionMatch" : "UNKNOWN"
+      }, {
+        "candidate" : {
+          "id" : "obf:3337875840620",
+          "name" : "Facial Moisturising Lotion AM SPF 30 / Loción Hidratante de Rostro",
+          "quantity" : "52ml",
+          "category" : "乳液",
+          "market" : null,
+          "version" : null,
+          "url" : "https://world.openbeautyfacts.org/product/3337875840620",
+          "fetchedAt" : "2026-12-15T07:27:21.372645422Z",
+          "ingredients" : [ "AQUA/WATER", "GLYCERIN", "ISOPROPYL PALMITATE", "ETHYLHEXYL SALICYLATE", "NIACINAMIDE", "PENTYLENE GLYCOL", "BIS-ETHYLHEXYLOXYPHENOL METHOXYPHENYL TRIAZINE", "BUTYL METHOXYDIBENZOYLMETHANE", "ZEA MAYS STARCH/CORN STARCH", "ETHYLHEXYL TRIAZONE", "POTASSIUM CETYL PHOSPHATE", "DIISOPROPYL SEBACATE", "ORYZA SATIVA CERA/RICE BRAN WAX", "STEARIC ACID", "CERAMIDE NP", "CERAMIDE AP", "CERAMIDE EOP", "CARBOMER", "GLYCERYL STEARATE", "CETEARYL ALCOHOL", "TRIETHANOLAMINE", "BEHENTRIMONIUM METHOSULFATE", "TRIETHYL CITRATE", "SODIUM HYALURONATE", "SODIUM LAUROYL LACTYLATE", "MYRISTIC ACID", "CHOLESTEROL", "PALMITIC ACID", "TOCOPHEROL", "CAPRYLYL GLYCOL", "TRISODIUM ETHYLENEDIAMINE DISUCCINATE", "XANTHAN GUM", "PHYTOSPHINGOSINE", "ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER", "BENZOIC ACID", "PEG-100 STEARATE. (Code F.I.L. Y70015639/1)" ],
+          "completeness" : "UNKNOWN",
+          "origin" : "OPEN_BEAUTY_FACTS",
+          "evidence" : "社区产品记录，成分完整性与市场配方尚未核实",
+          "price" : null,
+          "currency" : null,
+          "priceVerified" : false
+        },
+        "checks" : [ {
+          "constraint" : "完整成分表",
+          "status" : "UNKNOWN",
+          "reason" : "成分表缺失或完整性未核实"
+        }, {
+          "constraint" : "类别",
+          "status" : "PASS",
+          "reason" : "名称/资料标识类别：乳液"
+        }, {
+          "constraint" : "避开 香精",
+          "status" : "UNKNOWN",
+          "reason" : "资料不完整，未命中也无法排除"
+        } ],
+        "status" : "UNKNOWN",
+        "rankingReasons" : [ "明确约束先检查，1 项通过", "类别按产品名称/资料匹配，功效仍需成品证据，未保证效果" ],
+        "versionMatch" : "UNKNOWN"
+      }, {
+        "candidate" : {
+          "id" : "obf:8901030971839",
+          "name" : "vaseline deep moisturizer",
+          "quantity" : "400ml",
+          "category" : "未知",
+          "market" : null,
+          "version" : null,
+          "url" : "https://world.openbeautyfacts.org/product/8901030971839",
+          "fetchedAt" : "2026-12-15T07:27:21.371937972Z",
+          "ingredients" : [ "WATER", "MINERAL OIL", "GLYCERIN", "CETEARYL ALCOHOL", "PETROLATUM", "AVENA SATIVA (OAT) STRAW EXTRACT", "SODIUM CETEARYL SULFATE", "GLYCERYL STEARATE", "PARAFFIN", "DIMETHICONE", "MICROCRYSTALLINE WAX", "SODIUM CARBOXY METHYL CELLULOSE", "METHYL PARABEN", "PHENOXYETHANOL", "PROPYL PARABEN", "SIMETHICONE", "DISODIUM EDTA", "GLYCINE SOJA (SOYABEAN) OIL", "BHT", "PERFUME", "BENZYL SALICYLATE", "CITRONELLOL", "HEXYL CINNAMAL", "LIMONENE", "LINALOOL", "AMYL CINNAMAL" ],
+          "completeness" : "UNKNOWN",
+          "origin" : "OPEN_BEAUTY_FACTS",
+          "evidence" : "社区产品记录，成分完整性与市场配方尚未核实",
+          "price" : null,
+          "currency" : null,
+          "priceVerified" : false
+        },
+        "checks" : [ {
+          "constraint" : "完整成分表",
+          "status" : "UNKNOWN",
+          "reason" : "成分表缺失或完整性未核实"
+        }, {
+          "constraint" : "类别",
+          "status" : "PASS",
+          "reason" : "名称/资料标识类别：未知"
+        }, {
+          "constraint" : "避开 香精",
+          "status" : "UNKNOWN",
+          "reason" : "资料不完整，未命中也无法排除"
+        } ],
+        "status" : "UNKNOWN",
+        "rankingReasons" : [ "明确约束先检查，1 项通过", "类别按产品名称/资料匹配，功效仍需成品证据，未保证效果" ],
+        "versionMatch" : "UNKNOWN"
+      }, {
+        "candidate" : {
+          "id" : "web:https://www.sohu.com/a/992496189_122445514",
+          "name" : "2026保湿面霜有哪些？6款适合屏障受损肌肤的深度解析，保湿效果看得见_成分_产品_数据",
+          "quantity" : null,
+          "category" : "面霜",
+          "market" : null,
+          "version" : null,
+          "url" : "https://www.sohu.com/a/992496189_122445514",
+          "fetchedAt" : "2026-12-15T07:27:22.398175834Z",
+          "ingredients" : [ ],
+          "completeness" : "UNKNOWN",
+          "origin" : "SEARCH_PAGE",
+          "evidence" : "搜索只提供待核验网页，摘要未作为成分表",
+          "price" : null,
+          "currency" : null,
+          "priceVerified" : false
+        },
+        "checks" : [ {
+          "constraint" : "完整成分表",
+          "status" : "UNKNOWN",
+          "reason" : "成分表缺失或完整性未核实"
+        }, {
+          "constraint" : "类别",
+          "status" : "PASS",
+          "reason" : "名称/资料标识类别：面霜"
+        }, {
+          "constraint" : "避开 香精",
+          "status" : "UNKNOWN",
+          "reason" : "资料不完整，未命中也无法排除"
+        } ],
+        "status" : "UNKNOWN",
+        "rankingReasons" : [ "明确约束先检查，1 项通过", "类别按产品名称/资料匹配，功效仍需成品证据，未保证效果" ],
+        "versionMatch" : "UNKNOWN"
+      } ],
+      "searches" : 2,
+      "verifications" : 2,
+      "reused" : false,
+      "issues" : [ "Open Beauty Facts 查询失败：IllegalArgumentException" ]
+    }
+  },
+  "metrics" : {
+    "x-output-tokens" : [ "0" ],
+    "x-content-type-options" : [ "nosniff" ],
+    "x-workflow-version" : [ "single-turn-dag-v1" ],
+    "x-xss-protection" : [ "0" ],
+    "x-frame-options" : [ "DENY" ],
+    "x-model-calls" : [ "0" ],
+    "x-workflow-id" : [ "4a245080-8679-455e-ab23-74afde3c7fa3" ],
+    "x-workflow-degraded" : [ "true" ],
+    "x-input-tokens" : [ "0" ],
+    "x-correction-count" : [ "0" ],
+    "x-usage-complete" : [ "true" ],
+    "x-tool-calls" : [ "4" ]
+  }
+}

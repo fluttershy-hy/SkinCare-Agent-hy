@@ -188,6 +188,23 @@ class ChatWorkflowDagTest {
         assertSavedOnce(result, "dag-no-draft");
     }
 
+    @Test void malformedDraftThenKnownProductQuestionPersistsOnlyDisplayedAnswer() {
+        String user = "dag-product-draft";
+        replies = List.of("{\"answer\":\"先了解一下。\",\"nextQuestion\":{\"field\":\"productsUsed\",\"text\":\"用了哪些护肤品？\"}}",
+                "{broken", "{\"answer\":\"先减少摩擦。\",\"nextQuestion\":{\"field\":\"productsUsed\",\"text\":\"用了哪些产品？\"}}");
+        workflow.execute(new ChatRequest(user, "s", "运动后脸颊泛红刺痛"));
+        var result = workflow.execute(new ChatRequest(user, "s", "只用无香精保湿霜"));
+        assertEquals(3, calls.get());
+        assertEquals(1, result.metrics().corrections());
+        assertTrue(result.degraded());
+        assertEquals("先减少摩擦。", result.response().answer());
+        assertEquals(2, conversations.find(user, "s").size());
+        var state = conversations.state(user, "s").consultation();
+        assertEquals("只用无香精保湿霜", state.answers().get("productsUsed"));
+        assertNull(state.pendingField());
+        assertNull(state.pendingQuestion());
+    }
+
     @Test void simultaneousUsersAndSessionsKeepFactsIsolated() throws Exception {
         replies = List.of("{\"answer\":\"先了解缓解情况。\",\"nextQuestion\":{\"field\":\"exerciseDuration\",\"text\":\"休息后多久缓解？\"}}");
         var pool = java.util.concurrent.Executors.newFixedThreadPool(3);

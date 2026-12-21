@@ -1,0 +1,30 @@
+digraph SkinCare {
+ graph [rankdir=TB, bgcolor="white", fontname="Noto Sans CJK SC", fontsize=16, nodesep=0.3, ranksep=0.42, pad=0.2, dpi=150];
+ node [shape=box, style="rounded,filled", fillcolor="#F0F5FB", color="#6C88A8", fontname="Noto Sans CJK SC", fontsize=15, margin="0.18,0.1"];
+ edge [color="#7890A9", arrowsize=0.7, fontname="Noto Sans CJK SC", fontsize=12];
+ browser [label="原生网页\n登录 · 聊天 · 历史 · 产品卡片", fillcolor="#E4EFF7"];
+ security [label="Spring Security＋OwnerGuard\nSession / CSRF / 用户归属检查"];
+ controller [label="ChatController.chat\n委托工作流，返回正文、来源与跟踪头"];
+ locks [label="ConversationLocks\n同用户、同会话串行化"];
+ browser -> security -> controller -> locks;
+ subgraph cluster_dag {
+   label="单轮 DAG：当前顺序执行，按条件选择分支"; color="#94ABC4"; style="rounded";
+   restore [label="请求校验 → 恢复已提交会话状态", fillcolor="#DCEAF5"];
+   route [label="业务分流"];
+   chat [label="普通问答 / 渐进咨询\n事实更新 · RAG · 模型回答\n追问校验 · 最多一次纠错"];
+   ingredient [label="产品与成分分析\n保存资料优先 · 网页候选\n成分匹配 · 检索 · 生成校验"];
+   rec [label="商品推荐\n需求版本 · 派发策略\n约束检查 · 报价 · 汇总校验"];
+   meal [label="餐食节点\n结构化草稿 · Java 检查\n内部最多两次重试"];
+   join [label="汇合最终响应", fillcolor="#E2F0E9"];
+   save [label="response.save\n短事务保存可见回复＋会话状态", fillcolor="#E2F0E9"];
+   restore -> route;
+   route -> chat; route -> ingredient; route -> rec; route -> meal;
+   chat -> join; ingredient -> join; rec -> join; meal -> join;
+   join -> save;
+ }
+ locks -> restore;
+ workers [label="推荐节点内部按需协作\n主角色 → 产品研究 / 报价专家\n独立任务上下文＋受限工具循环\n精简事实＋证据引用回传", fillcolor="#FFF1DC", color="#B79865"];
+ rec -> workers [style=dashed, arrowhead=none, label="节点内部能力"];
+ result [label="ChatResponse\n回答＋来源＋推荐明细；不把违规草稿展示给用户", fillcolor="#E4EFF7"];
+ save -> result;
+}

@@ -70,4 +70,19 @@ class SkinConsultationTest {
         assertTrue(flow.urgent("泛红并且呼吸困难"));
         assertFalse(flow.urgent("泛红，没有呼吸困难"));
     }
+    @org.junit.jupiter.api.Test void distinguishesProductAnswersFromSymptomsUncertaintyAndRefusal() {
+        var consultation = new SkinConsultation();
+        var id = new ConversationId("u", "products");
+        var question = new ModelChatTurn.Question("productsUsed", "用了哪些护肤品？");
+        consultation.accept(id, "运动后脸颊泛红", "");
+        consultation.presented(id, question, false);
+        consultation.accept(id, "休息后泛红缓解", "");
+        org.junit.jupiter.api.Assertions.assertEquals("productsUsed", consultation.snapshot(id).pendingField());
+        org.junit.jupiter.api.Assertions.assertNull(consultation.facts(id).get("productsUsed"));
+        consultation.accept(id, "想不起来", "");
+        org.junit.jupiter.api.Assertions.assertNull(consultation.validateQuestion(id, "productsUsed"));
+        consultation.presented(id, question, false);
+        consultation.accept(id, "不方便透露", "");
+        org.junit.jupiter.api.Assertions.assertTrue(consultation.validateQuestion(id, "productsUsed").contains("已拒答"));
+    }
 }

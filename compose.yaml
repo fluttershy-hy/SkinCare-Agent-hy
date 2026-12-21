@@ -1,0 +1,35 @@
+name: skincare-storage
+services:
+  mysql:
+    image: mysql:8.4.8
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin", "--max-allowed-packet=64M"]
+    environment:
+      MYSQL_DATABASE: skincare
+      MYSQL_USER: ${SKINCARE_DB_USERNAME:-skincare}
+      MYSQL_PASSWORD: ${SKINCARE_DB_PASSWORD:-local_skincare_change_me}
+      MYSQL_ROOT_PASSWORD: ${SKINCARE_MYSQL_ROOT_PASSWORD:-local_root_change_me}
+    ports:
+      - "127.0.0.1:${SKINCARE_MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  qdrant:
+    image: qdrant/qdrant:v1.15.4
+    entrypoint: ["/bin/sh", "-c"]
+    command: ['if [ -n "$$SKINCARE_QDRANT_API_KEY" ]; then export QDRANT__SERVICE__API_KEY="$$SKINCARE_QDRANT_API_KEY"; fi; exec ./entrypoint.sh']
+    environment:
+      SKINCARE_QDRANT_API_KEY: ${SKINCARE_QDRANT_API_KEY:-}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ports:
+      - "127.0.0.1:${SKINCARE_QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    restart: unless-stopped
+volumes:
+  mysql-data:
+  qdrant-data:

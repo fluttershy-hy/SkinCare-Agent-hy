@@ -21,6 +21,7 @@ public class KnowledgeService {
     private final BookPageSearch bookPages;
     private final LocalReranker reranker;
     private final BookVectorIndex bookIndex;
+    private final QdrantKnowledgeIndex remote;
     private final InMemoryEmbeddingStore<KnowledgeChunk> store = new InMemoryEmbeddingStore<>();
     private final List<KnowledgeEntry> entries;
     private final int chunkCount;
@@ -32,20 +33,25 @@ public class KnowledgeService {
             @org.springframework.beans.factory.annotation.Value("${SKINCARE_BOOK_VECTOR_DIR:data/book-vectors}") String bookVectorDir,
             @org.springframework.beans.factory.annotation.Value("${SKINCARE_RERANK_MODEL:}") String rerankModel,
             @org.springframework.beans.factory.annotation.Value("${SKINCARE_RERANK_TOKENIZER:}") String rerankTokenizer,
-            @org.springframework.beans.factory.annotation.Value("${SKINCARE_RERANK_AUTO:true}") boolean rerankAuto) throws IOException {
+            @org.springframework.beans.factory.annotation.Value("${SKINCARE_RERANK_AUTO:true}") boolean rerankAuto,
+            @org.springframework.beans.factory.annotation.Value("${skincare.vector.backend:qdrant}") String backend,
+            @org.springframework.beans.factory.annotation.Value("${skincare.qdrant.url:http://localhost:6333}") String qdrantUrl,
+            @org.springframework.beans.factory.annotation.Value("${skincare.qdrant.api-key:}") String qdrantKey,
+            @org.springframework.beans.factory.annotation.Value("${skincare.qdrant.alias:skincare_knowledge}") String alias) throws IOException {
         this(loadEntries(json), new BgeSmallZhV15QuantizedEmbeddingModel(Runnable::run),
                 new BookPageSearch(java.nio.file.Path.of(bookTextDir)),
                 new BookVectorIndex(java.nio.file.Path.of(bookTextDir), java.nio.file.Path.of(bookVectorDir), jdbc),
-                rerankModel, rerankTokenizer, rerankAuto);
+                rerankModel, rerankTokenizer, rerankAuto,remote(backend,jdbc,json,qdrantUrl,qdrantKey,alias));
     }
 
     KnowledgeService(List<KnowledgeEntry> entries, EmbeddingModel model) {
         this(entries, model, new BookPageSearch(java.nio.file.Path.of("/nonexistent-skincare-test-data")),
-                new BookVectorIndex(java.nio.file.Path.of("/nonexistent-skincare-test-data"), java.nio.file.Path.of("/nonexistent-skincare-test-vectors")), "", "", false);
+                new BookVectorIndex(java.nio.file.Path.of("/nonexistent-skincare-test-data"), java.nio.file.Path.of("/nonexistent-skincare-test-vectors")), "", "", false,null);
     }
 
     private KnowledgeService(List<KnowledgeEntry> entries, EmbeddingModel model, BookPageSearch bookPages, BookVectorIndex bookIndex,
-                             String rerankModel, String rerankTokenizer, boolean rerankAuto) {
+                             String rerankModel, String rerankTokenizer, boolean rerankAuto,QdrantKnowledgeIndex remote) {
+        this.remote=remote;
         this.bookPages = bookPages;
         this.reranker = new LocalReranker(rerankModel, rerankTokenizer, rerankAuto);
         this.bookIndex = bookIndex;
@@ -54,13 +60,19 @@ public class KnowledgeService {
         List<KnowledgeChunk> chunks = KnowledgeImporter.split(entries);
         this.curatedChunks = List.copyOf(chunks);
         // Small curated corpus: serial embedding bounds CPU use, with no remote API or chat key.
-        for (KnowledgeChunk chunk : chunks) {
+        for (KnowledgeChunk chunk : remote==null?chunks:List.<KnowledgeChunk>of()) {
             store.add(chunk.id(), model.embed(chunk.text()).content(), chunk);
         }
         this.chunkCount = chunks.size();
     }
 
-    private static List<KnowledgeEntry> loadEntries(ObjectMapper json) throws IOException {
+    private static QdrantKnowledgeIndex remote(String backend,org.springframework.jdbc.core.JdbcTemplate jdbc,ObjectMapper json,String url,String key,String alias) {
+        if(backend.equals("local"))return null;
+        if(!backend.equals("qdrant"))throw new IllegalArgumentException("知识索引模式须为qdrant或local");
+        return new QdrantKnowledgeIndex(new QdrantClient(url,key,json),new KnowledgeIndexRepository(jdbc,alias));
+    }
+    public java.util.Map<String,Object> indexStatus() {return remote==null?java.util.Map.of("backend","local","ready",true):remote.status();}
+    static List<KnowledgeEntry> loadEntries(ObjectMapper json) throws IOException {
         try (InputStream input = new ClassPathResource("knowledge/entries.json").getInputStream()) {
             var web = KnowledgeImporter.read(json, input);
             try (InputStream books = new ClassPathResource("knowledge/books.json").getInputStream()) {
@@ -86,19 +98,22 @@ public class KnowledgeService {
             throw new IllegalArgumentException("topK 必须为 1～5");
         }
         String normalized = query.strip();
-        if (chunkCount == 0) {
+        if (chunkCount == 0 && remote==null) {
             return new SearchResult(normalized, MODEL, MIN_SCORE, List.of());
         }
         String expanded = HybridRetrieval.expand(normalized);
         var embedding = model.embed("为这个句子生成表示以用于检索相关文章：" + expanded).content();
-        var matches = store.search(EmbeddingSearchRequest.builder().queryEmbedding(embedding)
-                .maxResults(25).minScore(0.60).build()).matches();
         var semantic = new java.util.ArrayList<SearchHit>();
-        semantic.addAll(matches.stream().map(match -> new SearchHit(match.score(), match.embedded())).toList());
-        semantic.addAll(bookIndex.search(embedding.vector(), 25, null, 0.60));
+        var corpus = new java.util.ArrayList<KnowledgeChunk>();
+        if(remote!=null) {
+            var snapshot=remote.snapshot();
+            semantic.addAll(remote.semantic(snapshot,embedding.vector(),25));corpus.addAll(snapshot.chunks());
+        }else {
+            var matches = store.search(EmbeddingSearchRequest.builder().queryEmbedding(embedding).maxResults(25).minScore(0.60).build()).matches();
+            semantic.addAll(matches.stream().map(match -> new SearchHit(match.score(), match.embedded())).toList());
+            semantic.addAll(bookIndex.search(embedding.vector(),25,null,0.60));corpus.addAll(curatedChunks);corpus.addAll(bookIndex.chunks());
+        }
         semantic.sort(java.util.Comparator.comparingDouble(SearchHit::score).reversed());
-        var corpus = new java.util.ArrayList<>(curatedChunks);
-        corpus.addAll(bookIndex.chunks());
         var lexical = HybridRetrieval.bm25(expanded, corpus, 25);
         var candidates = HybridRetrieval.fuse(lexical, semantic, 25).stream()
                 .filter(hit -> !hit.chunk().text().matches("(?is).*\\d+(?:\\.\\d+)?\\s*(?:mg|毫克|微克|μg)\\b.*"))
@@ -125,9 +140,9 @@ public class KnowledgeService {
         int remaining = Math.max(0, limit - results.size());
         if (remaining > 0) {
             float[] queryVector = model.embed("为这个句子生成表示以用于检索相关文章：" + expanded).content().vector();
-            var vectorHits = bookIndex.search(queryVector, remaining, "williams-endocrinology-14", 0.68);
+            var vectorHits = remote==null?bookIndex.search(queryVector, remaining, "williams-endocrinology-14", 0.68):remote.books(remote.snapshot(),queryVector,remaining,"williams-endocrinology-14",0.68);
             results.addAll(vectorHits);
-            if (vectorHits.isEmpty()) results.addAll(rankBookPages(expanded, bookPages.search(expanded, 30, "williams-endocrinology-14"), remaining, 0.68));
+            if (vectorHits.isEmpty()&&remote==null) results.addAll(rankBookPages(expanded, bookPages.search(expanded, 30, "williams-endocrinology-14"), remaining, 0.68));
         }
         return results.stream().limit(limit).toList();
     }

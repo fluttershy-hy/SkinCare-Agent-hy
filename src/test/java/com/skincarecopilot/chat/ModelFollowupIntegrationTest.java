@@ -89,6 +89,37 @@ class ModelFollowupIntegrationTest {
         }
     }
 
+    @Test void schemaModeSendsNativeNullableQuestionSchema() throws Exception {
+        try (var script = new Script(turn("你好。", null, null))) {
+            var service = script.service();
+            service.strictJsonSchema = true;
+            service.replyWithSources("u", "s", "你好");
+            var format = script.requests.get(0).path("response_format");
+            assertEquals("json_schema", format.path("type").asText());
+            assertTrue(format.at("/json_schema/strict").asBoolean());
+            assertEquals("null", format.at("/json_schema/schema/properties/nextQuestion/anyOf/1/type").asText());
+        }
+    }
+
+    @Test void correctionReceivesOriginalDraftFactsAndPreviouslyDisplayedQuestion() throws Exception {
+        String broken = "{broken";
+        try (var script = new Script(
+                turn("先看看目前使用的产品。", "productsUsed", "最近用了哪些护肤品？"),
+                broken, turn("先沿用耐受的保湿霜。", "productsUsed", "最近用了哪些产品？"))) {
+            var service = script.service();
+            service.replyWithSources("u", "s", "运动后脸颊泛红刺痛");
+            var response = service.replyWithSources("u", "s", "只用无香精保湿霜");
+            assertEquals(3, script.requests.size());
+            var request = script.requests.get(2).toString();
+            for (String text : List.of(broken, "非法 JSON 语法", "只用无香精保湿霜",
+                    "最近用了哪些护肤品", "productsUsed=ANSWERED", "不得追问"))
+                assertTrue(request.contains(text), text);
+            assertEquals("先沿用耐受的保湿霜。", response.answer());
+            assertTrue(response.quickReplies().isEmpty());
+            assertNull(service.snapshot(new ConversationId("u", "s")).consultation().pendingField());
+        }
+    }
+
     @Test void retainsValidBodyWhenCorrectionCannotBeParsed() throws Exception {
         try (var script = new Script(turn("可以先减少摩擦。", "unknownField", "还要继续吗？"), "{broken}")) {
             var response = script.service().replyWithSources("u", "s", "运动后脸颊泛红");

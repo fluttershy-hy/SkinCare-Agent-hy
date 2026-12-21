@@ -17,6 +17,8 @@ public class OfficialProductCatalog {
             "https://www.cerave.com/skincare/moisturizers/moisturizing-cream",
             "2026-11-09", List.of("CeraVe Moisturizing Cream", "Moisturizing Cream")));
 
+    public List<Entry> entries() { return ENTRIES; }
+
     public Optional<Entry> find(String name) {
         if (name == null || name.isBlank()) return Optional.empty();
         String wanted = key(name);

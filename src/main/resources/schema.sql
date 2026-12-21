@@ -59,3 +59,60 @@ CREATE TABLE IF NOT EXISTS book_page_index (
     page_text CLOB NOT NULL,
     vector_json CLOB NOT NULL
 );
+
+
+-- OBF 产品事实与演示商业资料分表，模拟字段不写回真实产品事实。
+CREATE TABLE IF NOT EXISTS catalog_product (
+ product_id VARCHAR(60) PRIMARY KEY, source_code VARCHAR(40) UNIQUE NOT NULL,
+ product_name VARCHAR(1000) NOT NULL, brands VARCHAR(1000), categories CLOB,
+ derived_category VARCHAR(80), quantity VARCHAR(1000), specification_key VARCHAR(64) NOT NULL,
+ ingredients_raw CLOB, source_url VARCHAR(2048), source_updated_at VARCHAR(80), imported_at VARCHAR(80),
+ countries_raw CLOB, formula_version VARCHAR(120), quality VARCHAR(80), snapshot VARCHAR(64), raw_fields CLOB
+);
+CREATE TABLE IF NOT EXISTS catalog_ingredient (
+ product_id VARCHAR(60) NOT NULL, position INT NOT NULL, raw_name CLOB, normalized_name CLOB,
+ parse_status VARCHAR(40), PRIMARY KEY(product_id, position),
+ FOREIGN KEY(product_id) REFERENCES catalog_product(product_id)
+);
+CREATE TABLE IF NOT EXISTS catalog_import (
+ import_id VARCHAR(100) PRIMARY KEY, snapshot VARCHAR(64), source_url VARCHAR(2048), license VARCHAR(200),
+ created_at VARCHAR(80), report_json CLOB
+);
+CREATE TABLE IF NOT EXISTS demo_warehouse (
+ warehouse_id VARCHAR(40) PRIMARY KEY, region VARCHAR(40) NOT NULL,
+ simulated BOOLEAN NOT NULL CHECK(simulated=TRUE), generation_version VARCHAR(40) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS demo_offer (
+ offer_id VARCHAR(160) PRIMARY KEY, product_id VARCHAR(60) NOT NULL, specification_key VARCHAR(64) NOT NULL,
+ seller_name VARCHAR(100) NOT NULL, warehouse_id VARCHAR(40) NOT NULL,
+ unit_price DECIMAL(12,2) NOT NULL CHECK(unit_price>=0), discount_rate DECIMAL(8,4) NOT NULL,
+ currency VARCHAR(8) NOT NULL CHECK(currency='CNY'), stock INT NOT NULL CHECK(stock>=0),
+ simulated_logistics_weight_g INT NOT NULL CHECK(simulated_logistics_weight_g>0),
+ simulated BOOLEAN NOT NULL CHECK(simulated=TRUE), generation_version VARCHAR(40) NOT NULL,
+ FOREIGN KEY(product_id) REFERENCES catalog_product(product_id), FOREIGN KEY(warehouse_id) REFERENCES demo_warehouse(warehouse_id)
+);
+CREATE TABLE IF NOT EXISTS demo_shipping_rule (
+ rule_id VARCHAR(80) PRIMARY KEY, from_region VARCHAR(40), to_region VARCHAR(40),
+ first_weight_g INT, first_fee DECIMAL(12,2), extra_weight_g INT, extra_fee DECIMAL(12,2),
+ free_threshold DECIMAL(12,2), threshold_basis VARCHAR(30), deliverable BOOLEAN,
+ simulated BOOLEAN NOT NULL CHECK(simulated=TRUE), generation_version VARCHAR(40) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS demo_tax_rule (
+ region VARCHAR(40) PRIMARY KEY, tax_rate DECIMAL(8,4), tax_basis VARCHAR(40),
+ simulated BOOLEAN NOT NULL CHECK(simulated=TRUE), generation_version VARCHAR(40) NOT NULL
+);
+
+-- 知识原始元数据与发布任务在关系库；线上chunk正文与向量由Qdrant提供。
+CREATE TABLE IF NOT EXISTS knowledge_document (
+ document_id VARCHAR(190) PRIMARY KEY, title VARCHAR(1000), source_url VARCHAR(2048), source_type VARCHAR(40),
+ content_hash VARCHAR(64) NOT NULL, updated_at VARCHAR(80) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS knowledge_index_state (
+ alias_name VARCHAR(100) PRIMARY KEY, active_collection VARCHAR(150), corpus_hash VARCHAR(64),
+ embedding_model VARCHAR(100), dimensions INT, point_count INT, updated_at VARCHAR(80)
+);
+CREATE TABLE IF NOT EXISTS knowledge_index_job (
+ job_id VARCHAR(36) PRIMARY KEY, alias_name VARCHAR(100) NOT NULL, collection_name VARCHAR(150) NOT NULL,
+ corpus_hash VARCHAR(64), status VARCHAR(30) NOT NULL, expected_points INT, written_points INT,
+ error_code VARCHAR(150), started_at VARCHAR(80), finished_at VARCHAR(80)
+);

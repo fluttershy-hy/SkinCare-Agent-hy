@@ -1,0 +1,74 @@
+{
+  "source": "相同本机协议模拟器、30个固定场景、相同测试商品；非真实模型质量评分",
+  "before": {
+    "direct": {
+      "samples": 30,
+      "businessPassed": 29,
+      "constraintViolations": 0,
+      "modelCalls": 0,
+      "toolCalls": 326,
+      "modelRequestUtf8Bytes": 0,
+      "protocolP50Ms": 11.0,
+      "protocolP95Ms": 48
+    },
+    "single": {
+      "samples": 30,
+      "businessPassed": 27,
+      "constraintViolations": 0,
+      "modelCalls": 268,
+      "toolCalls": 168,
+      "modelRequestUtf8Bytes": 3347539,
+      "protocolP50Ms": 74.0,
+      "protocolP95Ms": 174
+    },
+    "supervisor": {
+      "samples": 30,
+      "businessPassed": 29,
+      "constraintViolations": 0,
+      "modelCalls": 376,
+      "toolCalls": 248,
+      "modelRequestUtf8Bytes": 1887780,
+      "protocolP50Ms": 98.5,
+      "protocolP95Ms": 180
+    }
+  },
+  "after": {
+    "direct": {
+      "samples": 30,
+      "businessPassed": 30,
+      "constraintViolations": 0,
+      "modelCalls": 0,
+      "toolCalls": 335,
+      "modelRequestUtf8Bytes": 0,
+      "protocolP50Ms": 14.0,
+      "protocolP95Ms": 35
+    },
+    "single": {
+      "samples": 30,
+      "businessPassed": 30,
+      "constraintViolations": 0,
+      "modelCalls": 276,
+      "toolCalls": 189,
+      "modelRequestUtf8Bytes": 3469069,
+      "protocolP50Ms": 67.0,
+      "protocolP95Ms": 181
+    },
+    "supervisor": {
+      "samples": 30,
+      "businessPassed": 30,
+      "constraintViolations": 0,
+      "modelCalls": 87,
+      "toolCalls": 320,
+      "modelRequestUtf8Bytes": 399867,
+      "protocolP50Ms": 26.0,
+      "protocolP95Ms": 86
+    }
+  },
+  "handoff": {
+    "count": 13,
+    "rawUtf8Bytes": 60007,
+    "sentUtf8Bytes": 10834,
+    "reduction": 0.8195
+  },
+  "remainingFailures": []
+}

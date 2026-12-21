@@ -40,10 +40,14 @@ public class OfficialIngredientService {
     }
 
     public Optional<OfficialList> inspect(Identity identity, String url) throws IOException, InterruptedException {
+        return inspect(identity, url, Duration.ofSeconds(15));
+    }
+
+    public Optional<OfficialList> inspect(Identity identity, String url, Duration timeout) throws IOException, InterruptedException {
         validateIdentity(identity);
         URI uri = checkedUrl(url);
         checkPublicDestination(uri);
-        HttpRequest request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(15))
+        HttpRequest request = HttpRequest.newBuilder(uri).timeout(timeout)
                 .header("Accept", "text/html").GET().build();
         HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() != 200 || !response.headers().firstValue("Content-Type")

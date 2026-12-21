@@ -1,0 +1,9 @@
+{
+  "artifact": "skincare-copilot-0.1.0-SNAPSHOT.jar",
+  "defaultProfile": true,
+  "database": "MySQL",
+  "httpRootStatus": 200,
+  "csrfEndpointStatus": 200,
+  "csrfTokenPresent": true,
+  "paidModelCalls": 0
+}

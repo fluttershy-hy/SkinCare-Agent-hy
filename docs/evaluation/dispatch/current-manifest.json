@@ -1,0 +1,7 @@
+{
+  "src/main/java/com/skincarecopilot/commerce/AgentCollaboration.java": "234c32359873ac4bee83502718dea846ec4f35cf3606346e237c2ce845baea79",
+  "src/main/java/com/skincarecopilot/commerce/DispatchPolicy.java": "98a66ea66b807a3e06a8d06ebc8c3ab7b9fa35fe360857fe68f0740e94c0b679",
+  "src/main/java/com/skincarecopilot/commerce/ExpertHandoff.java": "8ebbccc076e5f00eff525e09886e00cc0174fc83eae78ec26020c39dfb92911b",
+  "src/main/java/com/skincarecopilot/recommendation/RecommendationService.java": "2a003634195cbafc1202dba060a5220ac77fa23286d8ae28fd81094dae31f34b",
+  "src/test/resources/evaluation/dispatch-cases.json": "97194050ca7fec78177d5f446d8e6964380821f674edf6e3762a55760b8bb3d1"
+}

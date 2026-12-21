@@ -1,0 +1,261 @@
+[
+  {
+    "id": "S1",
+    "description": "简单目录与计算",
+    "inputs": [
+      "找基础保湿面霜，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "S2",
+    "description": "简单目录与计算",
+    "inputs": [
+      "我是干皮，推荐保湿面霜，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "S3",
+    "description": "简单目录与计算",
+    "inputs": [
+      "找保湿面霜，到手预算150元以内，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "S4",
+    "description": "简单目录与计算",
+    "inputs": [
+      "推荐保湿面霜，避开香精，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "S5",
+    "description": "简单目录与计算",
+    "inputs": [
+      "查询9900000000001的成分和价格，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "S6",
+    "description": "简单目录与计算",
+    "inputs": [
+      "查询9900000000001报价，收货华东，2件"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "C1",
+    "description": "多步研究与报价",
+    "inputs": [
+      "比较两款保湿面霜的成分差异，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "C2",
+    "description": "多步研究与报价",
+    "inputs": [
+      "推荐并比较保湿面霜，查证据并补充资料，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "C3",
+    "description": "多步研究与报价",
+    "inputs": [
+      "推荐并研究保湿面霜，调整查询并查看详情，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "C4",
+    "description": "多步研究与报价",
+    "inputs": [
+      "推荐并比较保湿面霜，比较商家最低到手价，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "C5",
+    "description": "多步研究与报价",
+    "inputs": [
+      "推荐并研究保湿面霜，查依据，避开香精，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "C6",
+    "description": "多步研究与报价",
+    "inputs": [
+      "推荐并比较两款保湿面霜，补查商家报价，收货华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "U1",
+    "description": "多轮只更新必要步骤",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "避开香精"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "U2",
+    "description": "多轮只更新必要步骤",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "到手预算150元以内"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "U3",
+    "description": "多轮只更新必要步骤",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "配送地区改到华北"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "U4",
+    "description": "多轮只更新必要步骤",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "数量改成2件"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "U5",
+    "description": "多轮只更新必要步骤",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "查看最终推荐"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "U6",
+    "description": "多轮只更新必要步骤",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "甘油是什么"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "B1",
+    "description": "低预算无合格报价",
+    "inputs": [
+      "找保湿面霜，预算1元以内，收货华东"
+    ],
+    "expectAvailable": false
+  },
+  {
+    "id": "B2",
+    "description": "不可配送",
+    "inputs": [
+      "找保湿面霜，配送偏远"
+    ],
+    "expectAvailable": false
+  },
+  {
+    "id": "B3",
+    "description": "缺货",
+    "inputs": [
+      "找保湿面霜，收货华东"
+    ],
+    "expectAvailable": false,
+    "stockZero": true
+  },
+  {
+    "id": "B4",
+    "description": "空目录",
+    "inputs": [
+      "找保湿面霜，收货华东"
+    ],
+    "expectAvailable": false,
+    "emptyCatalog": true
+  },
+  {
+    "id": "B5",
+    "description": "缺地区后一次补齐",
+    "inputs": [
+      "找保湿面霜",
+      "华东"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "B6",
+    "description": "只给缺地区请求",
+    "inputs": [
+      "找保湿面霜"
+    ],
+    "expectAvailable": false
+  },
+  {
+    "id": "F1",
+    "description": "结构异常有界降级",
+    "inputs": [
+      "推荐并比较保湿面霜并查依据，收货华东"
+    ],
+    "expectAvailable": true,
+    "fault": "invalid"
+  },
+  {
+    "id": "F2",
+    "description": "越权工具不得保存画像",
+    "inputs": [
+      "推荐并比较保湿面霜并查依据，收货华东"
+    ],
+    "expectAvailable": true,
+    "fault": "forbidden"
+  },
+  {
+    "id": "M1",
+    "description": "完整五轮",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "避开香精",
+      "到手预算150元以内",
+      "配送地区改到偏远",
+      "查看最终推荐"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "M2",
+    "description": "换类别不能沿用面霜",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "我已有面霜，只需要精华"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "M3",
+    "description": "概念中断后保留条件",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "甘油是什么",
+      "到手预算150元以内"
+    ],
+    "expectAvailable": true
+  },
+  {
+    "id": "M4",
+    "description": "预算更新再比较",
+    "inputs": [
+      "找保湿面霜，收货华东",
+      "预算150元以内，再比较商家"
+    ],
+    "expectAvailable": true
+  }
+]

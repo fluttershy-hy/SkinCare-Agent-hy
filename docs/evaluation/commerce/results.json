@@ -1,0 +1,163 @@
+{
+  "defaultTests": {
+    "tests": 165,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4
+  },
+  "realModelComparison": [
+    {
+      "mode": "single",
+      "businessPassed": true,
+      "elapsedMs": 15649,
+      "model": "deepseek-flash",
+      "modelCalls": 6,
+      "toolCalls": 8,
+      "inputTokens": 22407,
+      "outputTokens": 556,
+      "usageComplete": true,
+      "finalConstraintViolations": 0,
+      "issues": [],
+      "sampleCount": 1
+    },
+    {
+      "mode": "supervisor",
+      "businessPassed": true,
+      "elapsedMs": 10687,
+      "model": "deepseek-flash",
+      "modelCalls": 11,
+      "toolCalls": 12,
+      "inputTokens": 21397,
+      "outputTokens": 891,
+      "usageComplete": true,
+      "finalConstraintViolations": 0,
+      "issues": [],
+      "sampleCount": 1
+    }
+  ],
+  "snapshot": "ffe9cca0ffa65f95a11f9d58524037fa54916d78ff7b100ec228699830ad70e0",
+  "data": {
+    "snapshot": "ffe9cca0ffa65f95a11f9d58524037fa54916d78ff7b100ec228699830ad70e0",
+    "limit": 5000,
+    "read": 83173,
+    "duplicate": 0,
+    "invalidId": 320,
+    "missingName": 27626,
+    "missingIngredients": 31125,
+    "unrelatedCategory": 21983,
+    "malformedRows": 9,
+    "parseExceptions": 206,
+    "eligibleBeyondLimit": 0,
+    "selected": 2110,
+    "totalInDatabase": 2110
+  },
+  "simulation": {
+    "offers": 4978,
+    "simulated": true,
+    "version": "demo-v1"
+  },
+  "limitations": [
+    "每种模式仅一个真实任务，不估算P95、稳定通过率或优势",
+    "模型顺序执行，服务波动与缓存不可完全控制",
+    "两个模式角色提示及上下文拆分不同；模型、数据、规则、任务和工具相同",
+    "产品完整性仍为UNKNOWN，不宣称已排除所有过敏风险",
+    "前端通过脚本语法及HTTP响应验证，未做浏览器视觉验收",
+    "未配置可靠价格单价，不换算token费用",
+    "旧失败回放见results/real-before-query-guard.json，不与最终回放混合统计"
+  ],
+  "commands": {
+    "default": "mvn -q test",
+    "realModel": "SKINCARE_COMMERCE_REAL=true mvn -q -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dtest=CommercialRealComparisonTest test",
+    "realHttp": "SKINCARE_COMMERCE_HTTP=true mvn -q -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dtest=CommercialHttpLiveTest test"
+  },
+  "realHttpReplay": {
+    "testPassed": true,
+    "rounds": [
+      {
+        "input": "找基础保湿面霜，收货华东",
+        "revision": 1,
+        "reused": false,
+        "market": null,
+        "elapsedMs": 9740,
+        "modelCalls": 0,
+        "toolCalls": 8,
+        "quoteStatuses": [
+          "AVAILABLE",
+          "OUT_OF_STOCK"
+        ],
+        "budget": null,
+        "destination": "华东"
+      },
+      {
+        "input": "避开香精",
+        "revision": 2,
+        "reused": true,
+        "market": null,
+        "elapsedMs": 1065,
+        "modelCalls": 0,
+        "toolCalls": 7,
+        "quoteStatuses": [
+          "AVAILABLE",
+          "OUT_OF_STOCK"
+        ],
+        "budget": null,
+        "destination": "华东"
+      },
+      {
+        "input": "到手预算150元以内",
+        "revision": 3,
+        "reused": true,
+        "market": null,
+        "elapsedMs": 829,
+        "modelCalls": 0,
+        "toolCalls": 7,
+        "quoteStatuses": [
+          "AVAILABLE",
+          "OUT_OF_STOCK"
+        ],
+        "budget": 150,
+        "destination": "华东"
+      },
+      {
+        "input": "配送地区改到偏远",
+        "revision": 4,
+        "reused": true,
+        "market": null,
+        "elapsedMs": 716,
+        "modelCalls": 0,
+        "toolCalls": 7,
+        "quoteStatuses": [
+          "OUT_OF_STOCK",
+          "UNDELIVERABLE"
+        ],
+        "budget": 150,
+        "destination": "偏远"
+      },
+      {
+        "input": "查看最终推荐",
+        "revision": 4,
+        "reused": true,
+        "market": null,
+        "elapsedMs": 707,
+        "modelCalls": 0,
+        "toolCalls": 7,
+        "quoteStatuses": [
+          "OUT_OF_STOCK",
+          "UNDELIVERABLE"
+        ],
+        "budget": 150,
+        "destination": "偏远"
+      }
+    ],
+    "mode": "direct",
+    "usesActualImportedProducts": true,
+    "commercialDataSimulated": true,
+    "profileNotModifiedByTemporaryConditions": true
+  },
+  "simulationIdempotence": {
+    "command": "CatalogCli simulate jdbc:h2:file:./data/skincare",
+    "repeatedOffers": 4978,
+    "version": "demo-v1",
+    "simulated": true
+  }
+}

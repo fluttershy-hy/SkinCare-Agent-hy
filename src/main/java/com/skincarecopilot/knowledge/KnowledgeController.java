@@ -18,6 +18,9 @@ public class KnowledgeController {
         this.knowledge = knowledge;
     }
 
+    @org.springframework.web.bind.annotation.GetMapping("/index/status")
+    public java.util.Map<String,Object> indexStatus(){return knowledge.indexStatus();}
+
     @GetMapping("/sources")
     public KnowledgeService.Catalog sources() {
         return knowledge.catalog();
@@ -33,6 +36,10 @@ public class KnowledgeController {
     public SearchError invalid(IllegalArgumentException exception) {
         return new SearchError(exception.getMessage());
     }
+
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public SearchError unavailable(IllegalStateException exception) {return new SearchError("知识索引暂不可用，请检查数据库、Qdrant与索引发布状态");}
 
     public record SearchRequest(String query, Integer topK) {
     }

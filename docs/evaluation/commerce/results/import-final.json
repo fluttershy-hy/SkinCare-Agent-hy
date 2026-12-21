@@ -1,0 +1,15 @@
+{
+  "snapshot" : "ffe9cca0ffa65f95a11f9d58524037fa54916d78ff7b100ec228699830ad70e0",
+  "limit" : 5000,
+  "read" : 83173,
+  "duplicate" : 0,
+  "invalidId" : 320,
+  "missingName" : 27626,
+  "missingIngredients" : 31125,
+  "unrelatedCategory" : 21983,
+  "malformedRows" : 9,
+  "parseExceptions" : 206,
+  "eligibleBeyondLimit" : 0,
+  "selected" : 2110,
+  "totalInDatabase" : 2110
+}

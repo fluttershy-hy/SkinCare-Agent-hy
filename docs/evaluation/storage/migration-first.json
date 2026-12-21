@@ -1,0 +1,113 @@
+{
+  "sourceDatabase" : "H2只读",
+  "targetDatabase" : "MySQL",
+  "sourceUnchanged" : true,
+  "sourceSha256" : "ba49d5dc72acccb3c5863b80d19a8bb06577433624bf13ca243087d0356954f7",
+  "backup" : "data/backups/skincare-before-mysql-2026-12-18T12-12-27.561183119Z.mv.db",
+  "tables" : [ {
+    "table" : "app_account",
+    "sourceRows" : 3,
+    "inserted" : 3,
+    "unchanged" : 0,
+    "targetRows" : 3,
+    "sourceHash" : "95909bf883ecedc72945fbc920c1c86b8295bc2727c12bc4e98c69aa07525ebc"
+  }, {
+    "table" : "user_profile",
+    "sourceRows" : 6,
+    "inserted" : 6,
+    "unchanged" : 0,
+    "targetRows" : 6,
+    "sourceHash" : "be550b4771257ca4feb39e1f05b7ef75c5ab2918a99a48b9263b9da9dff770e1"
+  }, {
+    "table" : "user_allergen",
+    "sourceRows" : 3,
+    "inserted" : 3,
+    "unchanged" : 0,
+    "targetRows" : 3,
+    "sourceHash" : "ebc06fd69d8fd7487568cfda239235b691060d0bed4617c174dfca5e31cb3eb0"
+  }, {
+    "table" : "user_product_ingredients",
+    "sourceRows" : 0,
+    "inserted" : 0,
+    "unchanged" : 0,
+    "targetRows" : 0,
+    "sourceHash" : "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }, {
+    "table" : "conversation_turn",
+    "sourceRows" : 15,
+    "inserted" : 15,
+    "unchanged" : 0,
+    "targetRows" : 15,
+    "sourceHash" : "695e60c2459d2b03df63a27747860608ecb45195c8b4dc82f2ae2d0141ee7642"
+  }, {
+    "table" : "conversation_photo",
+    "sourceRows" : 0,
+    "inserted" : 0,
+    "unchanged" : 0,
+    "targetRows" : 0,
+    "sourceHash" : "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }, {
+    "table" : "consultation_state",
+    "sourceRows" : 3,
+    "inserted" : 3,
+    "unchanged" : 0,
+    "targetRows" : 3,
+    "sourceHash" : "536ced5a8f6a990c181ceaf02412e5b54e648c4103bc03f271c5201719259152"
+  }, {
+    "table" : "book_page_index",
+    "sourceRows" : 3720,
+    "inserted" : 3720,
+    "unchanged" : 0,
+    "targetRows" : 3720,
+    "sourceHash" : "c884c7843f0fd0f7055414baa9266ddba0659d62979154f200aa3d82bc6bdd10"
+  }, {
+    "table" : "catalog_product",
+    "sourceRows" : 2110,
+    "inserted" : 2110,
+    "unchanged" : 0,
+    "targetRows" : 2110,
+    "sourceHash" : "4cf2bb6ab78f38e666df006e17be08b78cafe9a7d0dfe373851897de1cfcaf2c"
+  }, {
+    "table" : "catalog_ingredient",
+    "sourceRows" : 44874,
+    "inserted" : 44874,
+    "unchanged" : 0,
+    "targetRows" : 44874,
+    "sourceHash" : "bc85de0dd8c94d5d722f3a3977208602e94d06a5b58cb8c8a3442d360177278f"
+  }, {
+    "table" : "catalog_import",
+    "sourceRows" : 2,
+    "inserted" : 2,
+    "unchanged" : 0,
+    "targetRows" : 2,
+    "sourceHash" : "c635bd1e506df6fb6a35626279e34558bcf4b6caa1ec919e5eccb42f9b523caf"
+  }, {
+    "table" : "demo_warehouse",
+    "sourceRows" : 3,
+    "inserted" : 3,
+    "unchanged" : 0,
+    "targetRows" : 3,
+    "sourceHash" : "53646f95ee13939228468c788442c69e9144191a09a45930fbf66bbdf6ffdce1"
+  }, {
+    "table" : "demo_offer",
+    "sourceRows" : 4978,
+    "inserted" : 4978,
+    "unchanged" : 0,
+    "targetRows" : 4978,
+    "sourceHash" : "2d5875175a5e5e900f1e2cc4a4d47383eeef599d025be7bb38bfa5673681baa5"
+  }, {
+    "table" : "demo_shipping_rule",
+    "sourceRows" : 15,
+    "inserted" : 15,
+    "unchanged" : 0,
+    "targetRows" : 15,
+    "sourceHash" : "d60b6167777c4e52d56e8eed7d843db5c4e97bddf3143b0a011eab8ab8b739cf"
+  }, {
+    "table" : "demo_tax_rule",
+    "sourceRows" : 5,
+    "inserted" : 5,
+    "unchanged" : 0,
+    "targetRows" : 5,
+    "sourceHash" : "b623d7156e21fc03f935732ab540a4abc3e10728178ea6ab9ad42376030d3441"
+  } ]
+}

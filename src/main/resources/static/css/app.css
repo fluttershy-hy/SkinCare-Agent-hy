@@ -90,3 +90,12 @@ aside{position:sticky;left:0;z-index:2;min-height:0;overscroll-behavior:contain;
 #acne-form label { display:block; margin:12px 0 }
 #acne-form input[type=file], #acne-form textarea { display:block; width:100%; margin-top:6px }
 #acne-form footer { display:flex; justify-content:flex-end; gap:10px }
+
+.recommendations { width: min(760px, 92%); margin: 1rem auto; }
+.recommendation-notice { padding: .8rem; border: 1px solid currentColor; border-radius: 12px; font-size: .9rem; }
+.recommendation-card { padding: 1rem; margin: .8rem 0; background: rgba(255,250,244,.93); color: #644744; border: 1px solid #ceb7a7; border-radius: 16px; }
+.recommendation-card h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.recommendation-card p { margin: .5rem 0; }
+.recommendation-card details { margin-top: .7rem; padding: .6rem; border-top: 1px solid #ddcabc; }
+.recommendation-card dl { display: grid; grid-template-columns: 1fr 1.2fr; gap: .4rem; }
+.recommendation-card dd { margin: 0; overflow-wrap: anywhere; }

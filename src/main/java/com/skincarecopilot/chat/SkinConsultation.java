@@ -22,7 +22,8 @@ public class SkinConsultation {
     }
     static final Set<String> FIELDS = Set.of("area", "trigger", "skinType", "associated",
             "exerciseDuration", "exerciseReaction", "exerciseHeat", "productTiming",
-            "productsBeforeExercise", "productsUsed");
+            "productsBeforeExercise", "productsUsed", "recommendationGoal",
+            "recommendationCurrency", "recommendationConflict", "recommendationRegion", "recommendationQuantity");
     private static final Pattern AREA = Pattern.compile("脸颊|面颊|两颊|双颊|鼻翼|鼻子|额头|下巴|眼周|嘴周|口周|全脸|脖子|颈部|身体");
     private final ConcurrentHashMap<ConversationId, Step> sessions = new ConcurrentHashMap<>();
     Step snapshot(ConversationId id) { return sessions.get(id); }
@@ -91,6 +92,8 @@ public class SkinConsultation {
         if (s == null) s = new Step(message, "", "", "", "", "", "", "", null, State.COLLECTING);
         String field = pendingField(s);
         boolean suppliedAnswer = field != null && !message.matches("^(继续排查|继续|再排查一下)$");
+        // 明显在补充症状的回复不占用产品字段，保留原问题等待产品信息。
+        if (suppliedAnswer && isProductField(field) && isSymptomOnly(message)) suppliedAnswer = false;
         if (suppliedAnswer) facts.put(field, message);
         var area = AREA.matcher(message);
         if (area.find()) {
@@ -114,9 +117,38 @@ public class SkinConsultation {
                 suppliedAnswer ? null : s.pendingQuestion()));
     }
 
+    private static boolean isProductField(String field) {
+        return "productsUsed".equals(field) || "productsBeforeExercise".equals(field);
+    }
+
+    private static boolean isSymptomOnly(String message) {
+        return message.matches(".*(?:泛红|刺痛|瘙痒|红肿|风团|凸起|缓解|发红|紧绷).*")
+                && !message.matches(".*(?:用|涂|抹|擦|霜|乳|精华|面膜|防晒|洁面|产品|护肤|没换).*")
+                && answerStatus(message) == AnswerStatus.ANSWERED;
+    }
+
+    private enum AnswerStatus { MISSING, UNKNOWN, DECLINED, ANSWERED }
+
+    private static AnswerStatus answerStatus(String value) {
+        if (value == null || value.isBlank()) return AnswerStatus.MISSING;
+        if (value.matches(".*(?:不想说|不愿(?:说|透露|提供)|不想(?:透露|提供)|不方便(?:说|透露|提供)|拒绝(?:回答|透露|提供)|不回答|不说了|跳过).*"))
+            return AnswerStatus.DECLINED;
+        if (value.matches(".*(?:不确定|不知道|记不清|不清楚|未知|未说明|也许|可能|更正|没印象|忘了|想不起来).*"))
+            return AnswerStatus.UNKNOWN;
+        return AnswerStatus.ANSWERED;
+    }
+
+    private static AnswerStatus fieldStatus(String field, String value) {
+        if (value != null && isProductField(field) && isSymptomOnly(value)) return AnswerStatus.UNKNOWN;
+        return answerStatus(value);
+    }
+
     String context(ConversationId id) {
         Step s = sessions.get(id);
+        var fieldStatuses = new LinkedHashMap<String, AnswerStatus>();
+        if (s != null) facts(id).forEach((key, value) -> fieldStatuses.put(key, fieldStatus(key, value)));
         return "已知信息（用户原话，保留场景与否定）：" + facts(id)
+                + "；字段状态（ANSWERED 已回答、UNKNOWN 不确定、DECLINED 拒答，未列出为未回答）：" + fieldStatuses
                 + "；上轮待回答字段：" + (s == null ? null : pendingField(s))
                 + "；上轮实际追问：" + (s == null ? null : s.pendingQuestion())
                 + "；允许字段：" + FIELDS
@@ -138,9 +170,11 @@ public class SkinConsultation {
     String validateQuestion(ConversationId id, String field) {
         if (!FIELDS.contains(field)) return "追问 field 不在允许的稳定字段中";
         String value = facts(id).get(field);
-        if (value == null || value.isBlank()) return null;
-        if (value.matches(".*(?:不确定|不知道|记不清|不清楚|未知|未说明|也许|可能|更正).*")) return null;
-        return "字段 " + field + " 已有明确答案：" + value + "，请使用已知信息，取消重复追问";
+        return switch (fieldStatus(field, value)) {
+            case MISSING, UNKNOWN -> null;
+            case DECLINED -> "字段 " + field + " 用户已拒答，请尊重选择并取消该追问";
+            case ANSWERED -> "字段 " + field + " 已有明确答案，请使用已知信息，取消重复追问";
+        };
     }
 
     void presented(ConversationId id, ModelChatTurn.Question question, boolean explanatory) {

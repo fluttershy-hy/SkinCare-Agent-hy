@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 /** 演示用小型名称表；未知名称仅做字面标准化，不猜测其 INCI 身份。 */
-final class IngredientNames {
+public final class IngredientNames {
     private static final Map<String, String> ALIASES = Map.ofEntries(
             Map.entry("香精", "FRAGRANCE"), Map.entry("香料", "FRAGRANCE"),
             Map.entry("PARFUM", "FRAGRANCE"), Map.entry("FRAGRANCE", "FRAGRANCE"),
@@ -32,12 +32,12 @@ final class IngredientNames {
                 .replaceAll("[\\s\\u00a0]+", " ").toUpperCase(java.util.Locale.ROOT);
     }
 
-    static String canonical(String text) {
+    public static String canonical(String text) {
         String key = key(text);
         return ALIASES.getOrDefault(key, key);
     }
 
-    static List<Parsed> parse(String label, String text) {
+    public static List<Parsed> parse(String label, String text) {
         if (text == null || text.isBlank() || text.length() > 6000) {
             throw new IllegalArgumentException("每款产品需要 1～6000 字符的完整成分表");
         }
@@ -55,5 +55,5 @@ final class IngredientNames {
         return List.copyOf(result);
     }
 
-    record Parsed(int position, String raw, String normalized, boolean recognized) {}
+    public record Parsed(int position, String raw, String normalized, boolean recognized) {}
 }

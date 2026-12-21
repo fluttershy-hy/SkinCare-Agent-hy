@@ -1,0 +1,11 @@
+{
+  "publisherLock" : true,
+  "database" : "MySQL",
+  "vectorIdempotent" : true,
+  "conflictsRejected" : true,
+  "migrationIdempotent" : true,
+  "sourceRoundtrip" : true,
+  "profileAndAliases" : true,
+  "versionChanged" : true,
+  "vectors" : "Qdrant"
+}

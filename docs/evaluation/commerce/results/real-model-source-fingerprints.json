@@ -1,0 +1,7 @@
+{
+  "pom.xml": "3bfab12c7f39222e55c3d094f788b17bca3487a23fe38c92aea30e70316df490",
+  "src/main/resources/demo-commerce.json": "72fe694017e5e2acba0d62e638f6ea53174b2f98ceca2bbf2b8da58f4300e36b",
+  "src/main/java/com/skincarecopilot/commerce/AgentCollaboration.java": "1c6e7f0514994ad8132903f763b9bfe34758a4aab09548110036bec3c8bad004",
+  "src/main/java/com/skincarecopilot/commerce/CatalogStore.java": "68c136970db8248b31e26676d877742a5b17842ba07afd895c6569490a5ada2f",
+  "src/main/java/com/skincarecopilot/recommendation/RecommendationService.java": "f3864fa7521dae13765a24be289087db48b217609353316cff3e04ab24b26dc3"
+}

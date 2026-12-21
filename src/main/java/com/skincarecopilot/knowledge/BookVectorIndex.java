@@ -76,7 +76,7 @@ final class BookVectorIndex {
                 if (!source.startsWith(texts.normalize()) || !Files.isRegularFile(source)) continue;
                 String text = normalized(source);
                 if (!hash(text).equals(page.sha256()) || page.sha256().equals(existing.get(page.relative()))) continue;
-                jdbc.update("MERGE INTO book_page_index(relative_path, text_sha256, page_text, vector_json) KEY(relative_path) VALUES (?, ?, ?, ?)", page.relative(), page.sha256(), text, Files.readString(p));
+                com.skincarecopilot.storage.SqlUpsert.write(jdbc,"book_page_index",List.of("relative_path","text_sha256","page_text","vector_json"),List.of("relative_path"),page.relative(),page.sha256(),text,Files.readString(p));
               }
             }
           }
@@ -114,6 +114,7 @@ final class BookVectorIndex {
         } catch (Exception e) { throw new IllegalStateException("书籍索引导入或读取失败", e); }
         return cache;
     }
+    List<Indexed> indexed() { return load(); }
     List<KnowledgeChunk> chunks() { return load().stream().map(Indexed::chunk).toList(); }
 
     List<KnowledgeService.SearchHit> search(float[] query, int limit, String collection, double minScore) {

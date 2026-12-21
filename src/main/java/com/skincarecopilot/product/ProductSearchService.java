@@ -51,9 +51,19 @@ public class ProductSearchService {
             return new ProductSearchResult(product, List.of(), "服务端尚未配置联网检索密钥 SKINCARE_SEARCH_API_KEY。");
         }
         // 中文产品页常写“成分表”而不写 INCI；加引号可减少同品牌其他商品的噪声。
-        String body = json.writeValueAsString(java.util.Map.of("query", "\"" + product + "\" 成分表",
+        return query(product, "\"" + product + "\" 成分表", Duration.ofSeconds(15), true);
+    }
+
+    public ProductSearchResult discover(String query, Duration timeout) throws IOException, InterruptedException {
+        if (query == null || query.isBlank() || query.length() > 300) throw new IllegalArgumentException("推荐搜索词无效");
+        if (apiKey.isBlank()) return new ProductSearchResult(query, List.of(), "未配置搜索密钥");
+        return query(query, query, timeout, false);
+    }
+
+    private ProductSearchResult query(String product, String query, Duration timeout, boolean exact) throws IOException, InterruptedException {
+        String body = json.writeValueAsString(java.util.Map.of("query", query,
                 "max_results", 5, "include_answer", false));
-        HttpRequest request = HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(15))
+        HttpRequest request = HttpRequest.newBuilder(endpoint).timeout(timeout)
                 .header("Authorization", "Bearer " + apiKey)
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(body)).build();
@@ -70,7 +80,7 @@ public class ProductSearchService {
             try { page = URI.create(url); } catch (IllegalArgumentException e) { continue; }
             if (!"https".equalsIgnoreCase(page.getScheme()) || page.getHost() == null
                     || page.getUserInfo() != null || (page.getPort() != -1 && page.getPort() != 443)
-                    || page.getFragment() != null || !key(title).contains(key(product))) {
+                    || page.getFragment() != null || exact && !key(title).contains(key(product))) {
                 continue;
             }
             String snippet = result.path("content").asText("");
