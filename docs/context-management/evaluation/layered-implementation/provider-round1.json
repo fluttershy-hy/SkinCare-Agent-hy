@@ -1,0 +1,210 @@
+{
+  "model" : "deepseek-flash",
+  "measurement" : "REAL_PROVIDER_USAGE; small-window sandbox; synthetic skincare records; no historical capability probe rerun",
+  "limits" : {
+    "physicalCalls" : 40,
+    "minutes" : 10,
+    "outputTokens" : 12000,
+    "inputTokens" : 100000
+  },
+  "physicalCalls" : 11,
+  "inputTokens" : 23130,
+  "outputTokens" : 1707,
+  "trajectories" : [ {
+    "contextEpoch" : 0,
+    "completedSteps" : 6,
+    "protected" : "tool:live5-1",
+    "status" : "FAILED",
+    "errorType" : "ContextLimitException",
+    "kind" : "tool",
+    "plannedSteps" : 8,
+    "pending" : "null"
+  }, {
+    "contextEpoch" : 0,
+    "completedSteps" : 2,
+    "protected" : "null",
+    "status" : "FAILED",
+    "errorType" : "ContextLimitException",
+    "kind" : "natural",
+    "plannedSteps" : 6,
+    "pending" : "null"
+  } ],
+  "calls" : [ {
+    "call" : 1,
+    "summary" : false,
+    "estimatedInputBytes" : 6410,
+    "requestFingerprint" : "f26dfed5136925c0d7ae4edc4cf9bda0318b0d15cef542e809272b62b39416ff",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 6410,
+      "actualInputTokens" : 726,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 0,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 8.829201101928374
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 1031
+  }, {
+    "call" : 2,
+    "summary" : false,
+    "estimatedInputBytes" : 6338,
+    "requestFingerprint" : "d9c7ba7747cde146c84146d3d47343f3d0dd44b344663e0eaffe7cf505477130",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 6338,
+      "actualInputTokens" : 821,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 0,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 7.719853836784409
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 611
+  }, {
+    "call" : 3,
+    "summary" : false,
+    "estimatedInputBytes" : 11669,
+    "requestFingerprint" : "76fcc6d4c0df57f456dca1969638cf01e922e7a603be3294d4d56cf3ab3ad992",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 11669,
+      "actualInputTokens" : 1448,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 768,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 8.058701657458563
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 859
+  }, {
+    "call" : 4,
+    "summary" : false,
+    "estimatedInputBytes" : 10544,
+    "requestFingerprint" : "e246c3c1d68c66da6596436ed7c09a0a988a4083721ffc2e39b4b1660298d5f2",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 10544,
+      "actualInputTokens" : 1451,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 512,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 7.26671261199173
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 720
+  }, {
+    "call" : 5,
+    "summary" : true,
+    "estimatedInputBytes" : 10319,
+    "requestFingerprint" : "6b209d61c93716a8dd678b2313a29e67953320f37a2148b9d9e010bf493f981b",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 10319,
+      "actualInputTokens" : 3438,
+      "outputTokens" : 533,
+      "cacheReadTokens" : 0,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 3.001454333915067
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 3232
+  }, {
+    "call" : 6,
+    "summary" : false,
+    "estimatedInputBytes" : 12647,
+    "requestFingerprint" : "fc011f1f323e97b88773890aae4f486198b502944f7c7699a19bd31a9afd6197",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 12647,
+      "actualInputTokens" : 1762,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 1024,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 7.177639046538025
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 613
+  }, {
+    "call" : 7,
+    "summary" : true,
+    "estimatedInputBytes" : 12260,
+    "requestFingerprint" : "92521dc5058446f8d7f3d49cc68ef6c28998f1e421d64d78408115da1ab72e7a",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 12260,
+      "actualInputTokens" : 4149,
+      "outputTokens" : 539,
+      "cacheReadTokens" : 2816,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 2.9549288985297664
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 1999
+  }, {
+    "call" : 8,
+    "summary" : false,
+    "estimatedInputBytes" : 14750,
+    "requestFingerprint" : "9c39da1712043071d22b3346ebaf5c683b1070e77618cc9e22c6f6987cdef4ca",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 14750,
+      "actualInputTokens" : 2078,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 1408,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 7.098171318575553
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 1159
+  }, {
+    "call" : 9,
+    "summary" : true,
+    "estimatedInputBytes" : 14201,
+    "requestFingerprint" : "b40a9648e80c163cad13042facb0b207ce945e323ae7139ec8ffef87eaf7d4e9",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 14201,
+      "actualInputTokens" : 4868,
+      "outputTokens" : 547,
+      "cacheReadTokens" : 3584,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 2.91721446179129
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 1822
+  }, {
+    "call" : 10,
+    "summary" : false,
+    "estimatedInputBytes" : 5837,
+    "requestFingerprint" : "818d75c0924e27de9cd56f3bff1b1a4aa4a5642b569efbcd0376ce80edab8a3c",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 5837,
+      "actualInputTokens" : 831,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 0,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 7.024067388688327
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 460
+  }, {
+    "call" : 11,
+    "summary" : false,
+    "estimatedInputBytes" : 10572,
+    "requestFingerprint" : "60eb74b42d6b0f53b146668ddbeabf74ae7ff00282a47cac2eca879e826f7fec",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 10572,
+      "actualInputTokens" : 1558,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 768,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 6.785622593068036
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 712
+  } ],
+  "explicitProvider" : "SKIPPED: configured provider has no explicit content-block transport"
+}

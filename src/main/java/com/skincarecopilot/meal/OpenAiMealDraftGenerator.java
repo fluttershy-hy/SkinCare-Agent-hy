@@ -9,6 +9,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 class OpenAiMealDraftGenerator implements MealDraftGenerator {
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.context.ContextPolicy contextPolicy=com.skincarecopilot.context.ContextPolicy.defaults();
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.context.ContextOptimizationPolicy optimizationPolicy=com.skincarecopilot.context.ContextOptimizationPolicy.defaults();
     private final String apiKey, baseUrl, modelName;
 
     OpenAiMealDraftGenerator(@Value("${SKINCARE_LLM_API_KEY:}") String apiKey,
@@ -22,7 +26,7 @@ class OpenAiMealDraftGenerator implements MealDraftGenerator {
     @Override public String generate(String prompt) {
         if (apiKey.isBlank()) throw new ModelNotConfiguredException();
         var model = OpenAiChatModel.builder().apiKey(apiKey).baseUrl(baseUrl).modelName(modelName).build();
-        return AiServices.create(Generator.class, model).generate(prompt);
+        return AiServices.create(Generator.class, com.skincarecopilot.context.ContextGuard.wrap(model,contextPolicy,optimizationPolicy)).generate(prompt);
     }
 
     interface Generator { String generate(@UserMessage String prompt); }

@@ -1,0 +1,75 @@
+{
+  "source": "actual local protocol replay AgentCollaborationTest.supervisorActuallyDispatchesTwoIndependentToolLoopAgents",
+  "quoteTaskExcludesProfileAndPreferences": true,
+  "roles": [
+    {
+      "role": "PRODUCT_RESEARCH",
+      "conditionFields": [
+        "avoid",
+        "budget",
+        "category",
+        "currency",
+        "destination",
+        "landedBudget",
+        "preferences",
+        "quantity",
+        "skinType",
+        "specificationKeys"
+      ]
+    },
+    {
+      "role": "MAIN_RESEARCH",
+      "conditionFields": [
+        "avoid",
+        "budget",
+        "category",
+        "currency",
+        "destination",
+        "landedBudget",
+        "preferences",
+        "quantity",
+        "skinType",
+        "specificationKeys"
+      ]
+    },
+    {
+      "role": "QUOTE_AGENT",
+      "conditionFields": [
+        "budget",
+        "category",
+        "currency",
+        "destination",
+        "landedBudget",
+        "quantity",
+        "specificationKeys"
+      ]
+    },
+    {
+      "role": "MAIN_QUOTE",
+      "conditionFields": [
+        "budget",
+        "category",
+        "currency",
+        "destination",
+        "landedBudget",
+        "quantity",
+        "specificationKeys"
+      ]
+    },
+    {
+      "role": "MAIN_SUMMARY",
+      "conditionFields": [
+        "avoid",
+        "budget",
+        "category",
+        "currency",
+        "destination",
+        "landedBudget",
+        "preferences",
+        "quantity",
+        "skinType",
+        "specificationKeys"
+      ]
+    }
+  ]
+}

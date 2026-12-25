@@ -1,0 +1,10 @@
+{
+  "browser": "headless Chromium",
+  "syntheticAccount": true,
+  "proposalNotActive": true,
+  "explicitConfirmationRequired": true,
+  "editProposalVersioned": true,
+  "deleteAndReloadPassed": true,
+  "javascriptErrors": [],
+  "realModelCalls": false
+}

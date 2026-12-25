@@ -1,0 +1,117 @@
+{
+  "createdAt": "2026-12-25T00:48:48.393578+00:00",
+  "files": [
+    {
+      "path": "src/test/java/com/skincarecopilot/context/TwentyFourTurnComparisonLiveTest.java",
+      "sha256": "bc0640d96924baed99f733b7860a177fe0edd07f5819ba3e4b3587f3f063f0eb"
+    },
+    {
+      "path": "scripts/report-live-24turn.py",
+      "sha256": "18fb4efe798eb20a0bea91f4a3e1093f1d16253b81b2b0623f563d2357b5b7cc"
+    },
+    {
+      "path": "scripts/live-24turn-gateway.py",
+      "sha256": "19127611e18227a33b094d324e9475bd7216d64a2d20d41f79d6268fb76304ea"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextUsageObservation.java",
+      "sha256": "5ceb3032d936807b3fc0bc173f0c4adcba3e24da60d7a561381393bc0214579d"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/EvidenceStore.java",
+      "sha256": "c85dd944f69e4f60615608d9c9ad3f7a2e47cc7b3fc6027538f3df9e7f106261"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/LayeredPolicy.java",
+      "sha256": "40d569d0e057fdf510b47bdc8e82c8ff487c8d52d41ee7e160ba478c1d0866bf"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextPolicy.java",
+      "sha256": "2f157fe2ef2137f56608d9b7f81b58563865df40b979534c01d70f92e1c74ab6"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ConversationSummary.java",
+      "sha256": "7cccb8eee66cd0d8bc76c13ca0a8812bd019d55ab80b12110af208d517bf5683"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/PromptPrefix.java",
+      "sha256": "dffe576e9d0ba5914beaea61bbd28d59f328baf8123e4c3a0558299a8e9d20bb"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextEscalationRequired.java",
+      "sha256": "dde7610b196a88f7e1189b1cdcbb07ccf8fe4322c9b276cb9dcb446147715e42"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ToolHistoryCompactor.java",
+      "sha256": "afb24061e6fd1963ca02c6f9c83ee2d542ba180edd956f2b6a2ccd4ca7884ead"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextEnvelope.java",
+      "sha256": "157bf6cc53fe23177502a760d0f81748270ca6c0625cb6cf923fe9f42b62e68c"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/EvidenceController.java",
+      "sha256": "5593d4ea7f35dc76838c2854dc1c4f5a88420f41b10ac88ecefc16615e219f95"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ToolOutputLimiter.java",
+      "sha256": "9baa9c19a079ef52ebadf66a26fb8fcbf36e17727553677b6421058bb554f9b8"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextScope.java",
+      "sha256": "da0c51a46067254070aa0bd0b66b7805e0204462191bdd09213eaa2a6ad982c3"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextStateStore.java",
+      "sha256": "96a329ba9501c3ef5f4e1add36471b2dae141624c325fe0e161856aaeadb938d"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextAssembler.java",
+      "sha256": "18f7c202fd58ccbbde0edf62576087584e83eaeda37c88925786dcf05cf9cc65"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextBudget.java",
+      "sha256": "627290bd484822ae3867c95c1a03dd4c68d47fcd4d10e51bf693a94a8d57eb63"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextGuard.java",
+      "sha256": "7c326a578f0a362bdd71e9a59f043d87ae847531c5ced24b2638527a28f5e0f4"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextWork.java",
+      "sha256": "1052f6ab2d8bf716ef1fd97e1095c86ed6205c075518e8eabfc8a7c15d7e7468"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/PrefixCacheAdapter.java",
+      "sha256": "3e5dd87ccdf2a77df8565b404dadbe392095dce3f1714e7b6d1745f5e61ad861"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextOptimizationPolicy.java",
+      "sha256": "d409f5d37e3abdb47b704446fb2a256a5f1be58511456c6f8cb3d0616c6a417d"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/SummaryModelPolicy.java",
+      "sha256": "1724792804be47edd4deddd6913c6e32d20fe1a1e7a3327cac6f7327072dd844"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/LayeredContextRuntime.java",
+      "sha256": "d5a5f87f6be9585f9e40ecc74c1703a244ecc1931fafdbfcdd8bab093faabc2a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextLimitException.java",
+      "sha256": "0079fb0c3454ef5ebd4000cc85fddd4e60f89c39ef6106311a32ddab1a694bbb"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/LayerDecision.java",
+      "sha256": "68a744df03d290c71c49d0565b6980b995cb90e57b64387bcd74255a9818e515"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/SummaryInstructions.java",
+      "sha256": "994cd758dca30cf8377e2f2caef2837367d913f3a2deca7e4159d2a7cb4e7396"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextCapabilitiesController.java",
+      "sha256": "e9112841825c308175d3c30baecc5cd58a77bf506cf037b5fa527a55c131ff77"
+    }
+  ]
+}

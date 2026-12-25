@@ -1,0 +1,278 @@
+{
+  "started_at": "2026-12-24T12:27:01.348973+00:00",
+  "scope": "execute approved layered plan; original evidence reused; never label planned work PASS",
+  "gates": {
+    "G1": "PASS_WITH_ESTIMATE_LIMIT",
+    "G2": "PASS",
+    "G3": "PASS_LOCAL_EXPLICIT_REAL_SKIPPED",
+    "G4": "PASS_LOCAL_WITH_SEMANTIC_LIMIT",
+    "G5": "PASS_SYNTHETIC_ONLY",
+    "G6": "COMPLETED_BOUNDED_PROVIDER_EVALUATION"
+  },
+  "cases": {
+    "T01": {
+      "title": "低压力不触发L2/L3",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#lowPressureHundredTurnsNeverTriggersSummaryOrCompaction",
+        "ConversationContextIntegrationTest#zeroCacheReadsDoNotTriggerSummaryForShortSafeHistory"
+      ]
+    },
+    "T02": {
+      "title": "L2足够时禁止L3",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#urgentPressureBypassesAutomaticWaitingAndL2EnoughMeansNoSummary"
+      ]
+    },
+    "T03": {
+      "title": "L2不足才升级L3",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayerDecisionTest",
+        "LayeredProviderLiveTest"
+      ]
+    },
+    "T04": {
+      "title": "自然语言长但无工具可回收",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#naturalHistoryEscalatesOnlyAtPressureThenUsesPreviousSummaryWithoutRepeatingRetiredSources"
+      ]
+    },
+    "T05": {
+      "title": "工具追加后重新判断层级",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredBenefitReplayTest",
+        "ContextToolLoopTest"
+      ]
+    },
+    "T06": {
+      "title": "阈值边界与压缩后稳定",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayerDecisionTest",
+        "LayeredPersistenceTest#naturalHistoryEscalatesOnlyAtPressureThenUsesPreviousSummaryWithoutRepeatingRetiredSources"
+      ]
+    },
+    "T07": {
+      "title": "安全风险优先于两阶段等待",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#urgentPressureBypassesAutomaticWaitingAndL2EnoughMeansNoSummary",
+        "LayeredPersistenceTest#summaryFailureUsesOneBoundedStructureRepairThenKeepsSafeViewOrStops"
+      ]
+    },
+    "T08": {
+      "title": "模型配置与估算完整性",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayerDecisionTest",
+        "ContextEntryPointsTest#completeRequestEstimateIncludesToolsSystemAndCurrentInputAndCacheAbsenceStaysUnknown",
+        "provider-total.json"
+      ]
+    },
+    "T09": {
+      "title": "持久证据写入与分页补读",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#evidenceSurvivesServiceRestartAndPagesUnicodeWithoutExceedingSerializedBudget",
+        "LayeredMySqlLiveTest"
+      ]
+    },
+    "T10": {
+      "title": "外置写入失败不造引用",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#failedEvidenceWriteReturnsBoundedUnknownWithoutInventedReference"
+      ]
+    },
+    "T11": {
+      "title": "引用归属版本与失效",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#evidenceIsFencedByOwnerSessionRoleVersionExpiryAndPublicProof"
+      ]
+    },
+    "T12": {
+      "title": "全入口连接到同一治理门禁",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "ContextEntryPointsTest",
+        "AgentCollaborationTest#expertHttpEntryUsesExplicitWorkAndStagesRoleSeparatedCheckpoints",
+        "ConversationContextIntegrationTest#authenticatedHttpEntryRunsSummaryAndStillChecksOwnership"
+      ]
+    },
+    "T13": {
+      "title": "能力矩阵与统一缓存指标",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "ContextEntryPointsTest",
+        "ExplicitPrefixProtocolTest",
+        "provider-total.json"
+      ]
+    },
+    "T14": {
+      "title": "前缀失效正确重置",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#revisionAndPrefixExpiryResetPendingWithoutRestoringRetiredHistory",
+        "ConversationContextIntegrationTest#zeroCacheReadsDoNotTriggerSummaryForShortSafeHistory",
+        "LayeredPersistenceTest#modelConfigurationChangeInvalidatesPendingPrefixButKeepsCommittedWorkingView"
+      ]
+    },
+    "T15": {
+      "title": "不重复注入历史和事实",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "ConversationContextIntegrationTest#summaryUsesOnlyPreviousSummaryAndUncoveredSourcesWithTailInstruction",
+        "ConversationContextIntegrationTest#externalSqlHistoryIsIncludedOnceWithoutReplayingCachedMainRequest"
+      ]
+    },
+    "T16": {
+      "title": "三段规划",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#automaticNThenNPlusOneCompactsOnlyAfterSuccessAndPersistsBoundaries",
+        "LayeredPersistenceTest#parallelBatchProjectionIsBoundedAndDoesNotChangeJavaRawResults",
+        "LayeredPersistenceTest#protectedProfileAloneIsNotAnEligibleL2CleanupCandidate",
+        "LayeredPersistenceTest#aggregateToolLimitDoesNotTruncateConfirmedProfileOrSendItOverBudget"
+      ]
+    },
+    "T17": {
+      "title": "显式模式N/N+1/N+2",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "ExplicitPrefixProtocolTest"
+      ],
+      "external": "SKIPPED: 当前供应商未配置显式内容块传输；本地合法协议桩已测"
+    },
+    "T18": {
+      "title": "自动模式与无缓存降级",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#automaticNThenNPlusOneCompactsOnlyAfterSuccessAndPersistsBoundaries",
+        "LayeredPersistenceTest#unsupportedCleansImmediatelyAndKeepsPairsAndFullRawEvidence"
+      ]
+    },
+    "T19": {
+      "title": "稳定ID、持久元数据与索引漂移",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredStateRestartTest",
+        "LayeredPersistenceTest#resumedExpertRestoresCommittedToolsWithoutCallerReplayingThem",
+        "AgentCollaborationTest#stableTaskScopeDoesNotDependOnRunIdMapOrderOrAllowedIdOrder"
+      ]
+    },
+    "T20": {
+      "title": "请求失败/取消不推进",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#failedProviderCancelAndRollbackNeverAdvance"
+      ]
+    },
+    "T21": {
+      "title": "保存失败、CAS与交错作用域",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#concurrentCheckpointsCannotOverwriteAndRoleWorkIsExplicit",
+        "ConversationContextIntegrationTest#replyAndRuntimeCheckpointRollbackTogether"
+      ]
+    },
+    "T22": {
+      "title": "pending/protected跨进程恢复",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredStateRestartTest",
+        "ConversationContextIntegrationTest#boundedHistoryQueriesAreOrderedScopedAndIncremental"
+      ]
+    },
+    "T23": {
+      "title": "持久边界变化不破坏工具协议",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#malformedGroupsFailBeforeProvider",
+        "ExplicitPrefixProtocolTest"
+      ]
+    },
+    "T24": {
+      "title": "上一有效摘要＋新增未覆盖历史",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "ConversationContextIntegrationTest#multipleSummariesUsePreviousValidSummaryAndOnlyNewCoverage",
+        "LayeredPersistenceTest#naturalHistoryEscalatesOnlyAtPressureThenUsesPreviousSummaryWithoutRepeatingRetiredSources"
+      ]
+    },
+    "T25": {
+      "title": "摘要和运行状态原子提交",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "ConversationContextIntegrationTest#replyAndRuntimeCheckpointRollbackTogether",
+        "LayeredMySqlLiveTest"
+      ]
+    },
+    "T26": {
+      "title": "重建新前缀并恢复分级",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#naturalHistoryEscalatesOnlyAtPressureThenUsesPreviousSummaryWithoutRepeatingRetiredSources",
+        "LayeredBenefitReplayTest"
+      ]
+    },
+    "T27": {
+      "title": "失败后重新判预算而非盲重试",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#summaryFailureUsesOneBoundedStructureRepairThenKeepsSafeViewOrStops",
+        "provider-round3.json",
+        "provider-resumed.json"
+      ]
+    },
+    "T28": {
+      "title": "工作资料补回与补读资格",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#resumedExpertRestoresCommittedToolsWithoutCallerReplayingThem",
+        "LayeredPersistenceTest#readingLastPageAloneDoesNotPretendFullEvidenceWasVisible"
+      ]
+    },
+    "T29": {
+      "title": "变更、权威与UNKNOWN跨层不丢",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "SummarySemanticContractTest",
+        "ConversationContextIntegrationTest#currentProfileAndRecommendationStateOverrideHistoricalSummary",
+        "LayeredBenefitReplayTest"
+      ],
+      "limitation": "语义金标和关键业务状态通过不等于真实模型九项分类100%准确；真实中曾见目标栏目过宽，已补反例，反例补充后只跑本地回归"
+    },
+    "T30": {
+      "title": "连续升级＋中断恢复＋删除不复活",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "LayeredPersistenceTest#l3ThenDeletionAndRevisionChangeNeverRestoreOldPrivateWorkingData",
+        "LayeredStateRestartTest",
+        "LayeredBenefitReplayTest"
+      ]
+    }
+  },
+  "reused_evidence": "../layered-plan/reused-evidence.json",
+  "updated_at": "2026-12-24T13:29:18.633037+00:00",
+  "provider_artifacts": [
+    "provider-total.json",
+    "provider-round1.json",
+    "provider-round2.json",
+    "provider-round3.json",
+    "provider-resumed.json"
+  ],
+  "reconstruction_note": "自然语言末段从已验证请求指纹和已接受摘要本地重建；前5步不算新供应商调用，最终补做摘要及主回答2次。",
+  "status": "COMPLETED_WITH_DECLARED_LIMITS",
+  "completed_at": "2026-12-24T13:29:42.487958+00:00",
+  "verification": {
+    "tests": 275,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 11
+  }
+}

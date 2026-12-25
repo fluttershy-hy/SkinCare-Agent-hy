@@ -1,0 +1,21 @@
+{
+  "rawLogs": "/workspace/context-phase34-evidence",
+  "issuesAndRepairs": [
+    {
+      "issue": "Test used compound var declaration",
+      "repair": "Separated Java local variable declarations before running tests"
+    },
+    {
+      "issue": "Inline MySQL INDEX syntax rejected by H2 schema",
+      "repair": "H2 and compatibility DDL now use idempotent separate CREATE INDEX; real MySQL 8.4.8 DDL tested separately"
+    },
+    {
+      "issue": "Allergy-conflict fixture expected a completed candidate list before existing confirmation question",
+      "repair": "Preserved the conflict question and added the explicit continue-avoid step, verifying hard restriction remains"
+    },
+    {
+      "issue": "One-turn ordinary preference relaxation required explicit recommendation routing and effective requirement versioning",
+      "repair": "Added finite routing patterns for 可以含/不限制 and an effective-condition fingerprint; temporary relaxation and resumption both advance requirement version without modifying stored preference"
+    }
+  ]
+}

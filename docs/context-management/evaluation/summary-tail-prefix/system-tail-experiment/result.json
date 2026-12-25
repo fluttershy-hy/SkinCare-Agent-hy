@@ -1,0 +1,12 @@
+{
+  "driver_exit_code": 0,
+  "business_requests": 64,
+  "model_calls": 109,
+  "summary_calls": 4,
+  "prefix_messages_equal": 4,
+  "tool_schemas_equal": 4,
+  "summary_cache_hit_tokens": 0,
+  "summary_input_tokens": 13110,
+  "sessions_with_summary": 4,
+  "interpretation": "Appending a SYSTEM tail preserved wire prefix but all four summary cache reads were zero; retained as an experiment, not claimed as successful reuse."
+}

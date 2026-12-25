@@ -1,0 +1,10 @@
+{
+  "concurrentEditPassed" : true,
+  "serverVersion" : "8.4.8",
+  "isolatedTestDatabase" : true,
+  "confirmationPassed" : true,
+  "plaintextDeletionPassed" : true,
+  "staleReplyRollbackPassed" : true,
+  "realModelCalls" : false,
+  "database" : "MySQL"
+}

@@ -1,0 +1,11 @@
+{
+  "command": "SKINCARE_PREFERENCE_MYSQL_TEST=true mvn -q -Dtest=PreferenceMySqlLiveTest test",
+  "totals": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "database": "MySQL 8.4.8 temporary isolated container",
+  "existingUserDatabaseTouched": false
+}

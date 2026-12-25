@@ -32,7 +32,22 @@ public class ChatService {
     boolean strictJsonSchema;
     @Value("${SKINCARE_CHAT_CAPTURE_DRAFTS:false}")
     private boolean captureDrafts;
+    @Value("${SKINCARE_CONTEXT_SUMMARY_TIMEOUT_SECONDS:10}")
+    int summaryTimeoutSeconds=10;
+    @Value("${SKINCARE_CONTEXT_SUMMARY_PREFIX_REUSE:false}")
+    boolean summaryPrefixReuse=false;
     private volatile OpenAiChatModel sharedModel;
+    @Autowired(required=false)
+    com.skincarecopilot.context.SummaryModelPolicy summaryPolicy=com.skincarecopilot.context.SummaryModelPolicy.defaults();
+    @Autowired(required=false)
+    com.skincarecopilot.context.ContextPolicy contextPolicy=com.skincarecopilot.context.ContextPolicy.defaults();
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.context.ContextOptimizationPolicy optimizationPolicy=com.skincarecopilot.context.ContextOptimizationPolicy.defaults();
+    @Autowired(required=false)
+    ConversationContextService contexts;
+    @Autowired(required=false)
+    com.skincarecopilot.preference.PreferenceStore preferences;
+    private final MainRequestPrefixCache summaryPrefixes=new MainRequestPrefixCache();
     private final ProfileService profiles;
     private final ChatMemoryRegistry memories;
     private final KnowledgeService knowledge;
@@ -103,12 +118,17 @@ public class ChatService {
     }
 
     /** 单轮临时数据只引用原有咨询状态，不保存第二份跨轮事实。 */
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.context.LayeredContextRuntime layeredRuntime;
     public static final class Turn {
         final com.skincarecopilot.workflow.CallMetrics metrics = new com.skincarecopilot.workflow.CallMetrics();
         String traceId = java.util.UUID.randomUUID().toString();
         final ConversationId id;
+        com.skincarecopilot.context.ContextWork contextWork;
         final String message;
         boolean explanatory;
+        boolean contextRejected;
+        com.skincarecopilot.preference.PreferenceSnapshot preferences=com.skincarecopilot.preference.PreferenceSnapshot.empty();
         String previousState;
         String previousQuestion;
         boolean groundedFollowUp;
@@ -116,7 +136,12 @@ public class ChatService {
         List<ChatResponse.Source> sources = List.of();
         String prompt;
         Assistant assistant;
+        ConversationContextService.Plan contextPlan;
+        dev.langchain4j.memory.chat.MessageWindowChatMemory workingMemory;
         java.util.List<dev.langchain4j.data.message.ChatMessage> before;
+        dev.langchain4j.model.chat.request.ChatRequest prefixRequest;
+        dev.langchain4j.data.message.AiMessage prefixReply;
+        com.skincarecopilot.profile.Profile prefixProfile;
         String raw;
         String safeAnswer = "";
         String problem;
@@ -129,7 +154,11 @@ public class ChatService {
         }
     }
 
-    Turn turn(String user, String session, String message) { return new Turn(user, session, message); }
+    Turn turn(String user, String session, String message) {
+        var t=new Turn(user,session,message);
+        if(preferences!=null)t.preferences=preferences.snapshot(user);
+        return t;
+    }
 
     public ChatResponse replyWithSources(String userId, String sessionId, String message) {
         Turn t = turn(userId, sessionId, message);
@@ -144,7 +173,12 @@ public class ChatService {
         graph.node("chat.facts", c -> updateFacts(turn.apply(c)))
             .node("chat.route", c -> route(turn.apply(c)))
             .node("chat.retrieve", c -> retrieve(turn.apply(c)))
-            .node("chat.prompt", c -> prepareModel(turn.apply(c)))
+            .node("chat.prompt", c -> {
+                var t=turn.apply(c);
+                try{prepareModel(t);}catch(com.skincarecopilot.context.ContextLimitException limit){
+                    t.contextRejected=true;t.response=new ChatResponse(limit.getMessage(),t.route,t.sources);
+                }
+            })
             .node("chat.generate", c -> generate(turn.apply(c)))
             .node("chat.validate", c -> validate(turn.apply(c)))
             .node("chat.correct", c -> correct(turn.apply(c)))
@@ -213,14 +247,7 @@ public class ChatService {
         }
         t.sources = List.copyOf(unique.values());
         t.prompt = context.append("用户问题：").append(t.message).toString();
-        if (t.route == ChatRoute.COMBINED) {
-            // Personal context comes only from confirmed H2 data, never inferred from chat.
-            String confirmed = profiles.find(t.id.userId())
-                    .map(profile -> "已确认肤质：" + profile.skinType() + "；已确认过敏原："
-                            + (profile.allergens().isEmpty() ? "未登记" : String.join("、", profile.allergens())))
-                    .orElse("当前用户尚无已确认画像");
-            t.prompt += "\n" + confirmed + "。只在适用范围内结合画像；不得推断新的过敏史。";
-        }
+
     }
 
     void prepareModel(Turn t) {
@@ -229,11 +256,81 @@ public class ChatService {
                 + "\n本轮是否解释性提问：" + t.explanatory
                 + "\n仅有产品名时不得猜成分；当前只有 getConfirmedProfile 只读画像工具，没有保存工具或自动查询产品成分工具。";
         if (apiKey.isBlank()) throw new ModelNotConfiguredException();
-        var memory = memories.get(t.id);
-        t.before = List.copyOf(memory.messages());
-        t.assistant = AiServices.builder(Assistant.class).chatModel(model())
-                .chatMemoryProvider(memoryId -> memories.get((ConversationId) memoryId))
+        var currentProfile=profiles.find(t.id.userId());
+        t.prompt += "\n当前有效画像（当前存储为准，历史摘要不覆盖）：" + currentProfile
+                .map(p -> "已确认肤质："+p.skinType()+"；已确认过敏原："+String.join("、",p.allergens()))
+                .orElse("当前用户尚无已确认画像");
+        t.prompt+=t.preferences.hint();
+        var recommendation=recommendationStates.get(t.id);
+        if(recommendation!=null)t.prompt += "\n当前推荐条件（覆盖旧条件）："+recommendation.requirements();
+        t.prefixProfile=currentProfile.orElse(null);
+        if(contexts!=null&&contextPolicy.enabled()){
+            String system;
+            try{system=String.join("\n",Assistant.class.getDeclaredMethod("chat",ConversationId.class,String.class)
+                    .getAnnotation(SystemMessage.class).value());}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
+            var schemas=new java.util.ArrayList<>(dev.langchain4j.agent.tool.ToolSpecifications.toolSpecificationsFrom(new ProfileTools(profiles,t.id.userId(),()->{})));
+            if(layeredRuntime!=null&&t.contextWork!=null)schemas.addAll(dev.langchain4j.agent.tool.ToolSpecifications.toolSpecificationsFrom(layeredRuntime.tools(t.contextWork.scope("consultation","MAIN","schema"),t.contextWork)));
+            var envelope=new com.skincarecopilot.context.ContextEnvelope(system,schemas,
+                    t.prompt,model().defaultRequestParameters());
+            t.contextPlan=com.skincarecopilot.workflow.RequestModelMetrics.within(t.metrics,
+                    () -> contexts.prepare(t.id.userId(),t.id.sessionId(),summaryModel(t),envelope));
+            t.before=com.skincarecopilot.context.ContextAssembler.withSummary(t.contextPlan.history(),t.contextPlan.summary());
+        }else t.before=List.copyOf(memories.get(t.id).messages());
+        // Request-scoped memory: framework must not evict unsummarized messages before final budget check.
+        t.workingMemory=dev.langchain4j.memory.chat.MessageWindowChatMemory.withMaxMessages(contextPolicy.enabled()?Math.max(20,t.before.size()+16):20);
+        t.before.forEach(t.workingMemory::add);
+        dev.langchain4j.model.chat.ChatModel main=model();
+        if(layeredRuntime!=null&&t.contextWork!=null){
+            var scope=t.contextWork.scope("consultation","MAIN",t.preferences.revision()+":"+com.skincarecopilot.context.ContextScope.digest(String.valueOf(t.prefixProfile)));
+            if(t.contextPlan!=null&&t.contextPlan.candidate()!=null)t.contextWork.markRebuilt(scope);
+            main=layeredRuntime.wrap(main,summaryModel(t),scope,t.contextWork);
+            t.assistant=AiServices.builder(Assistant.class).chatModel(main)
+                    .chatMemory(t.workingMemory).tools(new ProfileTools(profiles,t.id.userId(),t.metrics::toolCalled),layeredRuntime.tools(scope,t.contextWork,t.metrics::toolCalled))
+                    .maxToolCallingRoundTrips(2).build();
+            return;
+        }
+        t.assistant = AiServices.builder(Assistant.class)
+                .chatModel(com.skincarecopilot.context.ContextGuard.wrap(main,contextPolicy,optimizationPolicy,(request,response)->{
+                    t.prefixRequest=request;t.prefixReply=response.aiMessage();
+                }))
+                .chatMemory(t.workingMemory)
                 .tools(new ProfileTools(profiles, t.id.userId(), t.metrics::toolCalled)).maxToolCallingRoundTrips(2).build();
+
+    }
+
+    private dev.langchain4j.model.chat.ChatModel summaryModel(Turn turn){
+        var delegate=OpenAiChatModel.builder().apiKey(apiKey).baseUrl(baseUrl).modelName(modelName)
+                .timeout(java.time.Duration.ofSeconds(Math.max(1,Math.min(20,summaryTimeoutSeconds)))).maxRetries(0).responseFormat("json_object")
+                .customParameters(summaryPolicy.parameters(baseUrl,modelName))
+                .listeners(com.skincarecopilot.workflow.RequestModelMetrics.LISTENER).build();
+        var client=new dev.langchain4j.model.chat.ChatModel(){
+            @Override public dev.langchain4j.model.chat.request.ChatRequestParameters defaultRequestParameters(){return delegate.defaultRequestParameters();}
+            @Override public java.util.Set<dev.langchain4j.model.chat.Capability> supportedCapabilities(){return delegate.supportedCapabilities();}
+            @Override public dev.langchain4j.model.chat.response.ChatResponse doChat(dev.langchain4j.model.chat.request.ChatRequest request){
+                var parameters=dev.langchain4j.model.openai.OpenAiChatRequestParameters.builder().overrideWith(request.parameters())
+                        .customParameters(summaryPolicy.parameters(baseUrl,modelName)).build();
+                var response=delegate.chat(request.toBuilder().parameters(parameters).build());
+                Integer cached=null;
+                if(response.tokenUsage() instanceof dev.langchain4j.model.openai.OpenAiTokenUsage usage&&usage.inputTokensDetails()!=null)
+                    cached=usage.inputTokensDetails().cachedTokens();
+                boolean reused=request.toolSpecifications()!=null&&!request.toolSpecifications().isEmpty();
+                if(reused)summaryPrefixes.recordCacheRead(turn.id,cached);
+                log.info("context summary cacheReadKnown={} cachedInputTokens={} retainedMainPrefix={} cacheSourceIdentityAvailable=false",cached!=null,cached,reused);
+                return response;
+            }
+        };
+        // Validate the complete tool protocol and budget, but do not reorder schemas or compact retained prefix results.
+        var options=new com.skincarecopilot.context.ContextOptimizationPolicy(false,1,.60,optimizationPolicy.cacheMode(),false);
+        return com.skincarecopilot.context.ContextGuard.wrap(client,contextPolicy,options);
+    }
+    void prefixCommitted(Turn t,long sqlTurn){
+        if(t==null)return;
+        if(!summaryPrefixReuse||!contextPolicy.enabled()||t.accepted==null||t.problem!=null){summaryPrefixes.remove(t.id);return;}
+        summaryPrefixes.put(t.id,sqlTurn,t.prefixRequest,t.prefixReply,t.preferences.revision(),t.prefixProfile);
+    }
+    void invalidateSummaryPrefix(ConversationId id){summaryPrefixes.remove(id);}
+    com.skincarecopilot.context.ConversationSummary.Candidate summaryCandidate(Turn t){
+        return t!=null&&t.contextPlan!=null&&t.accepted!=null&&t.problem==null?t.contextPlan.candidate():null;
     }
 
     private OpenAiChatModel model() {
@@ -292,7 +389,7 @@ public class ChatService {
 
     void correct(Turn t) {
         t.metrics.corrected();
-        var memory = memories.get(t.id);
+        var memory = t.workingMemory;
         memory.clear();
         t.before.forEach(memory::add);
         String draft = t.raw == null ? "" : t.raw.substring(0, Math.min(t.raw.length(), 16000));

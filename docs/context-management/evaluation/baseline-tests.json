@@ -1,0 +1,11 @@
+{
+  "baseline": "c217581",
+  "command": "mvn -q test",
+  "totals": {
+    "tests": 187,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 7
+  },
+  "backend": "isolated H2/local; external tests explicitly skipped"
+}

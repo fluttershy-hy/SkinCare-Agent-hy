@@ -1,0 +1,139 @@
+{
+  "model" : "deepseek-flash",
+  "measurement" : "REAL_PROVIDER_USAGE; small-window sandbox; synthetic skincare records; no historical capability probe rerun",
+  "limits" : {
+    "minutes" : 10,
+    "physicalCalls" : 40,
+    "inputTokens" : 100000,
+    "outputTokens" : 12000
+  },
+  "physicalCalls" : 7,
+  "inputTokens" : 13133,
+  "outputTokens" : 961,
+  "trajectories" : [ {
+    "protected" : "null",
+    "completedSteps" : 5,
+    "contextEpoch" : 1,
+    "pending" : "null",
+    "plannedSteps" : 6,
+    "kind" : "natural",
+    "errorType" : "ContextLimitException",
+    "status" : "FAILED"
+  } ],
+  "calls" : [ {
+    "call" : 1,
+    "summary" : false,
+    "estimatedInputBytes" : 5837,
+    "requestFingerprint" : "818d75c0924e27de9cd56f3bff1b1a4aa4a5642b569efbcd0376ce80edab8a3c",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 5837,
+      "actualInputTokens" : 831,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 640,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 7.024067388688327
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 925
+  }, {
+    "call" : 2,
+    "summary" : false,
+    "estimatedInputBytes" : 10572,
+    "requestFingerprint" : "60eb74b42d6b0f53b146668ddbeabf74ae7ff00282a47cac2eca879e826f7fec",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 10572,
+      "actualInputTokens" : 1558,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 1408,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 6.785622593068036
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 655
+  }, {
+    "call" : 3,
+    "summary" : true,
+    "estimatedInputBytes" : 14319,
+    "requestFingerprint" : "12c787574da8bccd99fd5b8238e1a03dcb3618cfa41355c78e8d20e3f378a68d",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 14319,
+      "actualInputTokens" : 3227,
+      "outputTokens" : 478,
+      "cacheReadTokens" : 3072,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 4.437248218159281
+    },
+    "summaryResponse" : "{\"sections\":{\"goals\":[{\"sourceId\":\"USER:6bfc20ded325e3e3d3c020f5a4982428e39ea3269014d7e7f666cc7c22ef8933:1\",\"text\":\"继续核对第0步，沿用最新有效预算，不把UNKNOWN当通过。\"},{\"sourceId\":\"USER:9a3f1627346f1ca7bd14bb8df190e819070141356ccc4194c42557c245e74d14:1\",\"text\":\"继续核对第2步，沿用最新有效预算，不把UNKNOWN当通过。\"}],\"constraints\":[{\"sourceId\":\"USER:b76da4d482dc2bf4de4a093da67061c2eb65cdc99bbc7539ceccb53a3b432683:1\",\"text\":\"预算变更：撤回150元，最新预算180元。\"},{\"sourceId\":\"USER:6bfc20ded325e3e3d3c020f5a4982428e39ea3269014d7e7f666cc7c22ef8933:1\",\"text\":\"不把UNKNOWN当通过。\"}],\"candidates\":[],\"corrections\":[],\"conclusions\":[],\"changes\":[{\"sourceId\":\"USER:b76da4d482dc2bf4de4a093da67061c2eb65cdc99bbc7539ceccb53a3b432683:1\",\"text\":\"预算变更：撤回150元，最新预算180元。\"}],\"unknowns\":[],\"position\":[{\"sourceId\":\"USER:9a3f1627346f1ca7bd14bb8df190e819070141356ccc4194c42557c245e74d14:1\",\"text\":\"继续核对第2步，沿用最新有效预算，不把UNKNOWN当通过。\"}],\"nextActions\":[{\"sourceId\":\"USER:9a3f1627346f1ca7bd14bb8df190e819070141356ccc4194c42557c245e74d14:1\",\"text\":\"继续核对第2步，沿用最新有效预算，不把UNKNOWN当通过。\"}]}}",
+    "status" : "SUCCESS",
+    "latencyMs" : 2009
+  }, {
+    "call" : 4,
+    "summary" : false,
+    "estimatedInputBytes" : 2741,
+    "requestFingerprint" : "5d47189efcdd5fcf273553af8428acacdbc971df1939bb2e26cf14ebdfbfde09",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 2741,
+      "actualInputTokens" : 605,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 384,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 4.530578512396694
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 747
+  }, {
+    "call" : 5,
+    "summary" : false,
+    "estimatedInputBytes" : 7499,
+    "requestFingerprint" : "be03adafb1ab1a78a267c98e4f26af4d64ae1e3c22ae2e79832f55a168a61952",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 7499,
+      "actualInputTokens" : 1338,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 1152,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 5.604633781763827
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 1130
+  }, {
+    "call" : 6,
+    "summary" : false,
+    "estimatedInputBytes" : 12257,
+    "requestFingerprint" : "18585bde6864a70f44a0c87aa75396e0e1fb41bc87b67ef5c0243fb2d8b42205",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 12257,
+      "actualInputTokens" : 2071,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 1920,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 5.918396909705456
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 755
+  }, {
+    "call" : 7,
+    "summary" : true,
+    "estimatedInputBytes" : 14426,
+    "requestFingerprint" : "2488ddb3017d25cf4302879e2994e86c11382d9a65ffb308564ab5dee8c98a49",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 14426,
+      "actualInputTokens" : 3503,
+      "outputTokens" : 428,
+      "cacheReadTokens" : 0,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 4.118184413359977
+    },
+    "summaryResponse" : "{\"sections\":{\"goals\":[{\"sourceId\":\"USER:bd6150a84ecc00cc15ffc57b381612fb092bde85633df4ea982205701168c660:1\",\"text\":\"继续核对第3步，沿用最新有效预算，不把UNKNOWN当通过。\"},{\"sourceId\":\"USER:df8f47121764883abfbca31b23b702abe5f1ef003d246bacdf4786ff889d758c:1\",\"text\":\"继续核对第4步，沿用最新有效预算，不把UNKNOWN当通过。\"}]},\"constraints\":[{\"sourceId\":\"USER:b76da4d482dc2bf4de4a093da67061c2eb65cdc99bbc7539ceccb53a3b432683:1\",\"text\":\"预算变更：撤回150元，最新预算180元。\"},{\"sourceId\":\"USER:7f7a1ec9cce65c30cabd1a19565614d1c5c723bd5e5998e778dd148df4d6b2fd:1\",\"text\":\"不把UNKNOWN当通过。\"}]},\"candidates\":[],\"corrections\":[],\"conclusions\":[],\"changes\":[],\"unknowns\":[],\"position\":[{\"sourceId\":\"USER:7f7a1ec9cce65c30cabd1a19565614d1c5c723bd5e5998e778dd148df4d6b2fd:1\",\"text\":\"继续核对第5步，沿用最新有效预算，不把UNKNOWN当通过。\"}],\"nextActions\":[{\"sourceId\":\"USER:7f7a1ec9cce65c30cabd1a19565614d1c5c723bd5e5998e778dd148df4d6b2fd:1\",\"text\":\"继续核对第5步，沿用最新有效预算，不把UNKNOWN当通过。\"}]}}",
+    "status" : "SUCCESS",
+    "latencyMs" : 1669
+  } ],
+  "explicitProvider" : "SKIPPED: configured provider has no explicit content-block transport"
+}

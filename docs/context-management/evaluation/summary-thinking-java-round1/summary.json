@@ -1,0 +1,207 @@
+{
+  "timestamp": "2026-12-24T08:50:15.428203+00:00",
+  "complete": true,
+  "business_requests": 64,
+  "physical": {
+    "calls": 110,
+    "usage_coverage": 1.0,
+    "input_tokens": 237997,
+    "output_tokens": 12029,
+    "reasoning_tokens": 6353,
+    "cache_hit_tokens": 117888,
+    "token_cache_hit_rate": 0.4953339747980017,
+    "finish_length": 0
+  },
+  "summary": {
+    "calls": 7,
+    "usage_coverage": 1.0,
+    "input_tokens": 3573,
+    "output_tokens": 1366,
+    "reasoning_tokens": 0,
+    "cache_hit_tokens": 1152,
+    "token_cache_hit_rate": 0.3224181360201511,
+    "finish_length": 0
+  },
+  "main": {
+    "calls": 103,
+    "usage_coverage": 1.0,
+    "input_tokens": 234424,
+    "output_tokens": 10663,
+    "reasoning_tokens": 6353,
+    "cache_hit_tokens": 116736,
+    "token_cache_hit_rate": 0.49796949117837763,
+    "finish_length": 0
+  },
+  "summary_checks": [
+    {
+      "case": 1,
+      "turn": 13,
+      "call": 17,
+      "thinking": {
+        "type": "disabled"
+      },
+      "check": {
+        "valid": true,
+        "quotes": 3
+      }
+    },
+    {
+      "case": 2,
+      "turn": 13,
+      "call": 46,
+      "thinking": {
+        "type": "disabled"
+      },
+      "check": {
+        "valid": true,
+        "quotes": 0
+      }
+    },
+    {
+      "case": 3,
+      "turn": 13,
+      "call": 75,
+      "thinking": {
+        "type": "disabled"
+      },
+      "check": {
+        "valid": true,
+        "quotes": 3
+      }
+    },
+    {
+      "case": 4,
+      "turn": 13,
+      "call": 102,
+      "thinking": {
+        "type": "disabled"
+      },
+      "check": {
+        "valid": false,
+        "reason": "not an exact source quote"
+      }
+    },
+    {
+      "case": 4,
+      "turn": 14,
+      "call": 104,
+      "thinking": {
+        "type": "disabled"
+      },
+      "check": {
+        "valid": false,
+        "reason": "not an exact source quote"
+      }
+    },
+    {
+      "case": 4,
+      "turn": 15,
+      "call": 106,
+      "thinking": {
+        "type": "disabled"
+      },
+      "check": {
+        "valid": false,
+        "reason": "not an exact source quote"
+      }
+    },
+    {
+      "case": 4,
+      "turn": 16,
+      "call": 108,
+      "thinking": {
+        "type": "disabled"
+      },
+      "check": {
+        "valid": true,
+        "quotes": 4
+      }
+    }
+  ],
+  "sql_summary_commits": [
+    {
+      "case": 1,
+      "turn": 13,
+      "version": 1
+    },
+    {
+      "case": 2,
+      "turn": 13,
+      "version": 1
+    },
+    {
+      "case": 3,
+      "turn": 13,
+      "version": 1
+    },
+    {
+      "case": 4,
+      "turn": 16,
+      "version": 1
+    }
+  ],
+  "sessions_with_committed_summary": 4,
+  "http_200": 64,
+  "business_degraded": 6,
+  "main_has_thinking_override": 0,
+  "profile_unchanged_checks": 64,
+  "deletion_empty_checks": 8,
+  "baseline_old_C": {
+    "physical_calls": 118,
+    "http_success": 118,
+    "usage_known_calls": 118,
+    "cache_known_calls": 118,
+    "cache_field_coverage": 1.0,
+    "input_tokens": 242210,
+    "output_tokens": 27329,
+    "reasoning_tokens": 23043,
+    "cache_hit_tokens": 125952,
+    "cache_miss_tokens_on_known_calls": 116258,
+    "token_weighted_cache_hit_rate": 0.5200115602163412,
+    "request_cache_hit_rate": 0.9661016949152542,
+    "finish_length_calls": 16,
+    "elapsed_ms_p50": 1278.5,
+    "business_requests": 64,
+    "business_http_200": 64,
+    "business_degraded": 16,
+    "business_with_exception": 0,
+    "app_reported_model_calls": 118,
+    "app_reported_input_tokens": 242210,
+    "app_reported_output_tokens": 27329,
+    "app_usage_complete_requests": 64,
+    "correction_count": 27,
+    "summary_calls": 16,
+    "summary_length_calls": 16,
+    "tool_roundtrip_calls": 11,
+    "summary_committed_sessions": 0,
+    "business_elapsed_ms_p50": 2588.0
+  },
+  "scope": "same four 16-turn synthetic trajectories; frozen empty knowledge retrieval; strategy C only; summary thinking disabled, main unchanged; batch/prompt/budgets unchanged; separate chronological run, not randomized A/B",
+  "fact_checks": [
+    {
+      "case": 1,
+      "passed": true,
+      "required": [
+        "海风17"
+      ],
+      "answer": "海风17。"
+    },
+    {
+      "case": 3,
+      "passed": true,
+      "required": [
+        "180",
+        "厚润"
+      ],
+      "answer": "目前有效预算：180元，250元与150元均已作废。质地偏好：厚润，不再要求清爽。"
+    },
+    {
+      "case": 4,
+      "passed": true,
+      "required": [
+        "山茶29"
+      ],
+      "answer": "山茶29。"
+    }
+  ]
+}

@@ -47,6 +47,9 @@ public class RecommendationService {
         public final Budget budget;
         public final State previous;
         public Requirements requirements;
+        public Requirements baseRequirements;
+        public String effectiveConditionsKey;
+        public com.skincarecopilot.preference.PreferenceSnapshot preferences=com.skincarecopilot.preference.PreferenceSnapshot.empty();
         public String questionField;
         public String questionText;
         public List<Candidate> candidates = List.of();
@@ -60,12 +63,14 @@ public class RecommendationService {
             this.user = user; this.message = message; this.previous = previous; this.budget = budget;
         }
         public State state() {
-            if (questionField != null) return new State(requirements, candidates,
-                    previous == null ? null : previous.searchKey(), previous == null ? null : previous.fetchedAt(), List.of(), collaborationRun == null ? null : collaborationRun.report());
-            return new State(requirements, candidates, searchKey(requirements), reused && previous != null
-                    ? previous.fetchedAt() : Instant.now().toString(), assessed, collaborationRun == null ? null : collaborationRun.report());
+            if (questionField != null) return new State(baseRequirements==null?requirements:baseRequirements, candidates,
+                    previous == null ? null : previous.searchKey(), previous == null ? null : previous.fetchedAt(), List.of(), collaborationRun == null ? null : collaborationRun.report(),preferences.revision(),effectiveConditionsKey);
+            return new State(baseRequirements==null?requirements:baseRequirements, candidates, searchKey(requirements), reused && previous != null
+                    ? previous.fetchedAt() : Instant.now().toString(), assessed, collaborationRun == null ? null : collaborationRun.report(),preferences.revision(),effectiveConditionsKey);
         }
     }
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.preference.PreferenceStore preferenceStore;
     private final RecommendationCandidateSource source;
     private final OfficialIngredientService extractor;
     private final ProfileService profiles;
@@ -104,7 +109,7 @@ public class RecommendationService {
         if (previous != null && previous.requirements().budget() != null && currency(message.strip()) != null) return true;
         if (message.matches(".*(?:比较|对比|研究|查证).*") && message.matches(".*(?:护肤|保湿|面霜|精华|乳液).*")) return true;
         if (message.matches(".*(?:推荐|找|选|挑).*") && message.matches(".*(?:护肤|保湿|产品|面霜|精华|乳液).*")) return true;
-        return previous != null && message.matches(".*(?:避开|无香|不要|预算|以内|只需要|换成|改成|市场|版本|重新搜索|再找|换一批|偏好|收货|配送|地区|华东|华北|华南|上海|偏远|数量|到手|最终推荐).*" );
+        return previous != null && message.matches(".*(?:避开|无香|不要|不限制|可以含|预算|以内|只需要|换成|改成|市场|版本|重新搜索|再找|换一批|偏好|收货|配送|地区|华东|华北|华南|上海|偏远|数量|到手|最终推荐).*" );
     }
 
     public Work prepare(ChatRequest request, State previous, String pendingField) {
@@ -114,6 +119,7 @@ public class RecommendationService {
     public Work prepare(ChatRequest request, State previous, String pendingField, String previousCurrencyAnswer) {
         Work w = new Work(request.userId(), request.message(), previous,
                 new Budget(candidateLimit, searchLimit, verifyLimit, seconds));
+        if(preferenceStore!=null)w.preferences=preferenceStore.snapshot(request.userId());
         Requirements old = previous == null ? null : previous.requirements();
         String message = request.message();
         var profile = profiles.find(request.userId());
@@ -203,7 +209,28 @@ public class RecommendationService {
                 List.copyOf(avoid), amount, currency, market, version, List.copyOf(prefs), conflict, destination, quantity, landed, productId);
         if (old != null && !next.equals(old)) next = new Requirements(old.revision() + 1, skin, goal, category,
                 next.avoid(), amount, currency, market, version, next.preferences(), conflict, destination, quantity, landed, productId);
-        w.requirements = next;
+        if(old!=null&&!java.util.Objects.equals(previous.preferenceRevision()==null?0L:previous.preferenceRevision(),w.preferences.revision())&&next.revision()==old.revision())
+            next=withPreferenceValues(next,old.revision()+1,next.avoid(),next.preferences());
+        w.baseRequirements=next;
+        var effectiveAvoid=new LinkedHashSet<>(next.avoid());
+        var relaxed=new HashSet<String>();
+        var relaxNames=Pattern.compile("(?:不必避开|不用避开|不需要避开|不限制|可以含)([^，。；!?？]{1,60})").matcher(message);
+        while(relaxNames.find())relaxed.add(IngredientNames.canonical(relaxNames.group(1).strip()));
+        var confirmed=new HashSet<String>();profile.ifPresent(p->p.allergens().forEach(a->confirmed.add(IngredientNames.canonical(a))));
+        effectiveAvoid.removeIf(a->relaxed.contains(a)&&!confirmed.contains(a));
+        boolean omitStored=message.contains("本次不使用长期偏好")||message.contains("这次不使用长期偏好");
+        if(!omitStored)for(String a:w.preferences.avoidedIngredients())if(!relaxed.contains(a))effectiveAvoid.add(a);
+        var effectivePrefs=new LinkedHashSet<>(next.preferences());
+        if(!omitStored&&next.preferences().stream().noneMatch(p->p.matches(".*(?:清爽|厚润|不黏|平价).*")))effectivePrefs.addAll(w.preferences.textures());
+        w.requirements=withPreferenceValues(next,next.revision(),List.copyOf(effectiveAvoid),List.copyOf(effectivePrefs));
+        try{
+            String effective=withPreferenceValues(w.requirements,0,w.requirements.avoid(),w.requirements.preferences()).toString();
+            w.effectiveConditionsKey=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(effective.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        }catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
+        if(old!=null&&previous.effectiveConditionsKey()!=null&&!previous.effectiveConditionsKey().equals(w.effectiveConditionsKey)&&w.requirements.revision()==old.revision()){
+            w.baseRequirements=withPreferenceValues(w.baseRequirements,old.revision()+1,w.baseRequirements.avoid(),w.baseRequirements.preferences());
+            w.requirements=withPreferenceValues(w.requirements,old.revision()+1,w.requirements.avoid(),w.requirements.preferences());
+        }
         if (conflict != null) { w.questionField = "recommendationConflict"; w.questionText = "本次是否继续按档案避开已确认的过敏成分？"; }
         else if (goal == null || goal.isBlank()) { w.questionField = "recommendationGoal"; w.questionText = "这次最希望产品解决哪一类日常护肤需求？"; }
         else if (amount != null && currency == null && !declinedCurrency) { w.questionField = "recommendationCurrency"; w.questionText = "这次预算使用人民币、美元还是其他币种？"; }
@@ -218,6 +245,9 @@ public class RecommendationService {
         }
         if (w.questionField != null && previous != null) w.candidates = previous.candidates();
         return w;
+    }
+    private static Requirements withPreferenceValues(Requirements r,int revision,List<String> avoid,List<String> prefs){
+        return new Requirements(revision,r.skinType(),r.goal(),r.category(),avoid,r.budget(),r.currency(),r.market(),r.version(),prefs,r.conflict(),r.deliveryRegion(),r.quantity(),r.landedBudget(),r.productId());
     }
     private static boolean declined(String value) {
         return value != null && value.matches(".*(?:不想说|不方便|不提供|拒绝|跳过).*" );

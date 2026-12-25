@@ -117,3 +117,50 @@ CREATE TABLE IF NOT EXISTS knowledge_index_job (
  corpus_hash VARCHAR(64), status VARCHAR(30) NOT NULL, expected_points INT, written_points INT,
  error_code VARCHAR(150), started_at VARCHAR(80), finished_at VARCHAR(80)
 );
+
+-- Additive phase-2 context state; complete conversation_turn history is never rewritten.
+CREATE TABLE IF NOT EXISTS conversation_summary (
+ user_id VARCHAR(40) NOT NULL, session_id VARCHAR(64) NOT NULL,
+ version BIGINT NOT NULL, covered_through BIGINT NOT NULL, summary_json LONGTEXT NOT NULL,
+ PRIMARY KEY(user_id,session_id)
+);
+
+-- Ordinary user preferences are distinct from confirmed clinical/allergen profile facts.
+CREATE TABLE IF NOT EXISTS preference_owner (
+ user_id VARCHAR(40) PRIMARY KEY, revision BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS user_preference (
+ fact_id VARCHAR(36) PRIMARY KEY, user_id VARCHAR(40) NOT NULL, kind VARCHAR(32) NOT NULL,
+ pref_value VARCHAR(240) NOT NULL, version BIGINT NOT NULL, status VARCHAR(16) NOT NULL,
+ confirmed_at BIGINT NOT NULL, source_proposal_id VARCHAR(36) NOT NULL,
+ INDEX idx_preference_owner(user_id,status)
+);
+CREATE TABLE IF NOT EXISTS preference_proposal (
+ proposal_id VARCHAR(36) PRIMARY KEY, user_id VARCHAR(40) NOT NULL, kind VARCHAR(32) NOT NULL,
+ pref_value VARCHAR(240) NOT NULL, version BIGINT NOT NULL, status VARCHAR(16) NOT NULL,
+ target_id VARCHAR(36), expected_target_version BIGINT, expires_at BIGINT NOT NULL,
+ source_turn_id BIGINT,
+ INDEX idx_preference_proposal_owner(user_id,status)
+);
+CREATE TABLE IF NOT EXISTS preference_audit (
+ audit_id VARCHAR(36) PRIMARY KEY, user_id VARCHAR(40) NOT NULL, fact_id VARCHAR(36) NOT NULL,
+ operation VARCHAR(24) NOT NULL, version BIGINT NOT NULL, occurred_at BIGINT NOT NULL
+);
+
+-- Layered context metadata and bounded durable tool evidence; existing history/profile tables are unchanged.
+CREATE TABLE IF NOT EXISTS context_state (
+ state_key VARCHAR(64) PRIMARY KEY, owner_id VARCHAR(40) NOT NULL, session_id VARCHAR(64) NOT NULL,
+ context_id VARCHAR(128) NOT NULL, role_name VARCHAR(64) NOT NULL, request_revision VARCHAR(128) NOT NULL,
+ state_version BIGINT NOT NULL, context_epoch BIGINT NOT NULL, prefix_version VARCHAR(80) NOT NULL,
+ last_success BIGINT NOT NULL, state_json LONGTEXT NOT NULL, INDEX idx_context_owner(owner_id,session_id)
+);
+CREATE TABLE IF NOT EXISTS context_evidence_set (
+ evidence_id VARCHAR(36) PRIMARY KEY, owner_id VARCHAR(40) NOT NULL, session_id VARCHAR(64) NOT NULL,
+ context_id VARCHAR(128) NOT NULL, role_name VARCHAR(64) NOT NULL, request_revision VARCHAR(128) NOT NULL,
+ kind VARCHAR(32) NOT NULL, semantic_version VARCHAR(128) NOT NULL, expires_at BIGINT NOT NULL,
+ raw_text LONGTEXT NOT NULL, INDEX idx_context_evidence_expiry(expires_at), INDEX idx_context_evidence_owner(owner_id,session_id)
+);
+CREATE TABLE IF NOT EXISTS context_evidence_grant (
+ evidence_id VARCHAR(36) NOT NULL, reader_key VARCHAR(64) NOT NULL, request_revision VARCHAR(128) NOT NULL,
+ PRIMARY KEY(evidence_id,reader_key)
+);

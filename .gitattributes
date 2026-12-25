@@ -1,0 +1,3 @@
+# Preserve archived evaluation bytes while checking source whitespace normally.
+/docs/context-management/evaluation/**/*.csv -text whitespace=cr-at-eol
+/docs/context-management/evaluation/**/*.log -text whitespace=-blank-at-eol

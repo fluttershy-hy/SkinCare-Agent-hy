@@ -1,0 +1,12 @@
+{
+  "command": "/workspace/.tools/bin/mvn -q -DskipTests package",
+  "exitCode": 0,
+  "jar": "target/skincare-copilot-0.1.0-SNAPSHOT.jar",
+  "jarSha256": "93b880f2282f41ef9976e9dea6ec6eac5bd3c5801d2a370f3a0d5e83a8bcb0cf",
+  "newClassesUiAndDdlVerified": true,
+  "javascriptSyntaxCheck": "PASS",
+  "gitDiffCheck": "PASS",
+  "uiBrowserTest": "PASS on dedicated H2 instance",
+  "mysqlIntegration": "PASS on dedicated MySQL 8.4.8 instance",
+  "existingUserDatabaseTouched": false
+}

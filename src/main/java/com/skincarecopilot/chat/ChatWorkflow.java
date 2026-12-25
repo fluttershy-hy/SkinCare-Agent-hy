@@ -14,9 +14,11 @@ import org.springframework.stereotype.Service;
 public class ChatWorkflow {
     enum Branch { CHAT, PRODUCT, MEAL, SUPPLEMENT, RECOMMENDATION }
     public static final class Execution implements com.skincarecopilot.workflow.DagDiagnostics {
+        com.skincarecopilot.context.ContextWork contextWork;
         final ChatRequest request;
         final String runId = UUID.randomUUID().toString();
         ConversationId id;
+        com.skincarecopilot.preference.PreferenceSnapshot preferences=com.skincarecopilot.preference.PreferenceSnapshot.empty();
         Branch branch;
         String productName;
         String analysisQuestion;
@@ -46,7 +48,7 @@ public class ChatWorkflow {
         }
         public boolean degraded() {
             return trace.traces().stream().anyMatch(t -> t.status() == DagExecutor.Status.FAILED || t.status() == DagExecutor.Status.TIMED_OUT)
-                    || chat != null && chat.problem != null || ingredients != null && ingredients.invalidOutput()
+                    || chat != null && (chat.problem != null || chat.contextRejected || chat.contextPlan != null && chat.contextPlan.summaryFailed()) || ingredients != null && ingredients.invalidOutput()
                     || recommendation != null && (!recommendation.budget.issues.isEmpty()
                         || recommendation.collaborationRun!=null&&(!recommendation.collaborationRun.issues.isEmpty()
                             || recommendation.collaborationRun.tasks.stream().anyMatch(t->t.status()==com.skincarecopilot.commerce.Collaboration.Status.FAILED)));
@@ -55,6 +57,8 @@ public class ChatWorkflow {
         public ChatResponse response() { return response; }
         public List<DagExecutor.Trace> traces() { return trace.traces(); }
     }
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.preference.PreferenceStore preferenceStore;
     private final ChatService chat;
     private final ProductSearchService search;
     private final ProductIngredientStore products;
@@ -91,7 +95,15 @@ public class ChatWorkflow {
         var key = request == null ? new ConversationId("invalid", UUID.randomUUID().toString())
                 : new ConversationId(request.userId(), request.sessionId());
         return locks.within(key, () -> {
-            execution.trace = new DagExecutor().execute(graph, execution, execution.runId);
+            try {execution.trace = new DagExecutor().execute(graph, execution, execution.runId);}
+            catch(RuntimeException failure){
+                if(execution.contextWork!=null)execution.contextWork.abort();
+                if(execution.id!=null){
+                    chat.invalidateSummaryPrefix(execution.id);
+                    chat.restore(execution.id,conversations.state(execution.id.userId(),execution.id.sessionId()));
+                }
+                throw failure;
+            }
             var metrics = execution.metrics();
             org.slf4j.LoggerFactory.getLogger(ChatWorkflow.class).info(
                     "dag request traceId={} workflowVersion={} branch={} modelCalls={} toolCalls={} corrections={} inputTokens={} outputTokens={} usageComplete={} degraded={}",
@@ -194,6 +206,7 @@ public class ChatWorkflow {
         if (r.sessionId() == null || !r.sessionId().matches("[A-Za-z0-9_-]{1,64}"))
             throw new IllegalArgumentException("会话 ID 只能由 1～64 位字母、数字、下划线或短横线组成");
         c.id = new ConversationId(r.userId(), r.sessionId());
+        if(preferenceStore!=null)c.preferences=preferenceStore.snapshot(r.userId());
     }
 
     private void dispatch(Execution c) {
@@ -217,6 +230,9 @@ public class ChatWorkflow {
             c.branch = Branch.CHAT;
             c.chat = chat.turn(r.userId(), r.sessionId(), r.message().strip());
             c.chat.traceId = c.runId;
+            c.contextWork=new com.skincarecopilot.context.ContextWork(r.userId(),r.sessionId());
+            c.chat.contextWork=c.contextWork;
+            c.chat.preferences=c.preferences;
             return;
         }
         if (r.productName() != null && !r.productName().isBlank())
@@ -244,6 +260,9 @@ public class ChatWorkflow {
             c.branch = Branch.CHAT;
             c.chat = chat.turn(r.userId(), r.sessionId(), r.message().strip());
             c.chat.traceId = c.runId;
+            c.contextWork=new com.skincarecopilot.context.ContextWork(r.userId(),r.sessionId());
+            c.chat.contextWork=c.contextWork;
+            c.chat.preferences=c.preferences;
         }
     }
 
@@ -254,6 +273,8 @@ public class ChatWorkflow {
                 state.consultation() == null || state.consultation().answers() == null ? null
                         : state.consultation().answers().get("recommendationCurrency"));
         recommendations.startCollaboration(c.recommendation,c.runId);
+        c.contextWork=new com.skincarecopilot.context.ContextWork(c.id.userId(),c.id.sessionId());
+        if(c.recommendation.collaborationRun!=null)c.recommendation.collaborationRun.contextWork=c.contextWork;
     }
 
     private void loadProduct(Execution c) {
@@ -349,8 +370,25 @@ public class ChatWorkflow {
     private void save(Execution c) {
         if (c.committed) throw new IllegalStateException("Response already committed");
         if (c.response == null) throw new IllegalStateException("Graph produced no response");
-        conversations.saveChat(c.id.userId(), c.id.sessionId(), c.request.message(), c.response,
+        var candidate=chat.summaryCandidate(c.chat);
+        if(preferenceStore!=null)conversations.saveChatChecked(c.id.userId(),c.id.sessionId(),c.request.message(),c.response,
+                chat.snapshot(c.id),c.productName,candidate,c.preferences.revision(),c.contextWork);
+        else if(candidate==null)conversations.saveChat(c.id.userId(), c.id.sessionId(), c.request.message(), c.response,
                 chat.snapshot(c.id), c.productName);
+        else conversations.saveChatWithSummary(c.id.userId(),c.id.sessionId(),c.request.message(),c.response,
+                chat.snapshot(c.id),c.productName,candidate);
         c.committed = true;
+        if(c.contextWork!=null)c.contextWork.completed();
+        try{
+            if(c.chat!=null){
+                var latest=conversations.recent(c.id.userId(),c.id.sessionId(),1);
+                if(!latest.isEmpty()&&latest.get(0).question().equals(c.request.message())
+                        &&latest.get(0).response().equals(c.response))chat.prefixCommitted(c.chat,latest.get(0).id());
+                else chat.invalidateSummaryPrefix(c.id);
+            }else chat.invalidateSummaryPrefix(c.id);
+        }catch(RuntimeException optimizationFailure){
+            chat.invalidateSummaryPrefix(c.id);
+            org.slf4j.LoggerFactory.getLogger(ChatWorkflow.class).warn("context prefix snapshot unavailable after committed response errorType={}",optimizationFailure.getClass().getSimpleName());
+        }
     }
 }

@@ -1,0 +1,10 @@
+{
+  "beforeHistoryBytes" : 6613,
+  "coveredUserStatements" : 5,
+  "afterSummaryAndRecentBytes" : 3176,
+  "summaryModelCalls" : 1,
+  "allCoveredStatementsPreserved" : true,
+  "providerUsageIsSynthetic" : true,
+  "measurement" : "same historical source range, UTF8 text bytes excluding protocol framing; synthetic fixture, not tokenizer usage",
+  "modelRequestsCaptured" : 2
+}

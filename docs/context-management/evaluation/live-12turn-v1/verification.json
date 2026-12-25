@@ -1,0 +1,24 @@
+{
+  "testClass": "com.skincarecopilot.context.LongDialogueComparisonLiveTest",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": 6,
+  "userRounds": 72,
+  "providerRequests": 91,
+  "summaryRequests": 0,
+  "firstRequestCacheReadZeroInAllSixConversations": true,
+  "usageReconciled": true,
+  "toolCalls": {
+    "readCatalog": 15,
+    "getConfirmedProfile": 4
+  },
+  "dataHashes": {
+    "dataset.json": "29a706f5033ddd683b4de1a00e1ef859839ea11828abbba5b27ddab7b3cf431f",
+    "configuration.json": "da526161148adf7f00c7a9805c31357ae0e8db4c0a5664bc288f5049aa6a38ca",
+    "turns.jsonl": "2c11041f6f3d418a0bfb61a2a05b36f052025a9bd715c66d18148a63bfcc32e0",
+    "wire.jsonl": "98d720d7cc1de2e6cf83e1b1e7dfe9b152ab32a5265a96b63b967d4f26a5b53c",
+    "model-calls.jsonl": "4aabbdafa9b775da9eb75ada0bfcf520d833fbc7b5a7af937ad2bff57ffec9da"
+  }
+}

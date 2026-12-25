@@ -1,0 +1,31 @@
+{
+  "testClass": "com.skincarecopilot.context.TwentyFourTurnComparisonLiveTest",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "userRoundsTarget": 144,
+  "attempted": 133,
+  "completed": 132,
+  "providerRequests": 166,
+  "summaries": [
+    {
+      "scenario": "tool",
+      "turn": 16
+    },
+    {
+      "scenario": "tool",
+      "turn": 24
+    }
+  ],
+  "usageReconciled": true,
+  "currentTwoConversationsComplete24AndPassCheckpoints": true,
+  "note": "One baseline conversation stops in round13 due to shared application estimate budget; no fake replies fill missing rounds",
+  "dataHashes": {
+    "dataset.json": "23fb01f20e508c6f161c38f97377b793b3ac153620dcce647543735e966978ff",
+    "configuration.json": "f7fa1cfa72e88792cbc0ef7536db6a51324ce7fc207d01a861ca1a8935566591",
+    "turns.jsonl": "dcc9becbce4e829380180d81c33f5d296a8dfa4596b7052e92c31f59fca43243",
+    "wire.jsonl": "51a32eba25c680feb0afdb040607b6121fb58b90fc2104c9db71f87fa079c314",
+    "model-calls.jsonl": "ef5aa1223c162c737cd921301948c82bc139801b35e5cb67fbb45951d643e4fd"
+  }
+}

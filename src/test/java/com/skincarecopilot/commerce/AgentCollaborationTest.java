@@ -186,4 +186,25 @@ class AgentCollaborationTest {
         engine.research(run,needs());assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM user_profile",Integer.class));
         assertTrue(run.report().issues().size()>0);assertTrue(requests.size()<=2);
     }
+
+    @Test void expertHttpEntryUsesExplicitWorkAndStagesRoleSeparatedCheckpoints()throws Exception{
+        replies.addAll(List.of(tool("researchAgent",Map.of("query","保湿")),tool("searchCatalog",Map.of("query","保湿")),result("productIds",List.of(A,B)),result("productIds",List.of(A,B))));
+        var engine=engine("supervisor",12,24,30);var evidence=new com.skincarecopilot.context.EvidenceStore(jdbc,json);var states=new com.skincarecopilot.context.ContextStateStore(jdbc,json);
+        engine.layeredRuntime=new com.skincarecopilot.context.LayeredContextRuntime(com.skincarecopilot.context.ContextPolicy.defaults(),com.skincarecopilot.context.LayeredPolicy.defaults(),com.skincarecopilot.context.ContextOptimizationPolicy.defaults(),evidence,states,json);
+        var run=engine.start("stateful-expert",3);run.requestText("比较面霜并查依据");run.contextWork=new com.skincarecopilot.context.ContextWork("expert-user","s");
+        assertEquals(2,engine.research(run,needs()).size());assertTrue(run.contextWork.stagedCount()>=2);assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM context_state",Integer.class));
+        var tx=new org.springframework.transaction.support.TransactionTemplate(new org.springframework.jdbc.datasource.DataSourceTransactionManager(jdbc.getDataSource()));tx.executeWithoutResult(t->run.contextWork.commit(states));run.contextWork.completed();
+        assertTrue(jdbc.queryForObject("SELECT COUNT(DISTINCT role_name) FROM context_state WHERE owner_id='expert-user'",Integer.class)>=2);
+        assertTrue(requests.stream().anyMatch(r->r.path("tools").toString().contains("evidencePage")));assertTrue(requests.stream().noneMatch(r->r.has("cache_control")));
+    }
+
+    @Test void stableTaskScopeDoesNotDependOnRunIdMapOrderOrAllowedIdOrder()throws Exception{
+        var engine=engine("supervisor",12,24,30);var runA=engine.start("first-random-run",3);var runB=engine.start("new-random-run",3);
+        runA.contextWork=new com.skincarecopilot.context.ContextWork("stable-user","s");runB.contextWork=new com.skincarecopilot.context.ContextWork("stable-user","s");
+        Class<?> scopeClass=Class.forName("com.skincarecopilot.commerce.AgentCollaboration$Scope");var constructor=scopeClass.getDeclaredConstructors()[0];constructor.setAccessible(true);var method=scopeClass.getDeclaredMethod("contextScope");method.setAccessible(true);
+        var a=(com.skincarecopilot.context.ContextScope)method.invoke(constructor.newInstance(engine,runA,"QUOTE_AGENT","同一报价任务",needs(),List.of(A,B)));
+        var b=(com.skincarecopilot.context.ContextScope)method.invoke(constructor.newInstance(engine,runB,"QUOTE_AGENT","同一报价任务",needs(),List.of(B,A)));
+        assertEquals(a,b);assertEquals(a.key(),b.key());
+        var encode=AgentCollaboration.class.getDeclaredMethod("encode",Object.class);encode.setAccessible(true);var reverse=new LinkedHashMap<String,String>();reverse.put("z","1");reverse.put("a","2");var forward=new LinkedHashMap<String,String>();forward.put("a","2");forward.put("z","1");assertEquals(encode.invoke(engine,forward),encode.invoke(engine,reverse));
+    }
 }

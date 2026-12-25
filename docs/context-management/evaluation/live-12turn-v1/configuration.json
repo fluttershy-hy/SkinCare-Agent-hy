@@ -1,0 +1,27 @@
+{
+  "scope" : "REAL_MODEL_AND_PRODUCTION_CONTEXT_MODULE; fixed local tools, not web-endpoint latency",
+  "budget" : {
+    "enabled" : true,
+    "windowTokens" : 32768,
+    "outputTokens" : 2048,
+    "marginTokens" : 1024,
+    "toolTokens" : 8192,
+    "allToolTokens" : 16384,
+    "recentTurns" : 8,
+    "batchTurns" : 16,
+    "summaryTokens" : 8192,
+    "summaryOutputTokens" : 1024
+  },
+  "temperature" : 0,
+  "layers" : {
+    "l2Trigger" : 0.6,
+    "l3Trigger" : 0.85,
+    "recentWindowBudget" : 8192,
+    "historyPageSize" : 64,
+    "maxHistoryPages" : 64
+  },
+  "thinking" : "disabled",
+  "mainMaxOutput" : 512,
+  "roundsPerConversation" : 12,
+  "model" : "deepseek-flash"
+}

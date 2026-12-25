@@ -12,6 +12,10 @@ import org.springframework.stereotype.Service;
 /** 保存用户可见的问题与回答，不把检索提示词当成聊天记录。 */
 @Service
 public class ConversationStore {
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.preference.PreferenceStore preferences;
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.context.ContextStateStore contextStates;
     private final JdbcTemplate jdbc;
     private final ObjectMapper json;
     public ConversationStore(JdbcTemplate jdbc, ObjectMapper json) { this.jdbc = jdbc; this.json = json; }
@@ -35,6 +39,61 @@ public class ConversationStore {
                     try { return new Turn(rs.getLong("id"), rs.getString("kind"), rs.getString("question"), json.readValue(rs.getString("response_json"), ChatResponse.class), rs.getTimestamp("created_at").toInstant().toString(), rs.getBoolean("has_photo")); }
                     catch (JsonProcessingException e) { throw new IllegalStateException("无法读取对话记录", e); }
                 }, userId, sessionId);
+    }
+    /** Bounded recovery query; chronological order without loading the full session. */
+    public List<Turn> recent(String userId,String sessionId,int limit) {
+        validate(userId,sessionId);checkLimit(limit);
+        return jdbc.query("SELECT * FROM (SELECT id,kind,question,response_json,created_at FROM conversation_turn WHERE user_id=? AND session_id=? ORDER BY id DESC LIMIT ?) recent ORDER BY id",
+                (rs,n)->readTurn(rs),userId,sessionId,limit);
+    }
+    public List<Turn> after(String userId,String sessionId,long covered,int limit) {
+        validate(userId,sessionId);checkLimit(limit);
+        return jdbc.query("SELECT id,kind,question,response_json,created_at FROM conversation_turn WHERE user_id=? AND session_id=? AND id>? ORDER BY id LIMIT ?",
+                (rs,n)->readTurn(rs),userId,sessionId,covered,limit);
+    }
+    private static void checkLimit(int limit){if(limit<1||limit>100)throw new IllegalArgumentException("History limit must be 1..100");}
+    private Turn readTurn(java.sql.ResultSet rs)throws java.sql.SQLException {
+        try{return new Turn(rs.getLong("id"),rs.getString("kind"),rs.getString("question"),json.readValue(rs.getString("response_json"),ChatResponse.class),rs.getTimestamp("created_at").toInstant().toString(),false);}
+        catch(JsonProcessingException e){throw new IllegalStateException("无法读取对话记录",e);}
+    }
+    public com.skincarecopilot.context.ConversationSummary summary(String user,String session) {
+        validate(user,session);
+        return jdbc.query("SELECT summary_json FROM conversation_summary WHERE user_id=? AND session_id=?",(rs,n)->{
+            try{return json.readValue(rs.getString(1),com.skincarecopilot.context.ConversationSummary.class);}
+            catch(JsonProcessingException e){throw new IllegalStateException("无法读取会话摘要",e);}
+        },user,session).stream().findFirst().orElse(null);
+    }
+    /** Called inside final reply transaction; optimistic conflict rolls back reply AND state. */
+    private void commitSummary(String user,String session,com.skincarecopilot.context.ConversationSummary.Candidate c) {
+        if(c==null)return;
+        var v=c.value();
+        if(v.version()!=c.expectedVersion()+1||v.coveredThrough()<=c.expectedCoveredThrough())throw new IllegalArgumentException("Invalid summary version");
+        try{
+            String raw=json.writeValueAsString(v);
+            if(c.expectedVersion()==0)jdbc.update("INSERT INTO conversation_summary(user_id,session_id,version,covered_through,summary_json) VALUES (?,?,?,?,?)",user,session,v.version(),v.coveredThrough(),raw);
+            else if(jdbc.update("UPDATE conversation_summary SET version=?,covered_through=?,summary_json=? WHERE user_id=? AND session_id=? AND version=? AND covered_through=?",v.version(),v.coveredThrough(),raw,user,session,c.expectedVersion(),c.expectedCoveredThrough())!=1)
+                throw new IllegalStateException("Concurrent summary update; retry request");
+        }catch(JsonProcessingException e){throw new IllegalStateException(e);}
+    }
+    @org.springframework.transaction.annotation.Transactional
+    public void saveChatWithSummary(String user,String session,String question,ChatResponse response,ChatService.SessionState state,String productName,com.skincarecopilot.context.ConversationSummary.Candidate candidate){
+        saveTurn(user,session,"chat",question,response,state,productName);
+        commitSummary(user,session,candidate);
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void saveChatChecked(String user,String session,String question,ChatResponse response,ChatService.SessionState state,
+            String productName,com.skincarecopilot.context.ConversationSummary.Candidate candidate,long preferenceRevision){
+        saveChatChecked(user,session,question,response,state,productName,candidate,preferenceRevision,null);
+    }
+    @org.springframework.transaction.annotation.Transactional
+    public void saveChatChecked(String user,String session,String question,ChatResponse response,ChatService.SessionState state,
+            String productName,com.skincarecopilot.context.ConversationSummary.Candidate candidate,long preferenceRevision,
+            com.skincarecopilot.context.ContextWork contextWork){
+        if(preferences!=null)preferences.assertRevision(user,preferenceRevision);
+        if(candidate==null)saveChat(user,session,question,response,state,productName);
+        else saveChatWithSummary(user,session,question,response,state,productName,candidate);
+        if(contextWork!=null&&contextStates!=null)contextWork.commit(contextStates);
     }
     @org.springframework.transaction.annotation.Transactional
     public long savePhoto(String userId, String sessionId, String question, ChatResponse response, byte[] image) {

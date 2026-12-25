@@ -22,7 +22,7 @@ public class ChatMemoryRegistry {
         return memories.computeIfAbsent(id, key -> {
             var memory = MessageWindowChatMemory.builder().id(key).maxMessages(20).build();
             if (store != null) {
-                var turns = store.find(key.userId(), key.sessionId());
+                var turns = store.recent(key.userId(), key.sessionId(), 10);
                 for (var turn : turns.subList(Math.max(0, turns.size() - 10), turns.size())) {
                     memory.add(dev.langchain4j.data.message.UserMessage.from(turn.question()));
                     memory.add(dev.langchain4j.data.message.AiMessage.from(turn.response().answer()));

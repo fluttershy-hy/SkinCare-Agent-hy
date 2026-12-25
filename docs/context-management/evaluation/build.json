@@ -1,0 +1,10 @@
+{
+  "command": "/workspace/.tools/bin/mvn -q -DskipTests package",
+  "exitCode": 0,
+  "jar": "target/skincare-copilot-0.1.0-SNAPSHOT.jar",
+  "sizeBytes": 220461918,
+  "jarSha256": "94fb51c82265e50dee889a87c0c8b6c438abf8bef36c0961cb6ef900a3624cc5",
+  "newClassesAndMysqlDDLPresent": true,
+  "gitDiffCheck": "PASS",
+  "applicationStartedAgainstRealServices": false
+}

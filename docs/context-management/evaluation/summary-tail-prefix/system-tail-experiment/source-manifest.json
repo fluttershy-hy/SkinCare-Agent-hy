@@ -1,0 +1,9 @@
+{
+  "src/main/java/com/skincarecopilot/context/SummaryInstructions.java": "420a27a9751e0167927516a4c073917d0273ecc66502807845045454d44a7f6f",
+  "src/main/java/com/skincarecopilot/context/ContextGuard.java": "7c326a578f0a362bdd71e9a59f043d87ae847531c5ced24b2638527a28f5e0f4",
+  "src/main/java/com/skincarecopilot/chat/MainRequestPrefixCache.java": "206b4a4651c618fe21b4313941681f710fd0c135eb58e7d3a0f7cddd7646957a",
+  "src/main/java/com/skincarecopilot/chat/ConversationContextService.java": "f4b9307c51c5adc77e59ea9f2d6356b6a15bd8e9a8f86a947d941641993da995",
+  "src/main/java/com/skincarecopilot/chat/ChatService.java": "34ee61dbcbb7162bda4100e09c8e7d923e7aa9e2bdc3cc8266fd4e6b185903a6",
+  "src/main/java/com/skincarecopilot/chat/ChatWorkflow.java": "2a0a1a2e1183c4aa76e67994a048798b96aef7561796b9211ee4d2cea8aa1539",
+  "scripts/cache-evaluation-gateway.py": "5b7a62a63c257669eb6a514be6ffaff84e34f3b8434e72fd9704acc5aaec8d00"
+}

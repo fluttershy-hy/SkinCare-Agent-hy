@@ -1,0 +1,50 @@
+{
+  "model" : "deepseek-flash",
+  "measurement" : "REAL_PROVIDER_USAGE; small-window sandbox; synthetic skincare records; no historical capability probe rerun",
+  "limits" : {
+    "physicalCalls" : 40,
+    "inputTokens" : 100000,
+    "outputTokens" : 12000,
+    "minutes" : 10
+  },
+  "physicalCalls" : 2,
+  "inputTokens" : 0,
+  "outputTokens" : 0,
+  "trajectories" : [ {
+    "protected" : "null",
+    "completedSteps" : 0,
+    "contextEpoch" : 0,
+    "pending" : "null",
+    "plannedSteps" : 8,
+    "kind" : "tool",
+    "errorType" : "UnresolvedModelServerException",
+    "status" : "FAILED"
+  }, {
+    "protected" : "null",
+    "completedSteps" : 0,
+    "contextEpoch" : 0,
+    "pending" : "null",
+    "plannedSteps" : 6,
+    "kind" : "natural",
+    "errorType" : "UnresolvedModelServerException",
+    "status" : "FAILED"
+  } ],
+  "calls" : [ {
+    "call" : 1,
+    "summary" : false,
+    "estimatedInputBytes" : 6410,
+    "requestFingerprint" : "f26dfed5136925c0d7ae4edc4cf9bda0318b0d15cef542e809272b62b39416ff",
+    "status" : "FAILED",
+    "errorType" : "UnresolvedModelServerException",
+    "latencyMs" : 235
+  }, {
+    "call" : 2,
+    "summary" : false,
+    "estimatedInputBytes" : 5837,
+    "requestFingerprint" : "818d75c0924e27de9cd56f3bff1b1a4aa4a5642b569efbcd0376ce80edab8a3c",
+    "status" : "FAILED",
+    "errorType" : "UnresolvedModelServerException",
+    "latencyMs" : 8
+  } ],
+  "explicitProvider" : "SKIPPED: configured provider has no explicit content-block transport"
+}

@@ -3,3 +3,8 @@ target/
 *.iml
 .env
 data/
+
+# Generated Python caches and ephemeral evaluation listener ports
+__pycache__/
+*.pyc
+/docs/context-management/evaluation/**/port

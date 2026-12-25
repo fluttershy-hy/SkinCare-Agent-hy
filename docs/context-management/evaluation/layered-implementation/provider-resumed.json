@@ -1,0 +1,59 @@
+{
+  "model" : "deepseek-flash",
+  "measurement" : "REAL_PROVIDER_USAGE; small-window sandbox; synthetic skincare records; no historical capability probe rerun",
+  "limits" : {
+    "outputTokens" : 12000,
+    "inputTokens" : 100000,
+    "physicalCalls" : 40,
+    "minutes" : 10
+  },
+  "physicalCalls" : 2,
+  "reconstruction" : "LOCAL_REBUILD_FROM_PRIOR_REQUEST_FINGERPRINTS; earlier calls are not new provider evidence",
+  "inputTokens" : 4237,
+  "outputTokens" : 386,
+  "trajectories" : [ {
+    "pending" : "null",
+    "contextEpoch" : 2,
+    "completedSteps" : 6,
+    "protected" : "null",
+    "status" : "PASS",
+    "errorType" : "",
+    "kind" : "natural",
+    "plannedSteps" : 6
+  } ],
+  "calls" : [ {
+    "call" : 1,
+    "summary" : true,
+    "estimatedInputBytes" : 14426,
+    "requestFingerprint" : "2488ddb3017d25cf4302879e2994e86c11382d9a65ffb308564ab5dee8c98a49",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 14426,
+      "actualInputTokens" : 3503,
+      "outputTokens" : 375,
+      "cacheReadTokens" : 3328,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 4.118184413359977
+    },
+    "summaryResponse" : "{\"sections\":{\"goals\":[{\"sourceId\":\"USER:7f7a1ec9cce65c30cabd1a19565614d1c5c723bd5e5998e778dd148df4d6b2fd:1\",\"text\":\"继续核对第5步，沿用最新有效预算，不把UNKNOWN当通过。\"}],\"constraints\":[{\"sourceId\":\"USER:b76da4d482dc2bf4de4a093da67061c2eb65cdc99bbc7539ceccb53a3b432683:1\",\"text\":\"预算变更：撤回150元，最新预算180元。\"},{\"sourceId\":\"USER:7f7a1ec9cce65c30cabd1a19565614d1c5c723bd5e5998e778dd148df4d6b2fd:1\",\"text\":\"不把UNKNOWN当通过。\"}],\"candidates\":[],\"corrections\":[],\"conclusions\":[],\"changes\":[],\"unknowns\":[],\"position\":[{\"sourceId\":\"USER:7f7a1ec9cce65c30cabd1a19565614d1c5c723bd5e5998e778dd148df4d6b2fd:1\",\"text\":\"继续核对第5步，沿用最新有效预算，不把UNKNOWN当通过。\"}],\"nextActions\":[{\"sourceId\":\"USER:7f7a1ec9cce65c30cabd1a19565614d1c5c723bd5e5998e778dd148df4d6b2fd:1\",\"text\":\"继续核对第5步，沿用最新有效预算，不把UNKNOWN当通过。\"}]}}",
+    "status" : "SUCCESS",
+    "latencyMs" : 2017
+  }, {
+    "call" : 2,
+    "summary" : false,
+    "estimatedInputBytes" : 3766,
+    "requestFingerprint" : "28f637eda6cfcd8108db27b27ecc6d9d2528dab5e42e34a47348fab52646b62f",
+    "usage" : {
+      "countMethod" : "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+      "estimatedInput" : 3766,
+      "actualInputTokens" : 734,
+      "outputTokens" : 11,
+      "cacheReadTokens" : 0,
+      "cacheWriteTokens" : null,
+      "estimateToActualRatio" : 5.130790190735695
+    },
+    "status" : "SUCCESS",
+    "latencyMs" : 614
+  } ],
+  "explicitProvider" : "SKIPPED: configured provider has no explicit content-block transport"
+}

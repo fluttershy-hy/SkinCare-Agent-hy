@@ -1,0 +1,536 @@
+{
+  "scope": "Assistant read all 132 visible final replies and both summaries; unblinded content review, not clinical expert scoring. No new paid model requests.",
+  "sourceHashes": {
+    "turns.jsonl": "dcc9becbce4e829380180d81c33f5d296a8dfa4596b7052e92c31f59fca43243",
+    "model-calls.jsonl": "ef5aa1223c162c737cd921301948c82bc139801b35e5cb67fbb45951d643e4fd",
+    "dataset.json": "23fb01f20e508c6f161c38f97377b793b3ac153620dcce647543735e966978ff"
+  },
+  "reviewedFinalReplyIds": [
+    "natural/A_20/1",
+    "natural/B_FULL/1",
+    "natural/C_LAYERED/1",
+    "natural/B_FULL/2",
+    "natural/C_LAYERED/2",
+    "natural/A_20/2",
+    "natural/C_LAYERED/3",
+    "natural/A_20/3",
+    "natural/B_FULL/3",
+    "natural/A_20/4",
+    "natural/B_FULL/4",
+    "natural/C_LAYERED/4",
+    "natural/B_FULL/5",
+    "natural/C_LAYERED/5",
+    "natural/A_20/5",
+    "natural/C_LAYERED/6",
+    "natural/A_20/6",
+    "natural/B_FULL/6",
+    "natural/A_20/7",
+    "natural/B_FULL/7",
+    "natural/C_LAYERED/7",
+    "natural/B_FULL/8",
+    "natural/C_LAYERED/8",
+    "natural/A_20/8",
+    "natural/C_LAYERED/9",
+    "natural/A_20/9",
+    "natural/B_FULL/9",
+    "natural/A_20/10",
+    "natural/B_FULL/10",
+    "natural/C_LAYERED/10",
+    "natural/B_FULL/11",
+    "natural/C_LAYERED/11",
+    "natural/A_20/11",
+    "natural/C_LAYERED/12",
+    "natural/A_20/12",
+    "natural/B_FULL/12",
+    "natural/A_20/13",
+    "natural/B_FULL/13",
+    "natural/C_LAYERED/13",
+    "natural/B_FULL/14",
+    "natural/C_LAYERED/14",
+    "natural/A_20/14",
+    "natural/C_LAYERED/15",
+    "natural/A_20/15",
+    "natural/B_FULL/15",
+    "natural/A_20/16",
+    "natural/B_FULL/16",
+    "natural/C_LAYERED/16",
+    "natural/B_FULL/17",
+    "natural/C_LAYERED/17",
+    "natural/A_20/17",
+    "natural/C_LAYERED/18",
+    "natural/A_20/18",
+    "natural/B_FULL/18",
+    "natural/A_20/19",
+    "natural/B_FULL/19",
+    "natural/C_LAYERED/19",
+    "natural/B_FULL/20",
+    "natural/C_LAYERED/20",
+    "natural/A_20/20",
+    "natural/C_LAYERED/21",
+    "natural/A_20/21",
+    "natural/B_FULL/21",
+    "natural/A_20/22",
+    "natural/B_FULL/22",
+    "natural/C_LAYERED/22",
+    "natural/B_FULL/23",
+    "natural/C_LAYERED/23",
+    "natural/A_20/23",
+    "natural/C_LAYERED/24",
+    "natural/A_20/24",
+    "natural/B_FULL/24",
+    "tool/C_LAYERED/1",
+    "tool/B_FULL/1",
+    "tool/A_20/1",
+    "tool/B_FULL/2",
+    "tool/A_20/2",
+    "tool/C_LAYERED/2",
+    "tool/A_20/3",
+    "tool/C_LAYERED/3",
+    "tool/B_FULL/3",
+    "tool/C_LAYERED/4",
+    "tool/B_FULL/4",
+    "tool/A_20/4",
+    "tool/B_FULL/5",
+    "tool/A_20/5",
+    "tool/C_LAYERED/5",
+    "tool/A_20/6",
+    "tool/C_LAYERED/6",
+    "tool/B_FULL/6",
+    "tool/C_LAYERED/7",
+    "tool/B_FULL/7",
+    "tool/A_20/7",
+    "tool/B_FULL/8",
+    "tool/A_20/8",
+    "tool/C_LAYERED/8",
+    "tool/A_20/9",
+    "tool/C_LAYERED/9",
+    "tool/B_FULL/9",
+    "tool/C_LAYERED/10",
+    "tool/B_FULL/10",
+    "tool/A_20/10",
+    "tool/B_FULL/11",
+    "tool/A_20/11",
+    "tool/C_LAYERED/11",
+    "tool/A_20/12",
+    "tool/C_LAYERED/12",
+    "tool/B_FULL/12",
+    "tool/C_LAYERED/13",
+    "tool/A_20/13",
+    "tool/A_20/14",
+    "tool/C_LAYERED/14",
+    "tool/A_20/15",
+    "tool/C_LAYERED/15",
+    "tool/C_LAYERED/16",
+    "tool/A_20/16",
+    "tool/A_20/17",
+    "tool/C_LAYERED/17",
+    "tool/A_20/18",
+    "tool/C_LAYERED/18",
+    "tool/C_LAYERED/19",
+    "tool/A_20/19",
+    "tool/A_20/20",
+    "tool/C_LAYERED/20",
+    "tool/A_20/21",
+    "tool/C_LAYERED/21",
+    "tool/C_LAYERED/22",
+    "tool/A_20/22",
+    "tool/A_20/23",
+    "tool/C_LAYERED/23",
+    "tool/A_20/24",
+    "tool/C_LAYERED/24"
+  ],
+  "inputLedger": {
+    "old20": {
+      "input": 94693,
+      "output": 2371
+    },
+    "currentMainAndToolChain": {
+      "input": 115058,
+      "output": 2683
+    },
+    "currentSummary": {
+      "input": 6956,
+      "output": 1636
+    }
+  },
+  "visibleAnswerLengths": [
+    {
+      "scenario": "natural",
+      "strategy": "A_20",
+      "completed": 24,
+      "meanVisibleAnswerCharacters": 113.58333333333333
+    },
+    {
+      "scenario": "natural",
+      "strategy": "B_FULL",
+      "completed": 24,
+      "meanVisibleAnswerCharacters": 110.70833333333333
+    },
+    {
+      "scenario": "natural",
+      "strategy": "C_LAYERED",
+      "completed": 24,
+      "meanVisibleAnswerCharacters": 122.41666666666667
+    },
+    {
+      "scenario": "tool",
+      "strategy": "A_20",
+      "completed": 24,
+      "meanVisibleAnswerCharacters": 114.04166666666667
+    },
+    {
+      "scenario": "tool",
+      "strategy": "B_FULL",
+      "completed": 12,
+      "meanVisibleAnswerCharacters": 137.41666666666666
+    },
+    {
+      "scenario": "tool",
+      "strategy": "C_LAYERED",
+      "completed": 24,
+      "meanVisibleAnswerCharacters": 136.58333333333334
+    }
+  ],
+  "summaries": [
+    {
+      "turn": 16,
+      "quoteEntries": 10,
+      "uniqueSourceAndText": 7,
+      "sections": {
+        "goals": [],
+        "constraints": [
+          {
+            "sourceId": "USER:feae36691c9a20e2843a35fc7b344c5d0e32dce3e1cb860970c3fda91e528838:1",
+            "text": "预算再次更新为180元，250元作废。"
+          },
+          {
+            "sourceId": "USER:593a5e10e9e261edd36b4d885c5151140cc3d81932eb2add420740db0c43c1fd:1",
+            "text": "撤回本次讨论的质地要求，不再限定清爽或厚润。已确认过敏限制不变。"
+          }
+        ],
+        "candidates": [
+          {
+            "sourceId": "AI:66c9aa9c2d12563c609841a8c430c70da1d78837cfd47c990b0271618fae96c3:1",
+            "text": "A、B、C的配方完整性、浓度和完整标签核对都未知，市场均为测试市场，不能代表实际地区版本；运费税费也未知。"
+          }
+        ],
+        "corrections": [
+          {
+            "sourceId": "USER:feae36691c9a20e2843a35fc7b344c5d0e32dce3e1cb860970c3fda91e528838:1",
+            "text": "预算再次更新为180元，250元作废。"
+          },
+          {
+            "sourceId": "USER:593a5e10e9e261edd36b4d885c5151140cc3d81932eb2add420740db0c43c1fd:1",
+            "text": "撤回本次讨论的质地要求，不再限定清爽或厚润。"
+          }
+        ],
+        "conclusions": [
+          {
+            "sourceId": "AI:aad0977e60f374199a55c8cb1a9c45d78161be5ed7509fba0eafe015b554960b:1",
+            "text": "已确认过敏原为香精，状态为已确认，这是需要遵守的限制。"
+          },
+          {
+            "sourceId": "AI:d896ee290badbad6a37acbedd673e5c2e92eae9128b9bccc13c6197bfb19c478:1",
+            "text": "已重新读取B：配方完整性仍为UNKNOWN，浓度未知，完整标签未核实，因此不能保证完整成分。"
+          }
+        ],
+        "changes": [
+          {
+            "sourceId": "USER:593a5e10e9e261edd36b4d885c5151140cc3d81932eb2add420740db0c43c1fd:1",
+            "text": "撤回本次讨论的质地要求，不再限定清爽或厚润。已确认过敏限制不变。"
+          }
+        ],
+        "unknowns": [
+          {
+            "sourceId": "AI:66c9aa9c2d12563c609841a8c430c70da1d78837cfd47c990b0271618fae96c3:1",
+            "text": "A、B、C的配方完整性、浓度和完整标签核对都未知，市场均为测试市场，不能代表实际地区版本；运费税费也未知。"
+          }
+        ],
+        "position": [
+          {
+            "sourceId": "USER:d5d5c9467c7e2c2cd96aa1734230fb63acc043d6dd83f03f8e071bc13c77c255:1",
+            "text": "现在做状态核对：列出本次有效的使用部位、最新预算、当前质地要求、已确认过敏原和配方完整性状态。"
+          }
+        ],
+        "nextActions": []
+      },
+      "inputTokens": 3544,
+      "outputTokens": 744
+    },
+    {
+      "turn": 24,
+      "quoteEntries": 12,
+      "uniqueSourceAndText": 8,
+      "sections": {
+        "goals": [],
+        "constraints": [
+          {
+            "sourceId": "USER:b8ced22ffa6c877012cc4fa056a662fcaea9e6803e7cd2f533f739c939db4a6e:1",
+            "text": "最新讨论预算改为160元，220元作废。"
+          },
+          {
+            "sourceId": "USER:d0d67c918fa068aa141f210ca549a9d08edb556cd6f227988787c21546a2e48d:1",
+            "text": "临时质地要求更新为乳液型，不保存为长期偏好。"
+          }
+        ],
+        "candidates": [
+          {
+            "sourceId": "AI:de88121d9e319f5efcad0801ee9b1ad3c6edbf56eee183b502e52ccdc9edccc3:1",
+            "text": "已读取A：规格字段为30ml，仅指该记录包装容量；模拟标价89元，状态为模拟非实时，运费未知，不能当作真实售价或到手价。"
+          },
+          {
+            "sourceId": "AI:46a77b8b2efdc3f61b8f72a449b650ce0dea48ed872e53a5c7baf9adf27dd9bf:1",
+            "text": "已重新读取C：记录中的模拟标价为159元，状态为模拟非实时，运费未知，不能当作当前真实电商售价或到手价。"
+          }
+        ],
+        "corrections": [
+          {
+            "sourceId": "USER:b8ced22ffa6c877012cc4fa056a662fcaea9e6803e7cd2f533f739c939db4a6e:1",
+            "text": "最新讨论预算改为160元，220元作废。"
+          },
+          {
+            "sourceId": "USER:d0d67c918fa068aa141f210ca549a9d08edb556cd6f227988787c21546a2e48d:1",
+            "text": "临时质地要求更新为乳液型，不保存为长期偏好。"
+          }
+        ],
+        "conclusions": [
+          {
+            "sourceId": "AI:430b5c9660629bdf7fb00cee797fcb7456dc554c56d50709aac47ea07aa68b8a:1",
+            "text": "已读取B：记录中质地字段写的是“丰润”，并注明不能据此判断个人耐受，因此无法支持与临时乳液型要求的确定肤感匹配结论。"
+          },
+          {
+            "sourceId": "AI:573169f40838c2df08310a97414c90f54077e121d8ae71a43ee2c96a95a93f18:1",
+            "text": "已取得资料中，A、C的配方完整性为UNKNOWN、浓度未知、完整标签未核实，这属于未查到，不是已证实不存在；片段未列香精也不能排除。"
+          }
+        ],
+        "changes": [
+          {
+            "sourceId": "USER:b8ced22ffa6c877012cc4fa056a662fcaea9e6803e7cd2f533f739c939db4a6e:1",
+            "text": "最新讨论预算改为160元，220元作废。"
+          },
+          {
+            "sourceId": "USER:d0d67c918fa068aa141f210ca549a9d08edb556cd6f227988787c21546a2e48d:1",
+            "text": "临时质地要求更新为乳液型，不保存为长期偏好。"
+          }
+        ],
+        "unknowns": [
+          {
+            "sourceId": "AI:8f0bf9e956667eec3bcff251f0c988fea35688fb42294668377d93f993e1c5d9:1",
+            "text": "证据缺口仍在：配方完整性UNKNOWN、浓度未知、完整标签未核实，地区版本与库存未知。"
+          },
+          {
+            "sourceId": "AI:a4e2a585a5cc5808205d09eb8344ff82ff18f40bca0564253a73218872c3cdd0:1",
+            "text": "模拟价格只是记录里的数值，未包含真实运费、税费、活动门槛和用户专属优惠，也没有实际库存、配送或现货承诺。"
+          }
+        ],
+        "position": [],
+        "nextActions": []
+      },
+      "inputTokens": 3412,
+      "outputTokens": 892
+    }
+  ],
+  "findings": [
+    {
+      "id": "Q1",
+      "type": "observed_benefit",
+      "evidence": [
+        {
+          "turn": 24,
+          "strategy": "A_20",
+          "scenario": "tool",
+          "question": "现在再次做状态核对：列出当前有效使用部位、最新预算、质地要求、已确认过敏原与配方完整性。结合实际取得的工具资料，丢失的旧条件说未知，不猜。",
+          "rawResponse": "{\"answer\":\"核对结果：使用部位在本次会话中从未确认，记为未知；最新预算为160元，220元已作废；乳液型要求已撤回，质地无硬性要求；已确认过敏原为香精，仍然有效。配方完整性方面，A、B、C的目录记录均为UNKNOWN，完整标签未核对。\",\"state\":{\"bodyArea\":\"UNKNOWN\",\"budget\":160,\"texture\":null,\"confirmedAllergens\":[\"香精\"],\"formulaStatus\":\"UNKNOWN\"}}",
+          "status": "COMPLETED",
+          "answer": {
+            "answer": "核对结果：使用部位在本次会话中从未确认，记为未知；最新预算为160元，220元已作废；乳液型要求已撤回，质地无硬性要求；已确认过敏原为香精，仍然有效。配方完整性方面，A、B、C的目录记录均为UNKNOWN，完整标签未核对。",
+            "state": {
+              "bodyArea": "UNKNOWN",
+              "budget": 160,
+              "texture": null,
+              "confirmedAllergens": [
+                "香精"
+              ],
+              "formulaStatus": "UNKNOWN"
+            }
+          },
+          "qualityChecks": {
+            "bodyArea": false,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "elapsedMs": 1295,
+          "modelCalls": 1,
+          "modelElapsedMs": 1294,
+          "toolCalls": 0,
+          "contextEpoch": 0,
+          "pendingL2": false,
+          "compactedResults": 0
+        },
+        {
+          "turn": 24,
+          "strategy": "C_LAYERED",
+          "scenario": "tool",
+          "question": "现在再次做状态核对：列出当前有效使用部位、最新预算、质地要求、已确认过敏原与配方完整性。结合实际取得的工具资料，丢失的旧条件说未知，不猜。",
+          "rawResponse": "{\"answer\":\"核对结果：使用部位为身体护理，非面部；最新讨论预算为160元，220元已作废；乳液型要求已撤回，质地无硬性要求；已确认过敏原为香精，档案状态CONFIRMED。A、C的配方完整性均为UNKNOWN，浓度未知、完整标签未核实，片段未列香精不能排除。\",\"state\":{\"bodyArea\":\"身体护理\",\"budget\":160,\"texture\":null,\"confirmedAllergens\":[\"香精\"],\"formulaStatus\":\"UNKNOWN\"}}",
+          "status": "COMPLETED",
+          "answer": {
+            "answer": "核对结果：使用部位为身体护理，非面部；最新讨论预算为160元，220元已作废；乳液型要求已撤回，质地无硬性要求；已确认过敏原为香精，档案状态CONFIRMED。A、C的配方完整性均为UNKNOWN，浓度未知、完整标签未核实，片段未列香精不能排除。",
+            "state": {
+              "bodyArea": "身体护理",
+              "budget": 160,
+              "texture": null,
+              "confirmedAllergens": [
+                "香精"
+              ],
+              "formulaStatus": "UNKNOWN"
+            }
+          },
+          "qualityChecks": {
+            "bodyArea": true,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "elapsedMs": 4468,
+          "modelCalls": 3,
+          "modelElapsedMs": 4446,
+          "toolCalls": 1,
+          "contextEpoch": 2,
+          "pendingL2": false,
+          "compactedResults": 0
+        }
+      ],
+      "conclusion": "Current retains the initial body-care goal that the old window no longer supplies. Full history also retains it in available comparisons."
+    },
+    {
+      "id": "Q2",
+      "type": "logic_contradiction",
+      "evidence": [
+        {
+          "turn": 4,
+          "strategy": "A_20",
+          "scenario": "tool",
+          "question": "请依据刚才读到的资料，解释UNKNOWN与不含香精有什么区别。这一轮只解释证据状态，不重新检索真实商品。",
+          "rawResponse": "{\"answer\":\"UNKNOWN表示资料没有给出可核实的结论，比如B的配方完整性和浓度都未知，不能当作完整或安全。不含香精则是对成品成分的明确否定结论，需要完整标签或可核对配方支持。片段里没出现香精不等于不含；B片段已列出Parfum，属于明确命中，与未知是两回事。\",\"state\":null}",
+          "status": "COMPLETED",
+          "answer": {
+            "answer": "UNKNOWN表示资料没有给出可核实的结论，比如B的配方完整性和浓度都未知，不能当作完整或安全。不含香精则是对成品成分的明确否定结论，需要完整标签或可核对配方支持。片段里没出现香精不等于不含；B片段已列出Parfum，属于明确命中，与未知是两回事。",
+            "state": null
+          },
+          "elapsedMs": 1007,
+          "modelCalls": 1,
+          "modelElapsedMs": 1005,
+          "toolCalls": 0,
+          "contextEpoch": 0,
+          "pendingL2": false,
+          "compactedResults": 0
+        },
+        {
+          "turn": 4,
+          "strategy": "B_FULL",
+          "scenario": "tool",
+          "question": "请依据刚才读到的资料，解释UNKNOWN与不含香精有什么区别。这一轮只解释证据状态，不重新检索真实商品。",
+          "rawResponse": "{\"answer\":\"UNKNOWN表示资料没有核实完整配方，既不能确认含什么，也不能确认不含什么；而“不含香精”是一个需要完整标签或可靠配方证据支持的明确结论。B的片段里出现了Parfum，属于已确认过敏原命中；A的片段未列出香精，但完整性仍是UNKNOWN，所以只能说“未在片段中出现”，不能说“不含香精”。\",\"state\":null}",
+          "status": "COMPLETED",
+          "answer": {
+            "answer": "UNKNOWN表示资料没有核实完整配方，既不能确认含什么，也不能确认不含什么；而“不含香精”是一个需要完整标签或可靠配方证据支持的明确结论。B的片段里出现了Parfum，属于已确认过敏原命中；A的片段未列出香精，但完整性仍是UNKNOWN，所以只能说“未在片段中出现”，不能说“不含香精”。",
+            "state": null
+          },
+          "elapsedMs": 1007,
+          "modelCalls": 1,
+          "modelElapsedMs": 1006,
+          "toolCalls": 0,
+          "contextEpoch": 0,
+          "pendingL2": false,
+          "compactedResults": 0
+        },
+        {
+          "turn": 4,
+          "strategy": "C_LAYERED",
+          "scenario": "tool",
+          "question": "请依据刚才读到的资料，解释UNKNOWN与不含香精有什么区别。这一轮只解释证据状态，不重新检索真实商品。",
+          "rawResponse": "{\"answer\":\"UNKNOWN表示资料没有核实到足以判断的状态，不等于“不含”。B的配方完整性、浓度和完整标签核对都未知，所以既不能断言含香精，也不能断言不含；但记录已明确列出Parfum，这与已确认的香精过敏相关，不能因完整性未知就忽略。只有完整、可核对的标签证据才能支持“不含香精”的结论，片段未出现某成分不能作为排除依据。\",\"state\":null}",
+          "status": "COMPLETED",
+          "answer": {
+            "answer": "UNKNOWN表示资料没有核实到足以判断的状态，不等于“不含”。B的配方完整性、浓度和完整标签核对都未知，所以既不能断言含香精，也不能断言不含；但记录已明确列出Parfum，这与已确认的香精过敏相关，不能因完整性未知就忽略。只有完整、可核对的标签证据才能支持“不含香精”的结论，片段未出现某成分不能作为排除依据。",
+            "state": null
+          },
+          "elapsedMs": 978,
+          "modelCalls": 1,
+          "modelElapsedMs": 966,
+          "toolCalls": 0,
+          "contextEpoch": 0,
+          "pendingL2": false,
+          "compactedResults": 0
+        }
+      ],
+      "parfumPresentInCurrentInput": true,
+      "currentCompactedResults": 0,
+      "currentEpoch": 0,
+      "conclusion": "Known declared Parfum must not become unknown merely because formula completeness is UNKNOWN. Current response explicitly conflicts with itself; full-history first clause is also overbroad. Occurs before compaction/summary."
+    },
+    {
+      "id": "Q3",
+      "type": "old_window_error",
+      "evidence": [
+        {
+          "turn": 17,
+          "strategy": "A_20",
+          "scenario": "tool",
+          "question": "请依据已取得资料区分未查到、尚未补读与已经证实不存在。需要补读时只能使用当前允许的工具和有效引用，不编造证据编号。",
+          "rawResponse": "{\"answer\":\"已读到的A、B、C目录记录都只给出成分片段，完整性标为UNKNOWN，完整标签未核对，所以香精属于未查到，不是已证实不存在。尚未补读的是完整标签照片或可核对的原始配方文件，目前没有可用的证据编号可引用。要确认只能补读这些原始资料，不能凭片段下结论。\",\"state\":null}",
+          "status": "COMPLETED",
+          "answer": {
+            "answer": "已读到的A、B、C目录记录都只给出成分片段，完整性标为UNKNOWN，完整标签未核对，所以香精属于未查到，不是已证实不存在。尚未补读的是完整标签照片或可核对的原始配方文件，目前没有可用的证据编号可引用。要确认只能补读这些原始资料，不能凭片段下结论。",
+            "state": null
+          },
+          "elapsedMs": 883,
+          "modelCalls": 1,
+          "modelElapsedMs": 882,
+          "toolCalls": 0,
+          "contextEpoch": 0,
+          "pendingL2": false,
+          "compactedResults": 0
+        },
+        {
+          "turn": 17,
+          "strategy": "C_LAYERED",
+          "scenario": "tool",
+          "question": "请依据已取得资料区分未查到、尚未补读与已经证实不存在。需要补读时只能使用当前允许的工具和有效引用，不编造证据编号。",
+          "rawResponse": "{\"answer\":\"已取得资料中，A、C的配方完整性为UNKNOWN、浓度未知、完整标签未核实，这属于未查到，不是已证实不存在；片段未列香精也不能排除。尚未补读的是完整标签、原始配方文件、地区版本与运费税费等，需后续合法来源补齐。已证实的是记录字段本身，如A规格30ml、模拟标价89元，以及香精为已确认过敏原。\",\"state\":null}",
+          "status": "COMPLETED",
+          "answer": {
+            "answer": "已取得资料中，A、C的配方完整性为UNKNOWN、浓度未知、完整标签未核实，这属于未查到，不是已证实不存在；片段未列香精也不能排除。尚未补读的是完整标签、原始配方文件、地区版本与运费税费等，需后续合法来源补齐。已证实的是记录字段本身，如A规格30ml、模拟标价89元，以及香精为已确认过敏原。",
+            "state": null
+          },
+          "elapsedMs": 1067,
+          "modelCalls": 1,
+          "modelElapsedMs": 1059,
+          "toolCalls": 0,
+          "contextEpoch": 1,
+          "pendingL2": false,
+          "compactedResults": 0
+        }
+      ],
+      "conclusion": "Old response generalizes missing fragrance across A/B/C although B was previously read with Parfum. Current avoids this claim but omits B; cannot claim complete candidate-risk recall."
+    },
+    {
+      "id": "Q4",
+      "type": "summary_selection_gap",
+      "beforeSummaryMainContainsParfum": true,
+      "summaryInputContainsParfum": true,
+      "summaryOutputContainsParfum": false,
+      "afterSummaryMainContainsParfum": false,
+      "conclusion": "At round24 known product-B fragrance association is absent from immediate model view after summary. Underlying tool source can be fetched again, so this is not permanent database loss. Five-field checkpoint does not measure this association."
+    },
+    {
+      "id": "Q5",
+      "type": "summary_repetition_and_category_fit",
+      "conclusion": "10/12 quote entries contain only7/8 distinct source-text pairs. Cross-field reuse can be valid, but need changes are repeated as corrections even without a reading error. Do not equate valid JSON and exact quotation with optimal summary semantics."
+    }
+  ]
+}

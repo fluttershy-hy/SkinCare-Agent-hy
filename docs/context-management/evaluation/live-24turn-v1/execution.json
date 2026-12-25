@@ -1,0 +1,173 @@
+{
+  "inputTokensObserved" : 411428,
+  "outputTokensObserved" : 13836,
+  "elapsedMs" : 174109,
+  "toolCalls" : [ {
+    "turn" : 1,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 1,
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 1,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 2,
+    "strategy" : "B_FULL",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool"
+  }, {
+    "turn" : 2,
+    "strategy" : "A_20",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool"
+  }, {
+    "turn" : 2,
+    "strategy" : "C_LAYERED",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool"
+  }, {
+    "turn" : 3,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 3,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 3,
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 6,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 6,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 6,
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 8,
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 8,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 8,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 10,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 10,
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 10,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 12,
+    "strategy" : "A_20",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool"
+  }, {
+    "turn" : 13,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 13,
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 13,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 16,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 16,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 18,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 18,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 21,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 21,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 23,
+    "strategy" : "A_20",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool"
+  }, {
+    "turn" : 23,
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 23,
+    "strategy" : "C_LAYERED",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool"
+  }, {
+    "turn" : 23,
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool"
+  }, {
+    "turn" : 24,
+    "strategy" : "C_LAYERED",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool"
+  } ],
+  "attemptedBusinessTurns" : 133,
+  "physicalAttempts" : 166
+}

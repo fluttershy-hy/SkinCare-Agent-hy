@@ -1,3 +1,4 @@
+import {initPreferences} from './preferences.js';
 import {post, request} from './api.js';
 import {initAuth} from './auth.js';
 import {startThinking, stopThinking} from './animation.js';
@@ -219,7 +220,7 @@ logout.addEventListener('click', async () => { try { await post('/api/auth/logou
 initAuth(async userId => {
   sessionId = sessionStorage.getItem('skincare-user') === userId && sessionStorage.getItem('skincare-session') || newSessionId();
   byId('user-id').value = userId; sessionStorage.setItem('skincare-user', userId); sessionStorage.setItem('skincare-session', sessionId);
-  updateSession(); initProfile(); initTools(); await Promise.all([loadHistory(), loadSessions()]);
+  updateSession(); initProfile(); initPreferences(); initTools(); await Promise.all([loadHistory(), loadSessions()]);
 }).catch(error => { message('登录不可用', error.message, false, true); });
 byId('new').addEventListener('click', () => { reset(); byId('prompt').focus(); });
 byId('composer').addEventListener('submit', event => { event.preventDefault(); send(value('prompt')); });

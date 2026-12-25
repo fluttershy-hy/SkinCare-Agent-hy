@@ -1,0 +1,16 @@
+[
+  {
+    "name": "com.skincarecopilot.context.SummaryModelPolicyTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.skincarecopilot.chat.ConversationContextIntegrationTest",
+    "tests": "12",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

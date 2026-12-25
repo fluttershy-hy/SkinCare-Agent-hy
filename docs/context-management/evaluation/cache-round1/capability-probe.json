@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-12-23T05:25:56.157027+00:00",
+  "requests": [
+    {
+      "probe": 1,
+      "status": 200,
+      "elapsed_ms": 969,
+      "usage": {
+        "prompt_tokens": 2156,
+        "completion_tokens": 4,
+        "total_tokens": 2160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2156
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "probe": 2,
+      "status": 200,
+      "elapsed_ms": 669,
+      "usage": {
+        "prompt_tokens": 2156,
+        "completion_tokens": 4,
+        "total_tokens": 2160,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 236
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "probe": 3,
+      "status": 200,
+      "elapsed_ms": 825,
+      "usage": {
+        "prompt_tokens": 2156,
+        "completion_tokens": 4,
+        "total_tokens": 2160,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 236
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "probe": 4,
+      "status": 200,
+      "elapsed_ms": 805,
+      "usage": {
+        "prompt_tokens": 2156,
+        "completion_tokens": 4,
+        "total_tokens": 2160,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 236
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop"
+    }
+  ]
+}

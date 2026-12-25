@@ -1,0 +1,15 @@
+{
+  "scope": "documentation integrity only; not Maven tests or implementation verification",
+  "new_model_calls": 0,
+  "new_maven_runs": 0,
+  "planned_cases": 30,
+  "reused_evidence_records": 11,
+  "all_referenced_evidence_files_exist": true,
+  "hashes": {
+    "docs/context-management/layered-test-plan.md": "f5f6b91a67ccba4269391584bfa1f23ec1b4c4e74c1d691885c030634487f378",
+    "docs/context-management/evaluation/layered-plan/planned-cases.json": "8d7d84321dbc877fd58409c8f875ffc24a2550df8dc882983072f29a117d7059",
+    "docs/context-management/evaluation/layered-plan/coverage-matrix.csv": "ab99f3def3052bb27383df9d02cf82dec029f644e17699d34064fdfa84f0a053",
+    "docs/context-management/evaluation/layered-plan/reused-evidence.json": "470c164c2f807db2657a7da49f5e29d8d31cbd5e1f51122e011e971fbced0a43",
+    "docs/context-management/evaluation/layered-plan/existing-test-inventory.json": "ca8528f01a4344e89e7314ebeb2564c538acf5658bd6c2da2cdb62c8c7536334"
+  }
+}

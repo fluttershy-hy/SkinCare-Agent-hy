@@ -47,6 +47,11 @@ public class ChatController {
         return conversations.find(userId, sessionId);
     }
 
+    @ExceptionHandler(com.skincarecopilot.preference.PreferenceConflictException.class)
+    public ResponseEntity<ChatResponse> preferenceChanged(com.skincarecopilot.preference.PreferenceConflictException exception){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ChatResponse(exception.getReason()));
+    }
+
     @ExceptionHandler(ModelNotConfiguredException.class)
     public ResponseEntity<ChatResponse> missingKey(ModelNotConfiguredException exception) {
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)

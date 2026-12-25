@@ -1,0 +1,8 @@
+{
+  "modelToolResultBytes" : 877,
+  "modelRequestsCaptured" : 2,
+  "fullJavaDataRetained" : true,
+  "measurement" : "actual serialized HTTP tool content, UTF8 bytes; synthetic oversized fixture",
+  "notRealProviderCost" : true,
+  "originalToolBytes" : 108072
+}

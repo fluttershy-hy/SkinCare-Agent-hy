@@ -1,0 +1,825 @@
+{
+  "createdAt": "2026-12-24T13:29:18.563688+00:00",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "25ab582bca6640aee243be89a5d9533f0742da053093fbfce17412b12ea49d6a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ProxyNetworkSetup.java",
+      "sha256": "a7e719fa1603a4cd0005cca2948fa3a0fea1d9a3f7a1421a464438ffe8d00b56"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/SkinCareCopilotApplication.java",
+      "sha256": "2c96e90857126e65e36bceaf0bf2f5db34fbac6778bdebcda2d04024a5a6eda9"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/acne/AcnePhotoController.java",
+      "sha256": "d33ea07de29ad521239ccc300d473fd00eb71ff305230699f961143dd0b8162e"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/acne/AcnePhotoService.java",
+      "sha256": "ac8248706ef1eb0487767d50ba2b864ff2c3fc42f893f95b347afbc4d6d1f206"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/auth/AuthController.java",
+      "sha256": "fece72525c845f7f65f7098fecceb6dc79a403a5dbcfce6664d32ef5c377163c"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/auth/Identity.java",
+      "sha256": "4542c948ea2b3811df90f5124b1952a4535a471da082a8e344134535a4033547"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/auth/OwnerGuard.java",
+      "sha256": "479c83c9c377618a7b1a429dfbe83b7ba826f97909235e6064c48b7b4503c007"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/auth/SecurityConfig.java",
+      "sha256": "b9b922dd0b679acacb9afc6305c466cb2344bf73d1ef3d6dc8af5632f4be9d68"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ChatController.java",
+      "sha256": "bcedae8e40eb34f2cd1c0871d92f1f8979d7b29b7699b86655f06af4c306ea27"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ChatMemoryRegistry.java",
+      "sha256": "3fc63a609a9dec22654b46a37392e1d4b6fce3566259da1f1f8d9df988d4ec25"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ChatRequest.java",
+      "sha256": "e1ddf5e0b0f4caf26172f3854bdf35bc2a0584315ade676e5934c6ed4ddffe8d"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ChatResponse.java",
+      "sha256": "c16638112191c636f4189a0338780a4c6a74e57a045bb534370bab0c3e57a369"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ChatRoute.java",
+      "sha256": "09095fcc303fb16833eacf28ff775718db7379a37a0ee854a5ab5eff4bd7991b"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ChatRouter.java",
+      "sha256": "43cb4d3110daaeca0bc9f604e40ba928c111338e3e37b7b1d3b8e7636922eb30"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ChatService.java",
+      "sha256": "2fc33f8b21adc78a5eecf240ec387a1b764ba8d35ea3e162eb7f03976bb2d395"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ChatWorkflow.java",
+      "sha256": "b9aae48208c727bf22f254d62773b8e3f066f8bbf16cb4083c449821e38cbb5c"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ConversationContextService.java",
+      "sha256": "58009a4f5db95573a594676940082df5b1a4ead14c1e7b6743e0a0a4247aa3d1"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ConversationId.java",
+      "sha256": "42722a2df83c88e8e1d7e4a65d8a907a1ea855a48a5f03433d9b5728d3c81693"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ConversationLocks.java",
+      "sha256": "2217ba933c00e3beb281963e59dc761736054f18d297acd60141e5fb446f597b"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ConversationStore.java",
+      "sha256": "fd170304ea70f782f99202dd79b4f805cb1ece8d5f73ce15b49f03c276327319"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/IngredientWorkflow.java",
+      "sha256": "22a5b0d3e66c999a834f3333c765b3bfc8a95510da8be50cb4767c51d4a6bf31"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/MainRequestPrefixCache.java",
+      "sha256": "634ccf8c9231ef2c08c90fb8ce464361b24237ff76c8194e380a44e363700ec4"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ModelChatTurn.java",
+      "sha256": "11480169534e6e30777a2f04bd0f0e845667122d8242636c6373c31f2dce140f"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/ModelNotConfiguredException.java",
+      "sha256": "8ecdc9332ad65c33f962cfe224e4c1290cec28e1830c9490c6fcba0d689beaeb"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/SkinConsultation.java",
+      "sha256": "3a221171e9e2ba9f6bfffc11f62aaf6a2084814ba0f9be27be53c64bb645da4a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/chat/UnsupportedMealRequest.java",
+      "sha256": "46453a33cddedc635d7abef3422b3515ac9f37f1c3836d0575ee608ca14f2648"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/commerce/AgentCollaboration.java",
+      "sha256": "f6636875e744000cf52432fb351d1bcbfe5f8c7d73a051cc16262dfedb16477a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/commerce/CatalogCli.java",
+      "sha256": "eb845d46308b822b1ce66cf7a81cd0f2628924e998417ca50a812db30a5ca49a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/commerce/CatalogImporter.java",
+      "sha256": "1709a038aaf2b7f61fe88378b0a74c184d38020ecef5d91a88a113e372df1e38"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/commerce/CatalogStore.java",
+      "sha256": "134ee0e5b37934bc6a18dd39c4dc659c15e2f98e15f1ce6fe9bf57599c058312"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/commerce/Collaboration.java",
+      "sha256": "b896de9dd6983fb15e27cd0e4e92b5962de33e7e1771cbb16efa92e10c2f163a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/commerce/DemoCommerce.java",
+      "sha256": "84ed3d527857eec2a689426f5b5b69299e2f132207809b76256105291c6fc079"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/commerce/DispatchPolicy.java",
+      "sha256": "98a66ea66b807a3e06a8d06ebc8c3ab7b9fa35fe360857fe68f0740e94c0b679"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/commerce/ExpertHandoff.java",
+      "sha256": "8ebbccc076e5f00eff525e09886e00cc0174fc83eae78ec26020c39dfb92911b"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextAssembler.java",
+      "sha256": "18f7c202fd58ccbbde0edf62576087584e83eaeda37c88925786dcf05cf9cc65"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextBudget.java",
+      "sha256": "627290bd484822ae3867c95c1a03dd4c68d47fcd4d10e51bf693a94a8d57eb63"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextCapabilitiesController.java",
+      "sha256": "e9112841825c308175d3c30baecc5cd58a77bf506cf037b5fa527a55c131ff77"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextEnvelope.java",
+      "sha256": "157bf6cc53fe23177502a760d0f81748270ca6c0625cb6cf923fe9f42b62e68c"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextEscalationRequired.java",
+      "sha256": "dde7610b196a88f7e1189b1cdcbb07ccf8fe4322c9b276cb9dcb446147715e42"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextGuard.java",
+      "sha256": "7c326a578f0a362bdd71e9a59f043d87ae847531c5ced24b2638527a28f5e0f4"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextLimitException.java",
+      "sha256": "0079fb0c3454ef5ebd4000cc85fddd4e60f89c39ef6106311a32ddab1a694bbb"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextOptimizationPolicy.java",
+      "sha256": "d409f5d37e3abdb47b704446fb2a256a5f1be58511456c6f8cb3d0616c6a417d"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextPolicy.java",
+      "sha256": "2f157fe2ef2137f56608d9b7f81b58563865df40b979534c01d70f92e1c74ab6"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextScope.java",
+      "sha256": "da0c51a46067254070aa0bd0b66b7805e0204462191bdd09213eaa2a6ad982c3"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextStateStore.java",
+      "sha256": "96a329ba9501c3ef5f4e1add36471b2dae141624c325fe0e161856aaeadb938d"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextUsageObservation.java",
+      "sha256": "5ceb3032d936807b3fc0bc173f0c4adcba3e24da60d7a561381393bc0214579d"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ContextWork.java",
+      "sha256": "1052f6ab2d8bf716ef1fd97e1095c86ed6205c075518e8eabfc8a7c15d7e7468"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ConversationSummary.java",
+      "sha256": "7cccb8eee66cd0d8bc76c13ca0a8812bd019d55ab80b12110af208d517bf5683"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/EvidenceController.java",
+      "sha256": "5593d4ea7f35dc76838c2854dc1c4f5a88420f41b10ac88ecefc16615e219f95"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/EvidenceStore.java",
+      "sha256": "c85dd944f69e4f60615608d9c9ad3f7a2e47cc7b3fc6027538f3df9e7f106261"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/LayerDecision.java",
+      "sha256": "68a744df03d290c71c49d0565b6980b995cb90e57b64387bcd74255a9818e515"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/LayeredContextRuntime.java",
+      "sha256": "d5a5f87f6be9585f9e40ecc74c1703a244ecc1931fafdbfcdd8bab093faabc2a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/LayeredPolicy.java",
+      "sha256": "40d569d0e057fdf510b47bdc8e82c8ff487c8d52d41ee7e160ba478c1d0866bf"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/PrefixCacheAdapter.java",
+      "sha256": "3e5dd87ccdf2a77df8565b404dadbe392095dce3f1714e7b6d1745f5e61ad861"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/PromptPrefix.java",
+      "sha256": "dffe576e9d0ba5914beaea61bbd28d59f328baf8123e4c3a0558299a8e9d20bb"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/SummaryInstructions.java",
+      "sha256": "994cd758dca30cf8377e2f2caef2837367d913f3a2deca7e4159d2a7cb4e7396"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/SummaryModelPolicy.java",
+      "sha256": "1724792804be47edd4deddd6913c6e32d20fe1a1e7a3327cac6f7327072dd844"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ToolHistoryCompactor.java",
+      "sha256": "afb24061e6fd1963ca02c6f9c83ee2d542ba180edd956f2b6a2ccd4ca7884ead"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/context/ToolOutputLimiter.java",
+      "sha256": "9baa9c19a079ef52ebadf66a26fb8fcbf36e17727553677b6421058bb554f9b8"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/CreatorArticleService.java",
+      "sha256": "07e99f440b682a90e1d1bd4755b1639180ec4b94bddcb604880177f6bd9312e6"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/IngredientController.java",
+      "sha256": "00721e94b2775c025ca2d7c6f6aa14f314a19a72d33b5392fd0526c6241fadf9"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/IngredientEvidenceService.java",
+      "sha256": "b79870fae2ab6eea08144da534dc3fde6fd538f36048fbc87a31878cf413e9e0"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/IngredientNames.java",
+      "sha256": "9e42c176b6c0bfeef79e007798427ece25bc28c3183ee110efe8c6816a66a67b"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/IngredientRequest.java",
+      "sha256": "4da01ca2f272e800a2937da221c382a2ef19c708ac2b8d8fd998966d94107d14"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/IngredientResponse.java",
+      "sha256": "cecc948a4808a1279b0ea9a96218fa28445770b5cffa8d897f42805f16c70c06"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/IngredientService.java",
+      "sha256": "f4ef0b4f83ad8de6f9a5b65ab3b2b0832a595b9ef3d283c01ee1a5b049be9f49"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/ProductAnalysisPlanner.java",
+      "sha256": "5681a4770189940802897a46e9bc8cdc96df481c0461ba4d9ef5836a7a093df0"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/ProductAnswerValidator.java",
+      "sha256": "05e2f394f02107caeaed2544e5acbde04c7f980e814392ead9417b3dbfed974b"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/ingredient/ProductEvidenceSelector.java",
+      "sha256": "98c329146d53d3bff7b9fd0ca33662e899d634fc73d5db9d88484855ee633097"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/BookPageSearch.java",
+      "sha256": "52dfb4c4226ba87bead255f2ec2ff067a86b498ac68ad3730589126ebcb61498"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/BookVectorIndex.java",
+      "sha256": "2ac2f1a5b06012a808bd8caed687fb87852b5345277f89647b1c8fe1379bf475"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/HybridRetrieval.java",
+      "sha256": "63c5e9b41eb71e4469fe9db40e9de50584d3f87c0a05e5d6ce23f4dc5f20946f"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeChunk.java",
+      "sha256": "623ddb9cd8d3aea7b4813928d09d1d0ca5ccfa6589ffe40acfb6dc0b4d147fe7"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeController.java",
+      "sha256": "4936853c24f6f2182b51269cae128505e19bf1ac7c7e11d7082728ab053b39d4"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeEntry.java",
+      "sha256": "ab226fe323a63ccfd7ce3ec4626627cea2bd3b8bcb4256337da38b0a938cb429"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeImporter.java",
+      "sha256": "c35f894f5557b9d50c652b6f971fa38bca459485a92f89a2ba9b8d7123193dd6"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeIndexCli.java",
+      "sha256": "b87189c813ff3ea94fadcfc74da636f3c2ac2d3c735145ebbf3e022eeaacbfae"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeIndexPublisher.java",
+      "sha256": "d53ea530b8efb2ad25704b06333ca08934a7daa6846c707e978bc3d503e136bb"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeIndexRepository.java",
+      "sha256": "9f2c70b5b5171981621f0f8e82f1abc9446d4f83a772c3d5a01dab3bc0d939cf"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeRelevanceFilter.java",
+      "sha256": "0df64d1f3ab84eea374d9734d927dca5b7282808cdf5131a166d10286504f2ff"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/KnowledgeService.java",
+      "sha256": "62cac8e4cd61e4c7a1041daef78f97fc161c75dc76a07d7f097b18a417af890a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/LocalReranker.java",
+      "sha256": "f0f61a1896bc21743b6bd88944911a0cd1852a7da1410a6d37a9aecda6c19b0a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/QdrantClient.java",
+      "sha256": "a2c71a19f72c330b7b63df8a9f5964081723cb27328897af6441cada50b0ac8d"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/knowledge/QdrantKnowledgeIndex.java",
+      "sha256": "32029b36d25c227c08da6c047d2a0dcd285a63320b12e0b5900fca9b1efde301"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/meal/MealAllergenValidator.java",
+      "sha256": "0caab27038df4b73fd71c8ed86c155cd7f6b24fff8a219c89cbebeb5e89a0a82"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/meal/MealDraft.java",
+      "sha256": "6907708026e0e449d487246a8123743e0a76438de54f52ecde65f666ad84addd"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/meal/MealDraftGenerator.java",
+      "sha256": "99c28666c96064a3addebc122f4c67372c33eaf966b8e8901d9aca01437e1eb1"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/meal/MealPlanService.java",
+      "sha256": "106eaea37821fb7a5ebaadbb9e18390e9555104983591726b1f12a2751c55e5e"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/meal/OpenAiMealDraftGenerator.java",
+      "sha256": "6c7dee1ebc66a4c771b08aaaba274ec5ae40343396ae55d5b09cf04a4040e946"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/preference/PreferenceConflictException.java",
+      "sha256": "c290d702ef7a6c1f433bf0bbbd1127bc3f53af0aebdfbde0f60b923b42837792"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/preference/PreferenceController.java",
+      "sha256": "8b27ccfa33e3384e757dbc50bc6573e2ef74dcf87d941d83200886d6470bbe01"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/preference/PreferenceSnapshot.java",
+      "sha256": "cf8a6309e4eef1f8711c9ecc6be835712dd60fa14ed94cb398ad7e3bcefe9a2a"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/preference/PreferenceStore.java",
+      "sha256": "48b890c2ab6d1ed789f3914a5715908588328d703a1d4ae7edc3945150e2eb7b"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/product/OfficialIngredientController.java",
+      "sha256": "e0d7dd7a88da432100d87591a60f412e4bab99f96989490c9ecd16e3e4b4a0c5"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/product/OfficialIngredientService.java",
+      "sha256": "2d937eb9b5819bd66abed95fe4cf17731cdece1171fd4ae3cb80915f8b5bda1c"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/product/OfficialProductCatalog.java",
+      "sha256": "23d150fbaa1c948ff90de1d179c22103fce7f946296a7a8f1415bad1b24215ac"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/product/ProductIngredientStore.java",
+      "sha256": "4db0be7cfdd8953e04de6a32b10fbab5425b5091a8cf15d57e2281d0c130228f"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/product/ProductQuestionDetector.java",
+      "sha256": "4cf8cee204159616f67fd730a9e92253336882327b7e3e93ea4d9b5a4cc37598"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/product/ProductSearchController.java",
+      "sha256": "704e562f9cca02bd94b052c552e126c5693f3daa14e29a8891e9fc0adae6cc28"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/product/ProductSearchService.java",
+      "sha256": "b4581516707565046ccb5912ad8f226a8fe532c5bf5c0c1fd1774a4b103f1fb3"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/product/SavedProductController.java",
+      "sha256": "7be935c049dea9656f23518f339ebc38af7619eb226a6d17edc0248de80f9231"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/profile/Profile.java",
+      "sha256": "35b9c3ab54edf7a6cbf7779898d97f2a929b7f2d601650849435c65644acfb3f"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/profile/ProfileController.java",
+      "sha256": "6c7c8b5e99bcff7dd77140617d8fc110c371b318cf2b4f85d40d87ff982073be"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/profile/ProfileService.java",
+      "sha256": "8ec6347571faee6e21b2be2e48dfa8459d4808520257e537cbb1d6b1b8ae908b"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/profile/ProfileTools.java",
+      "sha256": "237790c00d59bb0a49c8c70b6b82eaa595db9c3131fc60de3c607bbdd7062881"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/profile/ProfileUpdateRequest.java",
+      "sha256": "b2299c99d7cd50a111196bf5348f7f3a1b1cc2dfa55098be570e82ddaaca65ef"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/recommendation/DefaultRecommendationSource.java",
+      "sha256": "b52de364701f068a4f5af7fc85bf215410e00c33fb6ba85ca90eb5ad67288266"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/recommendation/Recommendation.java",
+      "sha256": "c0f4a573cda3c2b2f3d03f7451cd4e6f04c9885ea50c4be1eb52c98d10b917d6"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/recommendation/RecommendationCandidateSource.java",
+      "sha256": "475f4551fe9316c78e904ef9212c1fa2988ed7bd5d4160c3ac5580cb45551050"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/recommendation/RecommendationService.java",
+      "sha256": "8f7fd2dd28a7a44c45fe8b756db806e8d7a549abf5560cbbe9245be9d5297a13"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/storage/BusinessDataMigrator.java",
+      "sha256": "af4dcd6ec101c8298c756696458705771c0dae21534943543496bc153af64a45"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/storage/DatabaseSettings.java",
+      "sha256": "4de62b5785539d6925e4a51f897fa808ce93a094deda48b949b644d959a57906"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/storage/SqlUpsert.java",
+      "sha256": "874257fc9b14fdc3dbfde7aa46abc48fd2978ea493cb5ee305b7ed2a07804c4b"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/storage/StorageMigrationCli.java",
+      "sha256": "8c88d7d01f44aa331168c18370bc04201289275cd9d8135039f8d79143bffe61"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/workflow/CallMetrics.java",
+      "sha256": "28cd52be695f22fbe9c3532b8177acde90f8591fadcb446e7b90d3c629643da2"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/workflow/DagDiagnostics.java",
+      "sha256": "c3abbc2264b6d56725e419c2fd442f3dcfa37938ee823a0976b37fcb4ddc1448"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/workflow/DagExecutor.java",
+      "sha256": "887c9f38d9205d3eaa1a718b108465aa7d10159b2e9d81d06ef22d5c8638ae40"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/workflow/DagGraph.java",
+      "sha256": "849d522985ef48b138bba056ce75684f4bbfad0daf3c4544ae774392579034b9"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/workflow/DagNode.java",
+      "sha256": "3571a28100f36fc7594b3062a77c0588d3ffece09693516584f608acc31f71f7"
+    },
+    {
+      "path": "src/main/java/com/skincarecopilot/workflow/RequestModelMetrics.java",
+      "sha256": "02e7a29dd539513c59b475963137db0d7f4312806fe7e0c06bf32198a3e322be"
+    },
+    {
+      "path": "src/main/resources/db/h2/schema.sql",
+      "sha256": "9cf40a9c08247e8cfe734d63a5552d9579af7928fe9ad6ea2a637130ce7e0759"
+    },
+    {
+      "path": "src/main/resources/db/mysql/schema.sql",
+      "sha256": "187bdcac63feeef63fe0c3430a89257dda096a685713d5a8a72f2fb8b0b3711b"
+    },
+    {
+      "path": "src/main/resources/prompts/history-summary-v2.txt",
+      "sha256": "96ca126d618c940b117e109a331dcbea9eec77b0ddefe8afd47d9db72af8875f"
+    },
+    {
+      "path": "src/main/resources/schema.sql",
+      "sha256": "01c0187534b355a14391ead0963d873ae8006ec766779f8a74f218c3d39323d0"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/acne/AcnePhotoControllerTest.java",
+      "sha256": "ab223ded0f50607ea63978bafdd37da02b0ff72539ecd49ff2ea7f53919fae22"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/acne/AcnePhotoServiceTest.java",
+      "sha256": "d281a151f2e86f27176816bef87f44140540c9a5e584840924f1434649428927"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/auth/AuthenticationIntegrationTest.java",
+      "sha256": "6be5aaa35b35e14fcd11d2da46b6bec5321d79a4558850a9526bff952b5bcc9e"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ChatControllerTest.java",
+      "sha256": "427854ca18782763a16c290d8e7fa031c97bb835006d842f0aff48422a21628e"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ChatMemoryIntegrationTest.java",
+      "sha256": "5ec6b7fd6cfac9d63d84bf026728f994cdebf961770d1894506668465942c74d"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ChatRouterTest.java",
+      "sha256": "cddd4318bf51ac9c590b9d584e717e0587b9cbec417a1d4977cefcdd85c3267a"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ChatRoutingIntegrationTest.java",
+      "sha256": "4558dece5c999223725e44bbcd33d09275d4402c5119b18bb3c9c0031ec90f6e"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ChatWorkflowDagTest.java",
+      "sha256": "7aa182982a66be26723b37dae0a6a90fa7c90fd2abe96c30a2325ab2cf5ea128"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/CommerceWorkflowTest.java",
+      "sha256": "c513890ead75512fb068a453c6ef52434d57c71d198164e709d039568b807893"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/CommercialHttpLiveTest.java",
+      "sha256": "6a0fe51f6c858910497b2654694079df8bba4afe5b4fce90f84ddabf99a5e1cf"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ContextRestartProcessTest.java",
+      "sha256": "74e60fb519880667b977510f83159903b9411f21adeb84ff61d5aa7dd0d22eda"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ConversationContextIntegrationTest.java",
+      "sha256": "7b2958aa7c299b72ab2d60ca01818264b1b4d2e70dafd24110b61ddc773d119f"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ConversationStoreTest.java",
+      "sha256": "120e7a2edb4df8883afa7c4e69678e5cd2eb66940cb7e428a012591de4a74046"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/MainRequestPrefixCacheTest.java",
+      "sha256": "92d628bd12c54f78886ed0ac58230608c62468d1b8828087c89853b625297991"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/ModelFollowupIntegrationTest.java",
+      "sha256": "1493672b307c82ddddfa7588eed66861aa199382db7d4ffde39d79df3d8b29f4"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/PhotoConversationMemoryTest.java",
+      "sha256": "dc58b321ff844c75bf82037b6ab46a23079e16f1fbb19e3884561e4404fef2d8"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/PromptCacheBenefitLiveTest.java",
+      "sha256": "4babcc9b82fd49bf9ebd11bb58b6bfc930dc4c685cad18fe32deecc2831d1b14"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/RecommendationIntegrationTest.java",
+      "sha256": "97b3a44b5f5a558e7c82aad68f077180c85b83d67460ad3e3fd492570cafa4e7"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/RecommendationLiveTest.java",
+      "sha256": "985cf1c6d43b888376932d27547ab94d97c684decbba3e64636be36d7fe02a05"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/chat/SkinConsultationTest.java",
+      "sha256": "dc361dbe513fa00495545d3ff37c9ec4b4a1de3c909fca2097aa554efa88aa16"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/commerce/AgentCollaborationTest.java",
+      "sha256": "5c09667fe77e7e4360a29dafe693a7484a7db127c16574a7a23c9a747d501e6c"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/commerce/CommerceTest.java",
+      "sha256": "159f279c79c85dadd8c86b270ae66079777a8995889f6bd2a4a1eaa87dcce3a6"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/commerce/CommercialRealComparisonTest.java",
+      "sha256": "f56e2e91557dabbd881ed1885f564f55212fec91e2fa7b6a56c19ce7fa4ccf58"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/commerce/DispatchLiveEvaluationTest.java",
+      "sha256": "d34bd8b8561fe5d9781662fe7f5e1efacd7502db58f5d6f2ae0c90087c724226"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/commerce/DispatchPolicyTest.java",
+      "sha256": "37af4bc4441e89fae4efae001298b1dc8ad7d4d6c32390b519e502f6179e83be"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/commerce/DispatchReplayEvaluationTest.java",
+      "sha256": "b93f2a6b2278453405f4cd5c6b8baffec4a837a1fd39134b49746e4f97de15a4"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/commerce/HandoffAblationTest.java",
+      "sha256": "8eae5007a0ace6869f40f04397f01a525b35b6da7162dc85589c44d840b3b959"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/ContextEntryPointsTest.java",
+      "sha256": "048ee2010c753b16924576c2efeae0c0ff307d3d47fa36a1ee327eda025b70e9"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/ContextGuardTest.java",
+      "sha256": "616becbbdfde81448c9d42693d7345338bbe1db3cb3996582e63e59da1f0046b"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/ContextOptimizationTest.java",
+      "sha256": "daf8d5dd25cebe3e9b63e367f77d9736e564041289cd7332960c1408ff317c7d"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/ContextPrefixHttpTest.java",
+      "sha256": "7f12b48c5f3bd44dbf6b2558a5a24da0cd2c6e90124104bc46a56bd2fab20dd5"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/ContextToolLoopTest.java",
+      "sha256": "c358cf3c129273405d8cd6d5590b18ccff7188a834414f23587523b2be884c6f"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/ExpertCompactionHttpTest.java",
+      "sha256": "5f61b1aa3aae42f4e440766af51d0a0c0d92cbc09a51b740692eda9d971598b8"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/ExplicitPrefixProtocolTest.java",
+      "sha256": "2fd41c63a038dd3c16631f5948501d60dc598941eb56ea5f1f77b27907f977d9"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/LayerDecisionTest.java",
+      "sha256": "e84d248c424ff17115c9f962c1917ea5724f44a449b260a0c84a68090e68d51c"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/LayeredBenefitReplayTest.java",
+      "sha256": "3c0f1bcbd5223eb751306f5a39d65fa20b9be5425b8511d8d88a4f28fe6d4fdd"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/LayeredMySqlLiveTest.java",
+      "sha256": "f5589ee0801dac1c520b43b566d2f5b3aff59795d000c6c9779654f40cbfcb39"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/LayeredPersistenceTest.java",
+      "sha256": "a5eb5ee70d63a54946cc7c8313fc7269285004e5649f07ff84da1a39fa0cdcc3"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/LayeredProviderLiveTest.java",
+      "sha256": "b6ac62a4a7438507b4e1e3eedad690e536576a7b76ae1c9ebb5e8dcac87d2759"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/LayeredStateRestartTest.java",
+      "sha256": "2ccdf6abe4565236483b8eb0fd6eb760512eddd1b0e1e105a38f74893160158b"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/LayeredTestFixture.java",
+      "sha256": "1ba55693c7bbc585be34a8ac6016251c1e23c44df08506dedb841a3cf3f4538f"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/SummaryModelPolicyTest.java",
+      "sha256": "523891a0e44676d8feb531feb3d45c857002ad1db5d8f6b4fb4ea74845b19f6e"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/context/SummarySemanticContractTest.java",
+      "sha256": "9f3dba929de0adacb0eb75182f6c4aa55b12d2c87884c41106c8b58ddf9de307"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/evaluation/ComparisonServer.java",
+      "sha256": "c8bd59d562d2afba5239a640dbd5742f7dfe2670d5ef71c29ac7f273d60f43dc"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/ingredient/CreatorArticleServiceTest.java",
+      "sha256": "e327dbc768a4a83bac863f40d28a6e1d4b4b143c2ed72fb4767ed2c22450a049"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/ingredient/IngredientEvidenceServiceTest.java",
+      "sha256": "d202b8cfaaf0f05759dfcf1d27b5a1ab06712290432880baa2485350d75121c2"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/ingredient/IngredientNamesTest.java",
+      "sha256": "8485b7309f62b696661169e229f504f57de8f724a4578389fb91485fd2278939"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/ingredient/IngredientServiceTest.java",
+      "sha256": "8a725aa238a7b8e24d581c1df03d67917a8870eabbcb1a778248f1b7bf419e1c"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/ingredient/ProductAnalysisWorkflowTest.java",
+      "sha256": "a3196aa79401f1eb6e584e9383f8985a72458572e09ecb90d8b38d79fd973ded"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/ingredient/ProductAnswerValidatorTest.java",
+      "sha256": "8d5ccc11908aa9887bda0d712b275e794ee447afbf1a494bc9add9fcb81de7f7"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/AgentBehaviorEvaluation.java",
+      "sha256": "1bbe28069a125e2c46ca44bf44a32f19b1b7a47071cf3b9eeb2cedf65ccbf667"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/BookDatabaseIndexTest.java",
+      "sha256": "9bf80a04889cbac95bcfa1239828e7bee8a2e71a64c70e087b387a4ab1ac01bb"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/BookPageSearchTest.java",
+      "sha256": "36e223cacac0f3d614f12ec57b0a70e2d8f38007d6cd18eabf85ab294d03e804"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/BookVectorIndexTest.java",
+      "sha256": "f2004a95a806f1e549901d8f8730b1cff6fb1596514603e271d82d6269db8288"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/HybridRetrievalTest.java",
+      "sha256": "d35052f69c989482a78445cf63ebbf96a27a4dfd07e0d897b7abc7bedc961187"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/KnowledgeControllerTest.java",
+      "sha256": "4af453f34e875f4d141f3f9fe5eed9bb7ea6b670945992ed075a9c3335188118"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/KnowledgeImporterTest.java",
+      "sha256": "11150e54471591c8076a3515149ba90cbb388ca6c59f19f2b0b08c4116e7f3eb"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/KnowledgeIndexPublisherTest.java",
+      "sha256": "d1541727491861f57281c064fcf897cc9664fdf48f5ba6f3cfe915787f44ac63"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/KnowledgeRelevanceFilterTest.java",
+      "sha256": "79fbdbe63678984dc0cc3a8af0ff5d4def88669f42c9b0aec08043fbff00396e"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/KnowledgeSearchTest.java",
+      "sha256": "9a3e85ceae7566d81d27c2b6fa24d0c33f7f791d8aeadc646132b8a4df375007"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/LocalRerankerTest.java",
+      "sha256": "39745af10d594b10ef99c0357c2caeca6bde0878ca42f4e64c456b45eb1e2ec0"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/QdrantClientTest.java",
+      "sha256": "dce69e7fd61c16c1391b33f329b909d6fe858bfc01df459f6fc474eb845197ef"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/knowledge/StorageLiveIntegrationTest.java",
+      "sha256": "4672d3fd6032c950c063425ff6a2d50286791389c6412196a94bb88c2ec46391"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/meal/MealAllergenValidatorTest.java",
+      "sha256": "90568ed98fcc5c738c4e55901ab4a29b94657d17192ff746541008ebfed59bfc"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/meal/MealPlanServiceTest.java",
+      "sha256": "0ae0ba84531c777d1aa4e595cea4e9d9e8049b7363185ef99424b7537c694c7c"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/preference/PreferenceIntegrationTest.java",
+      "sha256": "07e6059f8e2d9a357664b2a67e5ee81efd26b6ddecca0e627f8c98936964036b"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/preference/PreferenceMySqlLiveTest.java",
+      "sha256": "c163d011eba32424983e3c2bc39c91b0a4adddd4b619ce344d4a86f6b09221af"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/preference/PreferenceRestartProcessTest.java",
+      "sha256": "b122de10565322ea3af9b4514fbdf8b4ea7d8ff715d205658496dc253f7dea7e"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/product/CandidateConfirmationTest.java",
+      "sha256": "3073b716bd02cf7df5fa75cf8a6d9d736f6ad27066d5b11e06f9e63b9f9555ff"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/product/OfficialIngredientServiceTest.java",
+      "sha256": "ef2197d585836c4b00caddcaa11c1512470b383f5c07127bfc0f67fa83ac08f9"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/product/OfficialProductCatalogTest.java",
+      "sha256": "5b92a3f23c16fe718883094d4d9114397f6fb10c35ff61a88ca080562dcaf579"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/product/ProductQuestionDetectorTest.java",
+      "sha256": "aaeec73ab252dbe525000cf1fed510f5c2b09978797ba1e9936a359f3bbcd7ee"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/product/ProductSearchServiceTest.java",
+      "sha256": "88c7c08a25997f00472252c778c1f0f6a16502b671630b39df31616c888e2d55"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/product/SavedProductControllerTest.java",
+      "sha256": "af8e782cefc9cb0bedc6b7745b3a3a2979a496399c11a3154bd9c618cc69b514"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/profile/ProfileControllerTest.java",
+      "sha256": "e83365b3662716d97a1729e2057ffe9d3cb3b8843f6756206e82dcf49ce28aa5"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/recommendation/RecommendationSourceTest.java",
+      "sha256": "53bae013e5cf4ec62e2ce1acb725350e4437f4005cee69d3a2e1743c03330b3a"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/storage/BusinessDataMigratorTest.java",
+      "sha256": "cd1096abe94902da0df8397d616797ce180e39a6e4601aa9567c8fa9bd453ad8"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/storage/StorageHttpIntegrationTest.java",
+      "sha256": "c87d034b97c974c37e1959f82d54a10ea340e19a8f1fa31532aed4ef1a145bb7"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/workflow/DagExecutorTest.java",
+      "sha256": "892ca78cc97e361b47bf792acdab355f0abb9e256452ae2fc72dcaafae72a00c"
+    },
+    {
+      "path": "src/test/java/com/skincarecopilot/workflow/RequestModelMetricsTest.java",
+      "sha256": "bd4240630a86fd659a32a839678cf9e1aba275fa45dff74fb5fff316f2980f76"
+    }
+  ]
+}

@@ -23,7 +23,13 @@ public final class Recommendation {
     public record Check(String constraint, Status status, String reason) { }
     public record Assessment(Candidate candidate, List<Check> checks, Status status, List<String> rankingReasons, Status versionMatch) { }
     public record State(Requirements requirements, List<Candidate> candidates, String searchKey,
-            String fetchedAt, List<Assessment> assessed, com.skincarecopilot.commerce.Collaboration.Report collaboration) {
+            String fetchedAt, List<Assessment> assessed, com.skincarecopilot.commerce.Collaboration.Report collaboration, Long preferenceRevision, String effectiveConditionsKey) {
+        public State(Requirements requirements,List<Candidate> candidates,String searchKey,String fetchedAt,List<Assessment> assessed,com.skincarecopilot.commerce.Collaboration.Report collaboration,Long preferenceRevision){
+            this(requirements,candidates,searchKey,fetchedAt,assessed,collaboration,preferenceRevision,null);
+        }
+        public State(Requirements requirements,List<Candidate> candidates,String searchKey,String fetchedAt,List<Assessment> assessed,com.skincarecopilot.commerce.Collaboration.Report collaboration){
+            this(requirements,candidates,searchKey,fetchedAt,assessed,collaboration,null);
+        }
         public State(Requirements requirements,List<Candidate> candidates,String searchKey,String fetchedAt,List<Assessment> assessed) {
             this(requirements,candidates,searchKey,fetchedAt,assessed,null);
         }

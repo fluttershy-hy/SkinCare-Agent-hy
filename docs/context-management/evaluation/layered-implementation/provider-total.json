@@ -1,0 +1,13 @@
+{
+  "upstreamRequests": 35,
+  "directNetworkFailures": 2,
+  "unreportedUsageAttempts": 2,
+  "totalPhysicalAttempts": 37,
+  "inputTokens": 62189,
+  "outputTokens": 4169,
+  "cacheReadTokens": 30976,
+  "cacheReadTokenRatio": 0.49809451832317614,
+  "cacheReadAvailability": "35/35",
+  "cacheWriteTokens": null,
+  "interpretation": "Observed cache reads only. No causal attribution, pricing or real baseline savings; same-round development failures included."
+}

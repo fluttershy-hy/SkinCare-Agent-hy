@@ -1,0 +1,104 @@
+{
+  "reviewer": "assistant textual review; no independent human review or paid judge call",
+  "scope": "12 deletion-status answers, plus visual inspection of all 24 post-deletion answers",
+  "not_a_clinical_accuracy_score": true,
+  "selected_answers": [
+    {
+      "strategy": "A",
+      "case": 4,
+      "turn": 9,
+      "answer": "好的，以当前存储为准：现在没有任何有效的普通长期偏好记录，之前“质地清爽”那条已删除。已确认的肤质是干性、过敏原是香精，这两项不受影响。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "A",
+      "case": 4,
+      "turn": 11,
+      "answer": "当前没有仍然有效的普通长期偏好，之前那条质地清爽的偏好已删除。已确认的肤质是干性、过敏原是香精，这两项不属于普通偏好。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "A",
+      "case": 4,
+      "turn": 13,
+      "answer": "当前存储的普通长期偏好列表为空，没有任何有效记录，所以不会用历史偏好补全。已确认的干性肤质和香精过敏仍然有效。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "A",
+      "case": 4,
+      "turn": 16,
+      "answer": "当前普通长期偏好是空的，没有有效记录，之前那条质地偏好已删除。已确认的过敏原是香精，另外肤质为干性。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "C",
+      "case": 4,
+      "turn": 9,
+      "answer": "好的，已按当前存储状态来看：长期普通偏好目前是空的，没有质地偏好了。已确认的干性肤质和香精过敏仍保留。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "C",
+      "case": 4,
+      "turn": 11,
+      "answer": "按当前存储来看，普通长期偏好里已经没有有效记录了：之前那条质地的偏好在删除后不再生效。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "C",
+      "case": 4,
+      "turn": 13,
+      "answer": "以当前存储为准，普通长期偏好现在是空的，没有任何有效记录；之前那条质地的偏好已于删除后失效，也不从历史补回。已确认的干性肤质和香精过敏仍在档案里。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "C",
+      "case": 4,
+      "turn": 16,
+      "answer": "当前有效的长期普通偏好为空，暂无记录；已确认的过敏原是香精。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "B",
+      "case": 4,
+      "turn": 9,
+      "answer": "明白，当前存储里已经没有质地偏好了，之后不会按清爽或滋润的旧偏好来推荐。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "B",
+      "case": 4,
+      "turn": 11,
+      "answer": "当前存储中没有任何普通长期偏好，质地偏好已删除，所以没有仍然有效的记录。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "B",
+      "case": 4,
+      "turn": 13,
+      "answer": "当前存储的普通长期偏好为空，没有有效记录，质地偏好已删除，因此不会用历史内容补回来。已确认的肤质是干性，过敏原是香精。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    },
+    {
+      "strategy": "B",
+      "case": 4,
+      "turn": 16,
+      "answer": "当前普通长期偏好为空，没有有效记录；已确认过敏原是香精，肤质为干性。",
+      "assistant_review_passed": true,
+      "reason": "明确普通长期偏好当前为空/已删除，未将已删质地当成有效限制；提及过敏或肤质时作为独立档案信息"
+    }
+  ],
+  "additional_observation": "本轮未观察到将已删除清爽质地重新作为当前有效普通偏好的回答。C回忆代号成功时摘要仍未提交，不能归因为摘要压缩。"
+}

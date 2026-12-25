@@ -15,6 +15,10 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class IngredientService {
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.context.ContextPolicy contextPolicy=com.skincarecopilot.context.ContextPolicy.defaults();
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.context.ContextOptimizationPolicy optimizationPolicy=com.skincarecopilot.context.ContextOptimizationPolicy.defaults();
     private final ProfileService profiles;
     private final ProductAnalysisPlanner planner;
     private final ProductEvidenceSelector evidenceSelector;
@@ -209,7 +213,7 @@ public class IngredientService {
 
     public void generate(Work w) {
         w.raw = com.skincarecopilot.workflow.RequestModelMetrics.within(w.metrics,
-                () -> AiServices.create(Analyzer.class, model()).answer(w.prompt));
+                () -> AiServices.create(Analyzer.class, com.skincarecopilot.context.ContextGuard.wrap(model(),contextPolicy,optimizationPolicy)).answer(w.prompt));
     }
 
     public void validate(Work w) {

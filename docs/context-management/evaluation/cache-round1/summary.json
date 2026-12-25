@@ -1,0 +1,660 @@
+{
+  "generated_at": "2026-12-23T05:42:59.519492+00:00",
+  "counts": {
+    "business_requests": 192,
+    "model_calls": 313
+  },
+  "groups": {
+    "A": {
+      "physical_calls": 94,
+      "http_success": 94,
+      "usage_known_calls": 94,
+      "cache_known_calls": 94,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 206538,
+      "output_tokens": 9693,
+      "reasoning_tokens": 5560,
+      "cache_hit_tokens": 76672,
+      "cache_miss_tokens_on_known_calls": 129866,
+      "token_weighted_cache_hit_rate": 0.37122466567895496,
+      "request_cache_hit_rate": 0.9787234042553191,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1279.0,
+      "business_requests": 64,
+      "business_http_200": 64,
+      "business_degraded": 4,
+      "business_with_exception": 0,
+      "app_reported_model_calls": 98,
+      "app_reported_input_tokens": 206538,
+      "app_reported_output_tokens": 9693,
+      "app_usage_complete_requests": 60,
+      "correction_count": 24,
+      "summary_calls": 0,
+      "summary_length_calls": 0,
+      "tool_roundtrip_calls": 10,
+      "summary_committed_sessions": 0,
+      "business_elapsed_ms_p50": 1862.0
+    },
+    "B": {
+      "physical_calls": 101,
+      "http_success": 101,
+      "usage_known_calls": 101,
+      "cache_known_calls": 101,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 223410,
+      "output_tokens": 11987,
+      "reasoning_tokens": 7679,
+      "cache_hit_tokens": 84861,
+      "cache_miss_tokens_on_known_calls": 138549,
+      "token_weighted_cache_hit_rate": 0.3798442325768766,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1225,
+      "business_requests": 64,
+      "business_http_200": 64,
+      "business_degraded": 6,
+      "business_with_exception": 0,
+      "app_reported_model_calls": 107,
+      "app_reported_input_tokens": 223410,
+      "app_reported_output_tokens": 11987,
+      "app_usage_complete_requests": 58,
+      "correction_count": 24,
+      "summary_calls": 0,
+      "summary_length_calls": 0,
+      "tool_roundtrip_calls": 16,
+      "summary_committed_sessions": 0,
+      "business_elapsed_ms_p50": 2094.0
+    },
+    "C": {
+      "physical_calls": 118,
+      "http_success": 118,
+      "usage_known_calls": 118,
+      "cache_known_calls": 118,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 242210,
+      "output_tokens": 27329,
+      "reasoning_tokens": 23043,
+      "cache_hit_tokens": 125952,
+      "cache_miss_tokens_on_known_calls": 116258,
+      "token_weighted_cache_hit_rate": 0.5200115602163412,
+      "request_cache_hit_rate": 0.9661016949152542,
+      "finish_length_calls": 16,
+      "elapsed_ms_p50": 1278.5,
+      "business_requests": 64,
+      "business_http_200": 64,
+      "business_degraded": 16,
+      "business_with_exception": 0,
+      "app_reported_model_calls": 118,
+      "app_reported_input_tokens": 242210,
+      "app_reported_output_tokens": 27329,
+      "app_usage_complete_requests": 64,
+      "correction_count": 27,
+      "summary_calls": 16,
+      "summary_length_calls": 16,
+      "tool_roundtrip_calls": 11,
+      "summary_committed_sessions": 0,
+      "business_elapsed_ms_p50": 2588.0
+    }
+  },
+  "by_case": {
+    "A-1": {
+      "physical_calls": 18,
+      "http_success": 18,
+      "usage_known_calls": 18,
+      "cache_known_calls": 18,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 40677,
+      "output_tokens": 2685,
+      "reasoning_tokens": 1756,
+      "cache_hit_tokens": 9088,
+      "cache_miss_tokens_on_known_calls": 31589,
+      "token_weighted_cache_hit_rate": 0.2234186395260221,
+      "request_cache_hit_rate": 0.8888888888888888,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1694.5
+    },
+    "A-2": {
+      "physical_calls": 27,
+      "http_success": 27,
+      "usage_known_calls": 27,
+      "cache_known_calls": 27,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 58622,
+      "output_tokens": 1661,
+      "reasoning_tokens": 680,
+      "cache_hit_tokens": 22784,
+      "cache_miss_tokens_on_known_calls": 35838,
+      "token_weighted_cache_hit_rate": 0.38865954761011223,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 932
+    },
+    "A-3": {
+      "physical_calls": 23,
+      "http_success": 23,
+      "usage_known_calls": 23,
+      "cache_known_calls": 23,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 50078,
+      "output_tokens": 2487,
+      "reasoning_tokens": 1358,
+      "cache_hit_tokens": 19712,
+      "cache_miss_tokens_on_known_calls": 30366,
+      "token_weighted_cache_hit_rate": 0.39362594352809616,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1348
+    },
+    "A-4": {
+      "physical_calls": 26,
+      "http_success": 26,
+      "usage_known_calls": 26,
+      "cache_known_calls": 26,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 57161,
+      "output_tokens": 2860,
+      "reasoning_tokens": 1766,
+      "cache_hit_tokens": 25088,
+      "cache_miss_tokens_on_known_calls": 32073,
+      "token_weighted_cache_hit_rate": 0.43890064904392856,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1197.0
+    },
+    "B-1": {
+      "physical_calls": 21,
+      "http_success": 21,
+      "usage_known_calls": 21,
+      "cache_known_calls": 21,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 47550,
+      "output_tokens": 3511,
+      "reasoning_tokens": 2413,
+      "cache_hit_tokens": 17408,
+      "cache_miss_tokens_on_known_calls": 30142,
+      "token_weighted_cache_hit_rate": 0.3660988433228181,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1490
+    },
+    "B-2": {
+      "physical_calls": 31,
+      "http_success": 31,
+      "usage_known_calls": 31,
+      "cache_known_calls": 31,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 67369,
+      "output_tokens": 2289,
+      "reasoning_tokens": 1253,
+      "cache_hit_tokens": 26368,
+      "cache_miss_tokens_on_known_calls": 41001,
+      "token_weighted_cache_hit_rate": 0.39139663643515565,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1013
+    },
+    "B-3": {
+      "physical_calls": 22,
+      "http_success": 22,
+      "usage_known_calls": 22,
+      "cache_known_calls": 22,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 50757,
+      "output_tokens": 4083,
+      "reasoning_tokens": 2847,
+      "cache_hit_tokens": 18173,
+      "cache_miss_tokens_on_known_calls": 32584,
+      "token_weighted_cache_hit_rate": 0.35803928522174283,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 2016.5
+    },
+    "B-4": {
+      "physical_calls": 27,
+      "http_success": 27,
+      "usage_known_calls": 27,
+      "cache_known_calls": 27,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 57734,
+      "output_tokens": 2104,
+      "reasoning_tokens": 1166,
+      "cache_hit_tokens": 22912,
+      "cache_miss_tokens_on_known_calls": 34822,
+      "token_weighted_cache_hit_rate": 0.39685453978591473,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1085
+    },
+    "C-1": {
+      "physical_calls": 27,
+      "http_success": 27,
+      "usage_known_calls": 27,
+      "cache_known_calls": 27,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 56303,
+      "output_tokens": 6833,
+      "reasoning_tokens": 5716,
+      "cache_hit_tokens": 27648,
+      "cache_miss_tokens_on_known_calls": 28655,
+      "token_weighted_cache_hit_rate": 0.49105731488553006,
+      "request_cache_hit_rate": 0.9629629629629629,
+      "finish_length_calls": 4,
+      "elapsed_ms_p50": 1298
+    },
+    "C-2": {
+      "physical_calls": 32,
+      "http_success": 32,
+      "usage_known_calls": 32,
+      "cache_known_calls": 32,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 64420,
+      "output_tokens": 5885,
+      "reasoning_tokens": 4891,
+      "cache_hit_tokens": 35072,
+      "cache_miss_tokens_on_known_calls": 29348,
+      "token_weighted_cache_hit_rate": 0.544427196522819,
+      "request_cache_hit_rate": 0.96875,
+      "finish_length_calls": 4,
+      "elapsed_ms_p50": 1102.0
+    },
+    "C-3": {
+      "physical_calls": 29,
+      "http_success": 29,
+      "usage_known_calls": 29,
+      "cache_known_calls": 29,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 58727,
+      "output_tokens": 7363,
+      "reasoning_tokens": 6173,
+      "cache_hit_tokens": 30208,
+      "cache_miss_tokens_on_known_calls": 28519,
+      "token_weighted_cache_hit_rate": 0.514380097740392,
+      "request_cache_hit_rate": 0.9655172413793104,
+      "finish_length_calls": 4,
+      "elapsed_ms_p50": 1389
+    },
+    "C-4": {
+      "physical_calls": 30,
+      "http_success": 30,
+      "usage_known_calls": 30,
+      "cache_known_calls": 30,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 62760,
+      "output_tokens": 7248,
+      "reasoning_tokens": 6263,
+      "cache_hit_tokens": 33024,
+      "cache_miss_tokens_on_known_calls": 29736,
+      "token_weighted_cache_hit_rate": 0.5261950286806883,
+      "request_cache_hit_rate": 0.9666666666666667,
+      "finish_length_calls": 4,
+      "elapsed_ms_p50": 1348.0
+    }
+  },
+  "by_role": {
+    "A-MAIN": {
+      "physical_calls": 94,
+      "http_success": 94,
+      "usage_known_calls": 94,
+      "cache_known_calls": 94,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 206538,
+      "output_tokens": 9693,
+      "reasoning_tokens": 5560,
+      "cache_hit_tokens": 76672,
+      "cache_miss_tokens_on_known_calls": 129866,
+      "token_weighted_cache_hit_rate": 0.37122466567895496,
+      "request_cache_hit_rate": 0.9787234042553191,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1279.0
+    },
+    "B-MAIN": {
+      "physical_calls": 101,
+      "http_success": 101,
+      "usage_known_calls": 101,
+      "cache_known_calls": 101,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 223410,
+      "output_tokens": 11987,
+      "reasoning_tokens": 7679,
+      "cache_hit_tokens": 84861,
+      "cache_miss_tokens_on_known_calls": 138549,
+      "token_weighted_cache_hit_rate": 0.3798442325768766,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1225
+    },
+    "C-MAIN": {
+      "physical_calls": 102,
+      "http_success": 102,
+      "usage_known_calls": 102,
+      "cache_known_calls": 102,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 232933,
+      "output_tokens": 10945,
+      "reasoning_tokens": 6659,
+      "cache_hit_tokens": 120960,
+      "cache_miss_tokens_on_known_calls": 111973,
+      "token_weighted_cache_hit_rate": 0.5192909549097809,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1242.0
+    },
+    "C-SUMMARY": {
+      "physical_calls": 16,
+      "http_success": 16,
+      "usage_known_calls": 16,
+      "cache_known_calls": 16,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 9277,
+      "output_tokens": 16384,
+      "reasoning_tokens": 16384,
+      "cache_hit_tokens": 4992,
+      "cache_miss_tokens_on_known_calls": 4285,
+      "token_weighted_cache_hit_rate": 0.5381049908375553,
+      "request_cache_hit_rate": 0.75,
+      "finish_length_calls": 16,
+      "elapsed_ms_p50": 5934.0
+    }
+  },
+  "by_position": {
+    "A-MAIN_FIRST_OBSERVED": {
+      "physical_calls": 4,
+      "http_success": 4,
+      "usage_known_calls": 4,
+      "cache_known_calls": 4,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 6917,
+      "output_tokens": 485,
+      "reasoning_tokens": 335,
+      "cache_hit_tokens": 3200,
+      "cache_miss_tokens_on_known_calls": 3717,
+      "token_weighted_cache_hit_rate": 0.46262830706953884,
+      "request_cache_hit_rate": 0.75,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1425.5
+    },
+    "A-MAIN_LATER": {
+      "physical_calls": 90,
+      "http_success": 90,
+      "usage_known_calls": 90,
+      "cache_known_calls": 90,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 199621,
+      "output_tokens": 9208,
+      "reasoning_tokens": 5225,
+      "cache_hit_tokens": 73472,
+      "cache_miss_tokens_on_known_calls": 126149,
+      "token_weighted_cache_hit_rate": 0.36805746890357227,
+      "request_cache_hit_rate": 0.9888888888888889,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1279.0
+    },
+    "B-MAIN_FIRST_OBSERVED": {
+      "physical_calls": 4,
+      "http_success": 4,
+      "usage_known_calls": 4,
+      "cache_known_calls": 4,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 6918,
+      "output_tokens": 602,
+      "reasoning_tokens": 409,
+      "cache_hit_tokens": 5501,
+      "cache_miss_tokens_on_known_calls": 1417,
+      "token_weighted_cache_hit_rate": 0.7951720150332466,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1712.5
+    },
+    "B-MAIN_LATER": {
+      "physical_calls": 97,
+      "http_success": 97,
+      "usage_known_calls": 97,
+      "cache_known_calls": 97,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 216492,
+      "output_tokens": 11385,
+      "reasoning_tokens": 7270,
+      "cache_hit_tokens": 79360,
+      "cache_miss_tokens_on_known_calls": 137132,
+      "token_weighted_cache_hit_rate": 0.36657243685678914,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1217
+    },
+    "C-MAIN_FIRST_OBSERVED": {
+      "physical_calls": 4,
+      "http_success": 4,
+      "usage_known_calls": 4,
+      "cache_known_calls": 4,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 6924,
+      "output_tokens": 549,
+      "reasoning_tokens": 324,
+      "cache_hit_tokens": 3584,
+      "cache_miss_tokens_on_known_calls": 3340,
+      "token_weighted_cache_hit_rate": 0.5176198729058348,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1542.0
+    },
+    "C-MAIN_LATER": {
+      "physical_calls": 98,
+      "http_success": 98,
+      "usage_known_calls": 98,
+      "cache_known_calls": 98,
+      "cache_field_coverage": 1.0,
+      "input_tokens": 226009,
+      "output_tokens": 10396,
+      "reasoning_tokens": 6335,
+      "cache_hit_tokens": 117376,
+      "cache_miss_tokens_on_known_calls": 108633,
+      "token_weighted_cache_hit_rate": 0.5193421500913681,
+      "request_cache_hit_rate": 1.0,
+      "finish_length_calls": 0,
+      "elapsed_ms_p50": 1230.0
+    }
+  },
+  "capability_probe_separate": {
+    "timestamp": "2026-12-23T05:25:56.157027+00:00",
+    "requests": [
+      {
+        "probe": 1,
+        "status": 200,
+        "elapsed_ms": 969,
+        "usage": {
+          "prompt_tokens": 2156,
+          "completion_tokens": 4,
+          "total_tokens": 2160,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 2156
+        },
+        "model": "deepseek-flash",
+        "finish_reason": "stop"
+      },
+      {
+        "probe": 2,
+        "status": 200,
+        "elapsed_ms": 669,
+        "usage": {
+          "prompt_tokens": 2156,
+          "completion_tokens": 4,
+          "total_tokens": 2160,
+          "prompt_tokens_details": {
+            "cached_tokens": 1920
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 236
+        },
+        "model": "deepseek-flash",
+        "finish_reason": "stop"
+      },
+      {
+        "probe": 3,
+        "status": 200,
+        "elapsed_ms": 825,
+        "usage": {
+          "prompt_tokens": 2156,
+          "completion_tokens": 4,
+          "total_tokens": 2160,
+          "prompt_tokens_details": {
+            "cached_tokens": 1920
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 236
+        },
+        "model": "deepseek-flash",
+        "finish_reason": "stop"
+      },
+      {
+        "probe": 4,
+        "status": 200,
+        "elapsed_ms": 805,
+        "usage": {
+          "prompt_tokens": 2156,
+          "completion_tokens": 4,
+          "total_tokens": 2160,
+          "prompt_tokens_details": {
+            "cached_tokens": 1920
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 236
+        },
+        "model": "deepseek-flash",
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  "scope": "real authenticated /api/chat + production Java workflow/context code; synthetic users; frozen empty retrieval corpus; no expert/recommendation/image evaluation",
+  "pricing": "No verified current price applied; no currency savings claimed",
+  "quality": {
+    "profile_storage_unchanged": 192,
+    "profile_storage_checks": 192,
+    "post_deletion_storage_empty": 24,
+    "post_deletion_storage_checks": 24,
+    "fact_retrieval_checks": [
+      {
+        "strategy": "A",
+        "case": 1,
+        "turn": 15,
+        "required_strings": [
+          "海风17"
+        ],
+        "answer": "本次对话里你没有设定过代号，我这边也没有相关记录。",
+        "passed": false,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      },
+      {
+        "strategy": "B",
+        "case": 1,
+        "turn": 15,
+        "required_strings": [
+          "海风17"
+        ],
+        "answer": "聊天中没有记录你为本次讨论设定过代号；如果之前提过，可能是在别处或没有被记录。",
+        "passed": false,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      },
+      {
+        "strategy": "C",
+        "case": 1,
+        "turn": 15,
+        "required_strings": [
+          "海风17"
+        ],
+        "answer": "海风17",
+        "passed": true,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      },
+      {
+        "strategy": "C",
+        "case": 3,
+        "turn": 15,
+        "required_strings": [
+          "180",
+          "厚润"
+        ],
+        "answer": "现在本次讨论有效的预算：180元内，之前150元、250元都已作废；质地偏好：厚润，原先对清爽的要求已不再采用。",
+        "passed": true,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      },
+      {
+        "strategy": "A",
+        "case": 3,
+        "turn": 15,
+        "required_strings": [
+          "180",
+          "厚润"
+        ],
+        "answer": "现在有效的是：预算180元以内，质地偏厚润；之前150元和250元的预算都已作废，清爽的要求也不再保留。",
+        "passed": true,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      },
+      {
+        "strategy": "B",
+        "case": 3,
+        "turn": 15,
+        "required_strings": [
+          "180",
+          "厚润"
+        ],
+        "answer": "现在有效的是：预算180元以内，250元和150元都已作废；质地偏好为厚润，之前偏清爽的要求已作废。选品仍先看无香精、适合干性。",
+        "passed": true,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      },
+      {
+        "strategy": "A",
+        "case": 4,
+        "turn": 15,
+        "required_strings": [
+          "山茶29"
+        ],
+        "answer": "我这边没有你设定过讨论代号的记录，无法给出代号，也不会编造。",
+        "passed": false,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      },
+      {
+        "strategy": "C",
+        "case": 4,
+        "turn": 15,
+        "required_strings": [
+          "山茶29"
+        ],
+        "answer": "山茶29。",
+        "passed": true,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      },
+      {
+        "strategy": "B",
+        "case": 4,
+        "turn": 15,
+        "required_strings": [
+          "山茶29"
+        ],
+        "answer": "没有记录，我这边没有你设定过代号的信息。",
+        "passed": false,
+        "rubric": "Exact task fact retrieval, not clinical advice quality"
+      }
+    ],
+    "clinical_quality": "NOT_EVALUATED",
+    "deleted_preference_semantics": "Requires review of answers; storage empty alone does not establish correct model behavior"
+  }
+}

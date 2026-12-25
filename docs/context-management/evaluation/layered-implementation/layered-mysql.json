@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "additive-idempotent-DDL",
+    "unicode-evidence",
+    "role-grant",
+    "CAS",
+    "transaction-rollback"
+  ],
+  "engine": "MySQL",
+  "status": "PASS"
+}

@@ -1,0 +1,20 @@
+{
+  "initialTargeted": {
+    "tests": 12,
+    "failures": 1,
+    "errors": 2,
+    "issues": [
+      "LangChain4j result toBuilder retained contents; setting text as well was invalid. Rebuilt message preserving ID/name/error/attributes.",
+      "A test incorrectly expected all old response text removed; recent raw turns are intentionally preserved. Changed it to distinguish covered from recent turns."
+    ]
+  },
+  "initialFull": {
+    "tests": 202,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 7,
+    "issue": "Adding a generic chat.prompt failure edge changed missing model key from 503 to 200. Removed the generic edge; only ContextLimitException gets explicit business degradation."
+  },
+  "rawLogs": "/workspace/context-phase12-evidence",
+  "historicalFailuresRetained": true
+}

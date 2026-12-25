@@ -1,0 +1,163 @@
+[
+  {
+    "name": "com.skincarecopilot.context.ContextGuardTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "overBudgetProtectedInputNeverReachesProvider",
+      "guardChecksEveryAgentLoopCallRatherThanJustFirstRequest",
+      "multipleToolResultsShareTotalBudgetAndUnicodeIsNotSplit",
+      "confirmedProfileIsNeverTruncated",
+      "toolProjectionIsValidJsonAndPreservesProtocolAndOriginalData"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.context.ExpertCompactionHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "thirdWireRequestCompactsOldResultPreservesNewestAndKeepsOriginalBackendData"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.context.ContextOptimizationTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "normalizedSchemaAndPrefixAreStableAcrossDynamicUserDataWithoutGrantingNewTools",
+      "protectedProfileNeverCompactsAndSwitchCanDisableCompaction",
+      "orphanIncompleteAndDuplicateToolProtocolAreRejected",
+      "prefixOnlyAblationDoesNotEnableBudgetOrToolProjectionAndLegacyDisableStaysDisabled",
+      "oldCompleteGroupsCompactButLatestGroupCallIdsAndOriginalRemain",
+      "failedProviderCallDoesNotCommitCompactionState",
+      "actualGuardDelegatesCompactedRequestAndDoesNotInventCacheFields"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.chat.ContextRestartProcessTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "aFreshJvmRestoresSummaryAndUncoveredMessagesFromDisk"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.context.ContextPrefixHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "actualWirePrefixAndToolSchemaStayStableAcrossUsersWithoutUnsupportedCacheParameter"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.context.ContextToolLoopTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "realAiServiceHttpToolRoundTripIsLimitedWhileJavaRetainsFullIngredients"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.context.SummaryModelPolicyTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "explicitGatewayOverrideAndProviderDefaultAreDistinct",
+      "autoTargetsOnlyVerifiedOfficialModel"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.preference.PreferenceRestartProcessTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "freshJvmReadsOnlyActiveSqlFactsAndOldProposalCannotResurrectDeletedFact"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.chat.ConversationContextIntegrationTest",
+    "tests": "19",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "summaryThinkingIsDisabledOnWireWithoutChangingMainClient",
+      "knownCacheMissesFallBackAfterTwoRetainedPrefixAttempts",
+      "summaryAndFinalReplyCommitTogetherAndRestartUsesPersistedSummary",
+      "boundedHistoryQueriesAreOrderedScopedAndIncremental",
+      "oversizedPrefixFallsBackWithoutRewritingOrEvictingHistory",
+      "tailSummaryPreservesActualCommittedMainPrefixAndSchemas",
+      "mainProtocolEnvelopeIsUnwrappedBeforeTheSameStrictQuoteChecks",
+      "summaryHttpTimeoutKeepsOriginalUncoveredHistory",
+      "authenticatedHttpEntryRunsSummaryAndStillChecksOwnership",
+      "providerToolRequestInSummaryIsRejectedWithoutToolExecution",
+      "multipleSummariesPreserveOriginalUserChangesWithoutDuplicateCoverage",
+      "inventedQuoteIsRejectedAndExternalSummaryFailureDoesNotEraseHistory",
+      "currentProfileAndRecommendationStateOverrideHistoricalSummary",
+      "optimisticSummaryConflictRollsBackNewReply",
+      "responseRollbackInvalidatesTheOptimizationSnapshot",
+      "uncommittedOrChangedSqlBoundaryDoesNotReuseSnapshot",
+      "excessiveBacklogStopsWithoutOverWindowProviderCallOrHistoryDeletion",
+      "invalidSummaryFallsBackToAllUncoveredHistoryWithoutAdvancingCoverage",
+      "saveFailureRollsBackSummaryResponseAndConsultationAndInvalidatesMemory"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.preference.PreferenceIntegrationTest",
+    "tests": "11",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "twoEditsOnSameVersionConflictAndDoNotOverwrite",
+      "ordinaryRelaxationNeverRemovesConfirmedAllergyAndCurrentTextureOverridesStoredTilt",
+      "recommendationRechecksAndDoesNotPersistMemoryDerivedAvoidAfterDeletion",
+      "deleteUsesVersionClearsTextAndReAddingCreatesNewIdentity",
+      "deletionDuringModelCallRejectsStaleReplyAndNextRoundUsesEmptyCurrentHint",
+      "concurrentConfirmationsSerializeOnOwnerAndOnlyOneEditWins",
+      "expiredCancelledDuplicateAndClinicalProposalsCannotSilentlyBecomeFacts",
+      "proposalIsNotAnActiveFactAndConfirmationIsVersionBound",
+      "authenticatedPreferenceApiRequiresCsrfExplicitConfirmationAndCurrentOwner",
+      "ownerAndSourceScopeAreChecked",
+      "simultaneousFirstOwnerCreationDoesNotResetRevisionOrFail"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.chat.MainRequestPrefixCacheTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "testcases": [
+      "oversizedSnapshotsAreNotKept",
+      "snapshotsAreScopedBoundedExpireAndInvalidateOnAuthorityChange",
+      "twoKnownMissesPauseReuseButUnknownUsageDoesNotAndExpiryAllowsRetry"
+    ]
+  },
+  {
+    "name": "com.skincarecopilot.preference.PreferenceMySqlLiveTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "1",
+    "testcases": [
+      "actualMySqlDdlConfirmationConcurrentEditDeleteAndCommitFence"
+    ]
+  }
+]

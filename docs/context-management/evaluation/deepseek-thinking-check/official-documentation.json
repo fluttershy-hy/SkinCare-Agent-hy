@@ -1,0 +1,11 @@
+{
+  "url": "https://api-docs.deepseek.com/guides/thinking_mode",
+  "retrieved_at": "2026-12-24T08:36:22.117054+00:00",
+  "documented_openai_format_toggle": {
+    "thinking": {
+      "type": "enabled/disabled"
+    }
+  },
+  "documented_default": "Thinking mode is enabled by default, with the default effort being high",
+  "sdk_note": "OpenAI Python SDK passes thinking via extra_body; HTTP JSON sends thinking at top level"
+}

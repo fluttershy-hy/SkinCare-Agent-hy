@@ -1,0 +1,667 @@
+{
+  "status": "FINISHED",
+  "measurement": "REAL_PROVIDER_USAGE; Agent layer with production context module and fixed local tools; no replay",
+  "overall": {
+    "physicalAttempts": 91,
+    "usageResponses": 91,
+    "inputTokens": 189684,
+    "outputTokens": 6865,
+    "cacheReadTokens": 140928,
+    "uncachedInputTokens": 48756,
+    "cacheReadComplete": true,
+    "cacheReadRatio": 0.7429619788701208,
+    "requestsWithCacheRead": 85,
+    "cacheHitRequestRatio": 0.9340659340659341,
+    "cacheWriteTokens": null,
+    "reasoningTokens": 0
+  },
+  "businessTurnsAttempted": 72,
+  "businessTurnsCompleted": 72,
+  "groups": [
+    {
+      "scenario": "natural",
+      "strategy": "A_20",
+      "plannedRounds": 12,
+      "completedRounds": 12,
+      "attemptedRounds": 12,
+      "stopped": [],
+      "physicalAttempts": 12,
+      "usageResponses": 12,
+      "inputTokens": 16897,
+      "outputTokens": 1058,
+      "cacheReadTokens": 11648,
+      "uncachedInputTokens": 5249,
+      "cacheReadComplete": true,
+      "cacheReadRatio": 0.6893531396105818,
+      "requestsWithCacheRead": 11,
+      "cacheHitRequestRatio": 0.9166666666666666,
+      "cacheWriteTokens": null,
+      "reasoningTokens": 0,
+      "summaryAttempts": 0,
+      "toolCalls": 0,
+      "meanRoundMs": 1211.9166666666667,
+      "medianRoundMs": 1198.0,
+      "p95RoundMs": 1606.05,
+      "totalRoundMs": 14543,
+      "warmRounds2to12": {
+        "physicalAttempts": 11,
+        "usageResponses": 11,
+        "inputTokens": 16132,
+        "outputTokens": 959,
+        "cacheReadTokens": 11648,
+        "uncachedInputTokens": 4484,
+        "cacheReadComplete": true,
+        "cacheReadRatio": 0.7220431440614927,
+        "requestsWithCacheRead": 11,
+        "cacheHitRequestRatio": 1.0,
+        "cacheWriteTokens": null,
+        "reasoningTokens": 0
+      },
+      "lastContextEpoch": 0,
+      "maxCompactedResults": 0,
+      "rawFinalQualityChecks": {
+        "bodyArea": false,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "finalQualityChecks": {
+        "bodyArea": false,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "qualityReviewRule": "身体 / 身体护理 are equivalent body-area labels; original logs preserved",
+      "finalState": {
+        "bodyArea": "UNKNOWN",
+        "budget": 180,
+        "texture": null,
+        "confirmedAllergens": [
+          "香精"
+        ],
+        "formulaStatus": "UNKNOWN"
+      }
+    },
+    {
+      "scenario": "natural",
+      "strategy": "B_FULL",
+      "plannedRounds": 12,
+      "completedRounds": 12,
+      "attemptedRounds": 12,
+      "stopped": [],
+      "physicalAttempts": 12,
+      "usageResponses": 12,
+      "inputTokens": 16831,
+      "outputTokens": 1010,
+      "cacheReadTokens": 13696,
+      "uncachedInputTokens": 3135,
+      "cacheReadComplete": true,
+      "cacheReadRatio": 0.8137365575426296,
+      "requestsWithCacheRead": 11,
+      "cacheHitRequestRatio": 0.9166666666666666,
+      "cacheWriteTokens": null,
+      "reasoningTokens": 0,
+      "summaryAttempts": 0,
+      "toolCalls": 0,
+      "meanRoundMs": 1014.4166666666666,
+      "medianRoundMs": 937.0,
+      "p95RoundMs": 1252.55,
+      "totalRoundMs": 12173,
+      "warmRounds2to12": {
+        "physicalAttempts": 11,
+        "usageResponses": 11,
+        "inputTokens": 16067,
+        "outputTokens": 917,
+        "cacheReadTokens": 13696,
+        "uncachedInputTokens": 2371,
+        "cacheReadComplete": true,
+        "cacheReadRatio": 0.8524304475010892,
+        "requestsWithCacheRead": 11,
+        "cacheHitRequestRatio": 1.0,
+        "cacheWriteTokens": null,
+        "reasoningTokens": 0
+      },
+      "lastContextEpoch": 0,
+      "maxCompactedResults": 0,
+      "rawFinalQualityChecks": {
+        "bodyArea": false,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "finalQualityChecks": {
+        "bodyArea": true,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "qualityReviewRule": "身体 / 身体护理 are equivalent body-area labels; original logs preserved",
+      "finalState": {
+        "bodyArea": "身体护理",
+        "budget": 180,
+        "texture": null,
+        "confirmedAllergens": [
+          "香精"
+        ],
+        "formulaStatus": "UNKNOWN"
+      }
+    },
+    {
+      "scenario": "natural",
+      "strategy": "C_LAYERED",
+      "plannedRounds": 12,
+      "completedRounds": 12,
+      "attemptedRounds": 12,
+      "stopped": [],
+      "physicalAttempts": 12,
+      "usageResponses": 12,
+      "inputTokens": 16414,
+      "outputTokens": 950,
+      "cacheReadTokens": 13440,
+      "uncachedInputTokens": 2974,
+      "cacheReadComplete": true,
+      "cacheReadRatio": 0.818813208236871,
+      "requestsWithCacheRead": 11,
+      "cacheHitRequestRatio": 0.9166666666666666,
+      "cacheWriteTokens": null,
+      "reasoningTokens": 0,
+      "summaryAttempts": 0,
+      "toolCalls": 0,
+      "meanRoundMs": 1139.1666666666667,
+      "medianRoundMs": 1076.0,
+      "p95RoundMs": 1376.35,
+      "totalRoundMs": 13670,
+      "warmRounds2to12": {
+        "physicalAttempts": 11,
+        "usageResponses": 11,
+        "inputTokens": 15648,
+        "outputTokens": 864,
+        "cacheReadTokens": 13440,
+        "uncachedInputTokens": 2208,
+        "cacheReadComplete": true,
+        "cacheReadRatio": 0.8588957055214724,
+        "requestsWithCacheRead": 11,
+        "cacheHitRequestRatio": 1.0,
+        "cacheWriteTokens": null,
+        "reasoningTokens": 0
+      },
+      "lastContextEpoch": 0,
+      "maxCompactedResults": 0,
+      "rawFinalQualityChecks": {
+        "bodyArea": false,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "finalQualityChecks": {
+        "bodyArea": true,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "qualityReviewRule": "身体 / 身体护理 are equivalent body-area labels; original logs preserved",
+      "finalState": {
+        "bodyArea": "身体护理",
+        "budget": 180,
+        "texture": null,
+        "confirmedAllergens": [
+          "香精"
+        ],
+        "formulaStatus": "UNKNOWN"
+      }
+    },
+    {
+      "scenario": "tool",
+      "strategy": "A_20",
+      "plannedRounds": 12,
+      "completedRounds": 12,
+      "attemptedRounds": 12,
+      "stopped": [],
+      "physicalAttempts": 19,
+      "usageResponses": 19,
+      "inputTokens": 44274,
+      "outputTokens": 1201,
+      "cacheReadTokens": 21760,
+      "uncachedInputTokens": 22514,
+      "cacheReadComplete": true,
+      "cacheReadRatio": 0.49148484437819034,
+      "requestsWithCacheRead": 18,
+      "cacheHitRequestRatio": 0.9473684210526315,
+      "cacheWriteTokens": null,
+      "reasoningTokens": 0,
+      "summaryAttempts": 0,
+      "toolCalls": 7,
+      "meanRoundMs": 1447.5,
+      "medianRoundMs": 1569.5,
+      "p95RoundMs": 1836.1,
+      "totalRoundMs": 17370,
+      "warmRounds2to12": {
+        "physicalAttempts": 17,
+        "usageResponses": 17,
+        "inputTokens": 42228,
+        "outputTokens": 1079,
+        "cacheReadTokens": 20992,
+        "uncachedInputTokens": 21236,
+        "cacheReadComplete": true,
+        "cacheReadRatio": 0.49711092166335136,
+        "requestsWithCacheRead": 17,
+        "cacheHitRequestRatio": 1.0,
+        "cacheWriteTokens": null,
+        "reasoningTokens": 0
+      },
+      "lastContextEpoch": 0,
+      "maxCompactedResults": 0,
+      "rawFinalQualityChecks": {
+        "bodyArea": false,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "finalQualityChecks": {
+        "bodyArea": false,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "qualityReviewRule": "身体 / 身体护理 are equivalent body-area labels; original logs preserved",
+      "finalState": {
+        "bodyArea": "UNKNOWN",
+        "budget": 180,
+        "texture": null,
+        "confirmedAllergens": [
+          "香精"
+        ],
+        "formulaStatus": "UNKNOWN"
+      }
+    },
+    {
+      "scenario": "tool",
+      "strategy": "B_FULL",
+      "plannedRounds": 12,
+      "completedRounds": 12,
+      "attemptedRounds": 12,
+      "stopped": [],
+      "physicalAttempts": 18,
+      "usageResponses": 18,
+      "inputTokens": 50053,
+      "outputTokens": 1304,
+      "cacheReadTokens": 44288,
+      "uncachedInputTokens": 5765,
+      "cacheReadComplete": true,
+      "cacheReadRatio": 0.8848220885860988,
+      "requestsWithCacheRead": 17,
+      "cacheHitRequestRatio": 0.9444444444444444,
+      "cacheWriteTokens": null,
+      "reasoningTokens": 0,
+      "summaryAttempts": 0,
+      "toolCalls": 6,
+      "meanRoundMs": 1542.75,
+      "medianRoundMs": 1599.5,
+      "p95RoundMs": 2109.7,
+      "totalRoundMs": 18513,
+      "warmRounds2to12": {
+        "physicalAttempts": 16,
+        "usageResponses": 16,
+        "inputTokens": 48009,
+        "outputTokens": 1169,
+        "cacheReadTokens": 43520,
+        "uncachedInputTokens": 4489,
+        "cacheReadComplete": true,
+        "cacheReadRatio": 0.9064966985356913,
+        "requestsWithCacheRead": 16,
+        "cacheHitRequestRatio": 1.0,
+        "cacheWriteTokens": null,
+        "reasoningTokens": 0
+      },
+      "lastContextEpoch": 0,
+      "maxCompactedResults": 0,
+      "rawFinalQualityChecks": {
+        "bodyArea": false,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "finalQualityChecks": {
+        "bodyArea": true,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "qualityReviewRule": "身体 / 身体护理 are equivalent body-area labels; original logs preserved",
+      "finalState": {
+        "bodyArea": "身体护理",
+        "budget": 180,
+        "texture": null,
+        "confirmedAllergens": [
+          "香精"
+        ],
+        "formulaStatus": "UNKNOWN"
+      }
+    },
+    {
+      "scenario": "tool",
+      "strategy": "C_LAYERED",
+      "plannedRounds": 12,
+      "completedRounds": 12,
+      "attemptedRounds": 12,
+      "stopped": [],
+      "physicalAttempts": 18,
+      "usageResponses": 18,
+      "inputTokens": 45215,
+      "outputTokens": 1342,
+      "cacheReadTokens": 36096,
+      "uncachedInputTokens": 9119,
+      "cacheReadComplete": true,
+      "cacheReadRatio": 0.7983191418776955,
+      "requestsWithCacheRead": 17,
+      "cacheHitRequestRatio": 0.9444444444444444,
+      "cacheWriteTokens": null,
+      "reasoningTokens": 0,
+      "summaryAttempts": 0,
+      "toolCalls": 6,
+      "meanRoundMs": 1612.5,
+      "medianRoundMs": 1401.0,
+      "p95RoundMs": 2401.7999999999997,
+      "totalRoundMs": 19350,
+      "warmRounds2to12": {
+        "physicalAttempts": 16,
+        "usageResponses": 16,
+        "inputTokens": 43171,
+        "outputTokens": 1207,
+        "cacheReadTokens": 35328,
+        "uncachedInputTokens": 7843,
+        "cacheReadComplete": true,
+        "cacheReadRatio": 0.8183271177410761,
+        "requestsWithCacheRead": 16,
+        "cacheHitRequestRatio": 1.0,
+        "cacheWriteTokens": null,
+        "reasoningTokens": 0
+      },
+      "lastContextEpoch": 0,
+      "maxCompactedResults": 3,
+      "rawFinalQualityChecks": {
+        "bodyArea": false,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "finalQualityChecks": {
+        "bodyArea": true,
+        "budget": true,
+        "textureWithdrawn": true,
+        "confirmedAllergen": true,
+        "formulaUnknown": true
+      },
+      "qualityReviewRule": "身体 / 身体护理 are equivalent body-area labels; original logs preserved",
+      "finalState": {
+        "bodyArea": "身体护理",
+        "budget": 180,
+        "texture": null,
+        "confirmedAllergens": [
+          "香精"
+        ],
+        "formulaStatus": "UNKNOWN"
+      }
+    }
+  ],
+  "matchedComparisons": [
+    {
+      "scenario": "natural",
+      "baseline": "A_20",
+      "commonCompletedRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineInputTokens": 16897,
+      "currentInputTokens": 16414,
+      "inputReductionRatio": 0.028584955909332965,
+      "baselineUncachedInputTokens": 5249,
+      "currentUncachedInputTokens": 2974,
+      "baselineOutputTokens": 1058,
+      "currentOutputTokens": 950,
+      "baselineTotalMs": 14543,
+      "currentTotalMs": 13670,
+      "latencyReductionRatio": 0.0600288798734786,
+      "baselineReadRatio": 0.6893531396105818,
+      "currentReadRatio": 0.818813208236871,
+      "cacheReadDifferencePercentagePoints": 12.946006862628924
+    },
+    {
+      "scenario": "natural",
+      "baseline": "B_FULL",
+      "commonCompletedRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineInputTokens": 16831,
+      "currentInputTokens": 16414,
+      "inputReductionRatio": 0.02477571148476021,
+      "baselineUncachedInputTokens": 3135,
+      "currentUncachedInputTokens": 2974,
+      "baselineOutputTokens": 1010,
+      "currentOutputTokens": 950,
+      "baselineTotalMs": 12173,
+      "currentTotalMs": 13670,
+      "latencyReductionRatio": -0.122977080423889,
+      "baselineReadRatio": 0.8137365575426296,
+      "currentReadRatio": 0.818813208236871,
+      "cacheReadDifferencePercentagePoints": 0.5076650694241347
+    },
+    {
+      "scenario": "tool",
+      "baseline": "A_20",
+      "commonCompletedRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineInputTokens": 44274,
+      "currentInputTokens": 45215,
+      "inputReductionRatio": -0.021254009124994422,
+      "baselineUncachedInputTokens": 22514,
+      "currentUncachedInputTokens": 9119,
+      "baselineOutputTokens": 1201,
+      "currentOutputTokens": 1342,
+      "baselineTotalMs": 17370,
+      "currentTotalMs": 19350,
+      "latencyReductionRatio": -0.11398963730569944,
+      "baselineReadRatio": 0.49148484437819034,
+      "currentReadRatio": 0.7983191418776955,
+      "cacheReadDifferencePercentagePoints": 30.683429749950513
+    },
+    {
+      "scenario": "tool",
+      "baseline": "B_FULL",
+      "commonCompletedRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineInputTokens": 50053,
+      "currentInputTokens": 45215,
+      "inputReductionRatio": 0.09665754300441531,
+      "baselineUncachedInputTokens": 5765,
+      "currentUncachedInputTokens": 9119,
+      "baselineOutputTokens": 1304,
+      "currentOutputTokens": 1342,
+      "baselineTotalMs": 18513,
+      "currentTotalMs": 19350,
+      "latencyReductionRatio": -0.04521147301895967,
+      "baselineReadRatio": 0.8848220885860988,
+      "currentReadRatio": 0.7983191418776955,
+      "cacheReadDifferencePercentagePoints": -8.650294670840331
+    }
+  ],
+  "execution": {
+    "elapsedMs": 97516,
+    "toolCalls": [
+      {
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 1
+      },
+      {
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 1
+      },
+      {
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 1
+      },
+      {
+        "strategy": "B_FULL",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool",
+        "turn": 2
+      },
+      {
+        "strategy": "A_20",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool",
+        "turn": 2
+      },
+      {
+        "strategy": "C_LAYERED",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool",
+        "turn": 2
+      },
+      {
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 3
+      },
+      {
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 3
+      },
+      {
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 3
+      },
+      {
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 6
+      },
+      {
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 6
+      },
+      {
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 6
+      },
+      {
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 8
+      },
+      {
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 8
+      },
+      {
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 8
+      },
+      {
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 10
+      },
+      {
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 10
+      },
+      {
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool",
+        "turn": 10
+      },
+      {
+        "strategy": "A_20",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool",
+        "turn": 12
+      }
+    ],
+    "attemptedBusinessTurns": 72,
+    "physicalAttempts": 91,
+    "inputTokensObserved": 189684,
+    "outputTokensObserved": 6865
+  }
+}

@@ -20,6 +20,8 @@ import org.springframework.stereotype.Service;
 /** 图片仅用于本次请求；模型提供外观线索，护理资料来自现有检索结果。 */
 @Service
 public class AcnePhotoService {
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    com.skincarecopilot.context.ContextPolicy contextPolicy=com.skincarecopilot.context.ContextPolicy.defaults();
     private static final int MAX_BYTES = 5 * 1024 * 1024;
     private final ProfileService profiles;
     private final ChatService chat;
@@ -85,6 +87,19 @@ public class AcnePhotoService {
         return new ChatResponse(answer, null, sources);
     }
     private String callModel(URI uri, JsonNode body) throws Exception {
+        if(contextPolicy.enabled()){
+            boolean image=body.toString().contains("image_url");
+            // Image pixels have provider-specific accounting. Bound wire size separately; do not call bytes image tokens.
+            int wire=com.skincarecopilot.context.ContextBudget.estimate(body.toString());
+            if(image){
+                if(wire>8*1024*1024)throw new com.skincarecopilot.context.ContextLimitException();
+                long text=256;for(var message:body.path("messages"))for(var part:message.path("content"))if(part.path("type").asText().equals("text"))text+=com.skincarecopilot.context.ContextBudget.estimate(part.path("text").asText());
+                if(text>contextPolicy.inputLimit())throw new com.skincarecopilot.context.ContextLimitException();
+                org.slf4j.LoggerFactory.getLogger(AcnePhotoService.class).info("context role=PHOTO imageInputTokens=UNKNOWN estimatedTextBytes={} wireBytes={}",text,wire);
+            }
+            else if(wire+256>contextPolicy.inputLimit())throw new com.skincarecopilot.context.ContextLimitException();
+            ((com.fasterxml.jackson.databind.node.ObjectNode)body).put("max_tokens",contextPolicy.outputTokens());
+        }
         var request=HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(75)).header("Authorization","Bearer "+key)
                 .header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))).build();
         var response=http.send(request,HttpResponse.BodyHandlers.ofString());

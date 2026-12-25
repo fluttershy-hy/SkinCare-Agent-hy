@@ -1,0 +1,15 @@
+{
+  "driver_test": "PromptCacheBenefitLiveTest",
+  "driver_exit_code": 0,
+  "business_requests": 192,
+  "usage_totals_including_separate_probes": {
+    "abc_calls": 313,
+    "probe_calls": 4,
+    "diagnostic_calls": 1,
+    "total_real_calls": 318,
+    "total_input_tokens": 681280,
+    "total_output_tokens": 50049
+  },
+  "gateway_stopped": true,
+  "no_pricing_applied": true
+}

@@ -1,0 +1,8 @@
+{
+  "base": "c2175819fad8c8e259f9f9ae04d4587748471a43",
+  "branch": "feature/context-management",
+  "scope": "stages1-4 uncommitted implementation",
+  "sourceSha256": "b6f365155889e619bac5666d81883a162f0a8a06dc50ffff4e6598500d004556",
+  "hashedPaths": "src/** lexicographic, pom.xml, .env.example",
+  "sourceFiles": 225
+}

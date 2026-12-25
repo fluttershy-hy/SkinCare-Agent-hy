@@ -1,0 +1,38 @@
+[
+  {
+    "strategy": "A_OLD_20",
+    "runs": 30,
+    "completed": 0,
+    "controlledStops": 24,
+    "summaryCalls": 0,
+    "estimatedInputBytes": 3720687,
+    "estimatedOutputBytes": 16359
+  },
+  {
+    "strategy": "B_FULL_RAW",
+    "runs": 30,
+    "completed": 0,
+    "controlledStops": 30,
+    "summaryCalls": 0,
+    "estimatedInputBytes": 1625486,
+    "estimatedOutputBytes": 8740
+  },
+  {
+    "strategy": "C_L0_L2",
+    "runs": 30,
+    "completed": 0,
+    "controlledStops": 30,
+    "summaryCalls": 0,
+    "estimatedInputBytes": 3917548,
+    "estimatedOutputBytes": 19862
+  },
+  {
+    "strategy": "D_LAYERED",
+    "runs": 30,
+    "completed": 30,
+    "controlledStops": 0,
+    "summaryCalls": 48,
+    "estimatedInputBytes": 6045673,
+    "estimatedOutputBytes": 46269
+  }
+]

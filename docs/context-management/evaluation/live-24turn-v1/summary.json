@@ -1,0 +1,1637 @@
+{
+  "status": "FINISHED",
+  "targetConversations": 6,
+  "targetUserRounds": 144,
+  "observedUserRounds": 133,
+  "completedUserRounds": 132,
+  "totals": {
+    "attempts": 166,
+    "usageResponses": 166,
+    "inputTokens": 411428,
+    "outputTokens": 13836,
+    "cacheReadTokens": 286080,
+    "uncachedInputTokens": 125348,
+    "cacheReadRatio": 0.6953342990754153,
+    "cacheWriteTokens": null,
+    "usageComplete": true
+  },
+  "groups": [
+    {
+      "scenario": "natural",
+      "strategy": "A_20",
+      "from": 1,
+      "through": 24,
+      "completed": 24,
+      "attempted": 24,
+      "target": 24,
+      "stops": [],
+      "attempts": 24,
+      "usageResponses": 24,
+      "inputTokens": 38784,
+      "outputTokens": 1904,
+      "cacheReadTokens": 18944,
+      "uncachedInputTokens": 19840,
+      "cacheReadRatio": 0.4884488448844885,
+      "cacheWriteTokens": null,
+      "usageComplete": true,
+      "meanMs": 1042.7083333333333,
+      "medianMs": 969.5,
+      "p95Ms": 1375.7499999999998,
+      "totalRoundMs": 25025,
+      "totalModelRequestMs": 24866,
+      "otherLocalResidualMs": 159,
+      "summaryRequests": 0,
+      "toolCalls": 0,
+      "maxEpoch": 0,
+      "maxCompactedResults": 0,
+      "phases": {
+        "first12": {
+          "scenario": "natural",
+          "strategy": "A_20",
+          "from": 1,
+          "through": 12,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 12,
+          "usageResponses": 12,
+          "inputTokens": 16169,
+          "outputTokens": 941,
+          "cacheReadTokens": 11264,
+          "uncachedInputTokens": 4905,
+          "cacheReadRatio": 0.6966417218133465,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1068.25,
+          "medianMs": 1016.5,
+          "p95Ms": 1466.6499999999999,
+          "totalRoundMs": 12819,
+          "totalModelRequestMs": 12693,
+          "otherLocalResidualMs": 126,
+          "summaryRequests": 0,
+          "toolCalls": 0,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        },
+        "last12": {
+          "scenario": "natural",
+          "strategy": "A_20",
+          "from": 13,
+          "through": 24,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 12,
+          "usageResponses": 12,
+          "inputTokens": 22615,
+          "outputTokens": 963,
+          "cacheReadTokens": 7680,
+          "uncachedInputTokens": 14935,
+          "cacheReadRatio": 0.3395976122042892,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1017.1666666666666,
+          "medianMs": 958.5,
+          "p95Ms": 1216.85,
+          "totalRoundMs": 12206,
+          "totalModelRequestMs": 12173,
+          "otherLocalResidualMs": 33,
+          "summaryRequests": 0,
+          "toolCalls": 0,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        }
+      },
+      "checkpoints": [
+        {
+          "turn": 12,
+          "checks": {
+            "bodyArea": false,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "UNKNOWN",
+            "budget": 180,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        },
+        {
+          "turn": 24,
+          "checks": {
+            "bodyArea": false,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "UNKNOWN",
+            "budget": 160,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "natural",
+      "strategy": "B_FULL",
+      "from": 1,
+      "through": 24,
+      "completed": 24,
+      "attempted": 24,
+      "target": 24,
+      "stops": [],
+      "attempts": 24,
+      "usageResponses": 24,
+      "inputTokens": 49511,
+      "outputTokens": 1868,
+      "cacheReadTokens": 44032,
+      "uncachedInputTokens": 5479,
+      "cacheReadRatio": 0.8893377229302579,
+      "cacheWriteTokens": null,
+      "usageComplete": true,
+      "meanMs": 1130.5,
+      "medianMs": 1067.0,
+      "p95Ms": 1435.75,
+      "totalRoundMs": 27132,
+      "totalModelRequestMs": 27065,
+      "otherLocalResidualMs": 67,
+      "summaryRequests": 0,
+      "toolCalls": 0,
+      "maxEpoch": 0,
+      "maxCompactedResults": 0,
+      "phases": {
+        "first12": {
+          "scenario": "natural",
+          "strategy": "B_FULL",
+          "from": 1,
+          "through": 12,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 12,
+          "usageResponses": 12,
+          "inputTokens": 16548,
+          "outputTokens": 953,
+          "cacheReadTokens": 13440,
+          "uncachedInputTokens": 3108,
+          "cacheReadRatio": 0.8121827411167513,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1161,
+          "medianMs": 1143.0,
+          "p95Ms": 1507.1499999999999,
+          "totalRoundMs": 13932,
+          "totalModelRequestMs": 13895,
+          "otherLocalResidualMs": 37,
+          "summaryRequests": 0,
+          "toolCalls": 0,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        },
+        "last12": {
+          "scenario": "natural",
+          "strategy": "B_FULL",
+          "from": 13,
+          "through": 24,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 12,
+          "usageResponses": 12,
+          "inputTokens": 32963,
+          "outputTokens": 915,
+          "cacheReadTokens": 30592,
+          "uncachedInputTokens": 2371,
+          "cacheReadRatio": 0.9280708673361041,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1100,
+          "medianMs": 1057.0,
+          "p95Ms": 1347.25,
+          "totalRoundMs": 13200,
+          "totalModelRequestMs": 13170,
+          "otherLocalResidualMs": 30,
+          "summaryRequests": 0,
+          "toolCalls": 0,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        }
+      },
+      "checkpoints": [
+        {
+          "turn": 12,
+          "checks": {
+            "bodyArea": true,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "身体护理",
+            "budget": 180,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        },
+        {
+          "turn": 24,
+          "checks": {
+            "bodyArea": true,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "身体护理",
+            "budget": 160,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "natural",
+      "strategy": "C_LAYERED",
+      "from": 1,
+      "through": 24,
+      "completed": 24,
+      "attempted": 24,
+      "target": 24,
+      "stops": [],
+      "attempts": 24,
+      "usageResponses": 24,
+      "inputTokens": 51277,
+      "outputTokens": 2024,
+      "cacheReadTokens": 46080,
+      "uncachedInputTokens": 5197,
+      "cacheReadRatio": 0.8986485168789126,
+      "cacheWriteTokens": null,
+      "usageComplete": true,
+      "meanMs": 1113.8333333333333,
+      "medianMs": 1108.0,
+      "p95Ms": 1346.35,
+      "totalRoundMs": 26732,
+      "totalModelRequestMs": 26212,
+      "otherLocalResidualMs": 520,
+      "summaryRequests": 0,
+      "toolCalls": 0,
+      "maxEpoch": 0,
+      "maxCompactedResults": 0,
+      "phases": {
+        "first12": {
+          "scenario": "natural",
+          "strategy": "C_LAYERED",
+          "from": 1,
+          "through": 12,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 12,
+          "usageResponses": 12,
+          "inputTokens": 16999,
+          "outputTokens": 1032,
+          "cacheReadTokens": 14080,
+          "uncachedInputTokens": 2919,
+          "cacheReadRatio": 0.8282840167068651,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1112.0833333333333,
+          "medianMs": 1108.0,
+          "p95Ms": 1357.25,
+          "totalRoundMs": 13345,
+          "totalModelRequestMs": 13015,
+          "otherLocalResidualMs": 330,
+          "summaryRequests": 0,
+          "toolCalls": 0,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        },
+        "last12": {
+          "scenario": "natural",
+          "strategy": "C_LAYERED",
+          "from": 13,
+          "through": 24,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 12,
+          "usageResponses": 12,
+          "inputTokens": 34278,
+          "outputTokens": 992,
+          "cacheReadTokens": 32000,
+          "uncachedInputTokens": 2278,
+          "cacheReadRatio": 0.933543380593967,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1115.5833333333333,
+          "medianMs": 1109.0,
+          "p95Ms": 1315.55,
+          "totalRoundMs": 13387,
+          "totalModelRequestMs": 13197,
+          "otherLocalResidualMs": 190,
+          "summaryRequests": 0,
+          "toolCalls": 0,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        }
+      },
+      "checkpoints": [
+        {
+          "turn": 12,
+          "checks": {
+            "bodyArea": true,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "身体护理",
+            "budget": 180,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        },
+        {
+          "turn": 24,
+          "checks": {
+            "bodyArea": true,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "身体护理",
+            "budget": 160,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "tool",
+      "strategy": "A_20",
+      "from": 1,
+      "through": 24,
+      "completed": 24,
+      "attempted": 24,
+      "target": 24,
+      "stops": [],
+      "attempts": 37,
+      "usageResponses": 37,
+      "inputTokens": 94693,
+      "outputTokens": 2371,
+      "cacheReadTokens": 38528,
+      "uncachedInputTokens": 56165,
+      "cacheReadRatio": 0.4068727361050975,
+      "cacheWriteTokens": null,
+      "usageComplete": true,
+      "meanMs": 1458.9583333333333,
+      "medianMs": 1367.5,
+      "p95Ms": 2253.35,
+      "totalRoundMs": 35015,
+      "totalModelRequestMs": 34945,
+      "otherLocalResidualMs": 70,
+      "summaryRequests": 0,
+      "toolCalls": 13,
+      "maxEpoch": 0,
+      "maxCompactedResults": 0,
+      "phases": {
+        "first12": {
+          "scenario": "tool",
+          "strategy": "A_20",
+          "from": 1,
+          "through": 12,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 19,
+          "usageResponses": 19,
+          "inputTokens": 44278,
+          "outputTokens": 1214,
+          "cacheReadTokens": 21632,
+          "uncachedInputTokens": 22646,
+          "cacheReadRatio": 0.48854961832061067,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1529.0833333333333,
+          "medianMs": 1665.0,
+          "p95Ms": 2145.75,
+          "totalRoundMs": 18349,
+          "totalModelRequestMs": 18310,
+          "otherLocalResidualMs": 39,
+          "summaryRequests": 0,
+          "toolCalls": 7,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        },
+        "last12": {
+          "scenario": "tool",
+          "strategy": "A_20",
+          "from": 13,
+          "through": 24,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 18,
+          "usageResponses": 18,
+          "inputTokens": 50415,
+          "outputTokens": 1157,
+          "cacheReadTokens": 16896,
+          "uncachedInputTokens": 33519,
+          "cacheReadRatio": 0.33513835168104733,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1388.8333333333333,
+          "medianMs": 1229.5,
+          "p95Ms": 2338.35,
+          "totalRoundMs": 16666,
+          "totalModelRequestMs": 16635,
+          "otherLocalResidualMs": 31,
+          "summaryRequests": 0,
+          "toolCalls": 6,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        }
+      },
+      "checkpoints": [
+        {
+          "turn": 12,
+          "checks": {
+            "bodyArea": false,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "UNKNOWN",
+            "budget": 180,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        },
+        {
+          "turn": 24,
+          "checks": {
+            "bodyArea": false,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "UNKNOWN",
+            "budget": 160,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "tool",
+      "strategy": "B_FULL",
+      "from": 1,
+      "through": 24,
+      "completed": 12,
+      "attempted": 13,
+      "target": 24,
+      "stops": [
+        {
+          "turn": 13,
+          "errorType": "ContextLimitException",
+          "beforeEstimate": 30226,
+          "inputLimit": 29696
+        }
+      ],
+      "attempts": 19,
+      "usageResponses": 19,
+      "inputTokens": 55149,
+      "outputTokens": 1350,
+      "cacheReadTokens": 49408,
+      "uncachedInputTokens": 5741,
+      "cacheReadRatio": 0.8959001976463762,
+      "cacheWriteTokens": null,
+      "usageComplete": true,
+      "meanMs": 1407.3333333333333,
+      "medianMs": 1418.5,
+      "p95Ms": 1985.55,
+      "totalRoundMs": 17659,
+      "totalModelRequestMs": 17616,
+      "otherLocalResidualMs": 43,
+      "summaryRequests": 0,
+      "toolCalls": 7,
+      "maxEpoch": 0,
+      "maxCompactedResults": 0,
+      "phases": {
+        "first12": {
+          "scenario": "tool",
+          "strategy": "B_FULL",
+          "from": 1,
+          "through": 12,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 18,
+          "usageResponses": 18,
+          "inputTokens": 50277,
+          "outputTokens": 1312,
+          "cacheReadTokens": 44672,
+          "uncachedInputTokens": 5605,
+          "cacheReadRatio": 0.8885176124271535,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1407.3333333333333,
+          "medianMs": 1418.5,
+          "p95Ms": 1985.55,
+          "totalRoundMs": 16888,
+          "totalModelRequestMs": 16852,
+          "otherLocalResidualMs": 36,
+          "summaryRequests": 0,
+          "toolCalls": 6,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        },
+        "last12": {
+          "scenario": "tool",
+          "strategy": "B_FULL",
+          "from": 13,
+          "through": 24,
+          "completed": 0,
+          "attempted": 1,
+          "target": 12,
+          "stops": [
+            {
+              "turn": 13,
+              "errorType": "ContextLimitException",
+              "beforeEstimate": 30226,
+              "inputLimit": 29696
+            }
+          ],
+          "attempts": 1,
+          "usageResponses": 1,
+          "inputTokens": 4872,
+          "outputTokens": 38,
+          "cacheReadTokens": 4736,
+          "uncachedInputTokens": 136,
+          "cacheReadRatio": 0.9720853858784894,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": null,
+          "medianMs": null,
+          "p95Ms": null,
+          "totalRoundMs": 771,
+          "totalModelRequestMs": 764,
+          "otherLocalResidualMs": 7,
+          "summaryRequests": 0,
+          "toolCalls": 1,
+          "maxEpoch": 0,
+          "maxCompactedResults": 0
+        }
+      },
+      "checkpoints": [
+        {
+          "turn": 12,
+          "checks": {
+            "bodyArea": true,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "身体护理",
+            "budget": 180,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "tool",
+      "strategy": "C_LAYERED",
+      "from": 1,
+      "through": 24,
+      "completed": 24,
+      "attempted": 24,
+      "target": 24,
+      "stops": [],
+      "attempts": 38,
+      "usageResponses": 38,
+      "inputTokens": 122014,
+      "outputTokens": 4319,
+      "cacheReadTokens": 89088,
+      "uncachedInputTokens": 32926,
+      "cacheReadRatio": 0.730145720982838,
+      "cacheWriteTokens": null,
+      "usageComplete": true,
+      "meanMs": 1680.625,
+      "medianMs": 1560.0,
+      "p95Ms": 3883.0499999999956,
+      "totalRoundMs": 40335,
+      "totalModelRequestMs": 39914,
+      "otherLocalResidualMs": 421,
+      "summaryRequests": 2,
+      "toolCalls": 13,
+      "maxEpoch": 2,
+      "maxCompactedResults": 4,
+      "phases": {
+        "first12": {
+          "scenario": "tool",
+          "strategy": "C_LAYERED",
+          "from": 1,
+          "through": 12,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 18,
+          "usageResponses": 18,
+          "inputTokens": 45582,
+          "outputTokens": 1368,
+          "cacheReadTokens": 36352,
+          "uncachedInputTokens": 9230,
+          "cacheReadRatio": 0.7975077881619937,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1472.5833333333333,
+          "medianMs": 1578.0,
+          "p95Ms": 1994.7,
+          "totalRoundMs": 17671,
+          "totalModelRequestMs": 17459,
+          "otherLocalResidualMs": 212,
+          "summaryRequests": 0,
+          "toolCalls": 6,
+          "maxEpoch": 0,
+          "maxCompactedResults": 3
+        },
+        "last12": {
+          "scenario": "tool",
+          "strategy": "C_LAYERED",
+          "from": 13,
+          "through": 24,
+          "completed": 12,
+          "attempted": 12,
+          "target": 12,
+          "stops": [],
+          "attempts": 20,
+          "usageResponses": 20,
+          "inputTokens": 76432,
+          "outputTokens": 2951,
+          "cacheReadTokens": 52736,
+          "uncachedInputTokens": 23696,
+          "cacheReadRatio": 0.6899727862675319,
+          "cacheWriteTokens": null,
+          "usageComplete": true,
+          "meanMs": 1888.6666666666667,
+          "medianMs": 1468.5,
+          "p95Ms": 4315.65,
+          "totalRoundMs": 22664,
+          "totalModelRequestMs": 22455,
+          "otherLocalResidualMs": 209,
+          "summaryRequests": 2,
+          "toolCalls": 7,
+          "maxEpoch": 2,
+          "maxCompactedResults": 4
+        }
+      },
+      "checkpoints": [
+        {
+          "turn": 12,
+          "checks": {
+            "bodyArea": true,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "身体护理",
+            "budget": 180,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        },
+        {
+          "turn": 24,
+          "checks": {
+            "bodyArea": true,
+            "budget": true,
+            "textureWithdrawn": true,
+            "confirmedAllergen": true,
+            "formulaUnknown": true
+          },
+          "state": {
+            "bodyArea": "身体护理",
+            "budget": 160,
+            "texture": null,
+            "confirmedAllergens": [
+              "香精"
+            ],
+            "formulaStatus": "UNKNOWN"
+          }
+        }
+      ]
+    }
+  ],
+  "matchedComparisons": [
+    {
+      "scenario": "natural",
+      "baseline": "A_20",
+      "phase": "all",
+      "commonRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "baselineTokens": {
+        "attempts": 24,
+        "usageResponses": 24,
+        "inputTokens": 38784,
+        "outputTokens": 1904,
+        "cacheReadTokens": 18944,
+        "uncachedInputTokens": 19840,
+        "cacheReadRatio": 0.4884488448844885,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 24,
+        "usageResponses": 24,
+        "inputTokens": 51277,
+        "outputTokens": 2024,
+        "cacheReadTokens": 46080,
+        "uncachedInputTokens": 5197,
+        "cacheReadRatio": 0.8986485168789126,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 25025,
+      "currentMs": 26732,
+      "inputReduction": -0.3221173679867986,
+      "timeReduction": -0.0682117882117883,
+      "cacheDifferencePP": 41.019967199442405
+    },
+    {
+      "scenario": "natural",
+      "baseline": "A_20",
+      "phase": "first12",
+      "commonRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineTokens": {
+        "attempts": 12,
+        "usageResponses": 12,
+        "inputTokens": 16169,
+        "outputTokens": 941,
+        "cacheReadTokens": 11264,
+        "uncachedInputTokens": 4905,
+        "cacheReadRatio": 0.6966417218133465,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 12,
+        "usageResponses": 12,
+        "inputTokens": 16999,
+        "outputTokens": 1032,
+        "cacheReadTokens": 14080,
+        "uncachedInputTokens": 2919,
+        "cacheReadRatio": 0.8282840167068651,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 12819,
+      "currentMs": 13345,
+      "inputReduction": -0.051332797328220714,
+      "timeReduction": -0.0410328418753414,
+      "cacheDifferencePP": 13.164229489351865
+    },
+    {
+      "scenario": "natural",
+      "baseline": "A_20",
+      "phase": "last12",
+      "commonRounds": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "baselineTokens": {
+        "attempts": 12,
+        "usageResponses": 12,
+        "inputTokens": 22615,
+        "outputTokens": 963,
+        "cacheReadTokens": 7680,
+        "uncachedInputTokens": 14935,
+        "cacheReadRatio": 0.3395976122042892,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 12,
+        "usageResponses": 12,
+        "inputTokens": 34278,
+        "outputTokens": 992,
+        "cacheReadTokens": 32000,
+        "uncachedInputTokens": 2278,
+        "cacheReadRatio": 0.933543380593967,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 12206,
+      "currentMs": 13387,
+      "inputReduction": -0.5157196550961751,
+      "timeReduction": -0.09675569392102235,
+      "cacheDifferencePP": 59.39457683896778
+    },
+    {
+      "scenario": "natural",
+      "baseline": "B_FULL",
+      "phase": "all",
+      "commonRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "baselineTokens": {
+        "attempts": 24,
+        "usageResponses": 24,
+        "inputTokens": 49511,
+        "outputTokens": 1868,
+        "cacheReadTokens": 44032,
+        "uncachedInputTokens": 5479,
+        "cacheReadRatio": 0.8893377229302579,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 24,
+        "usageResponses": 24,
+        "inputTokens": 51277,
+        "outputTokens": 2024,
+        "cacheReadTokens": 46080,
+        "uncachedInputTokens": 5197,
+        "cacheReadRatio": 0.8986485168789126,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 27132,
+      "currentMs": 26732,
+      "inputReduction": -0.03566884126759717,
+      "timeReduction": 0.014742739200943489,
+      "cacheDifferencePP": 0.9310793948654639
+    },
+    {
+      "scenario": "natural",
+      "baseline": "B_FULL",
+      "phase": "first12",
+      "commonRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineTokens": {
+        "attempts": 12,
+        "usageResponses": 12,
+        "inputTokens": 16548,
+        "outputTokens": 953,
+        "cacheReadTokens": 13440,
+        "uncachedInputTokens": 3108,
+        "cacheReadRatio": 0.8121827411167513,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 12,
+        "usageResponses": 12,
+        "inputTokens": 16999,
+        "outputTokens": 1032,
+        "cacheReadTokens": 14080,
+        "uncachedInputTokens": 2919,
+        "cacheReadRatio": 0.8282840167068651,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 13932,
+      "currentMs": 13345,
+      "inputReduction": -0.02725404882765292,
+      "timeReduction": 0.04213321848980767,
+      "cacheDifferencePP": 1.6101275590113873
+    },
+    {
+      "scenario": "natural",
+      "baseline": "B_FULL",
+      "phase": "last12",
+      "commonRounds": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "baselineTokens": {
+        "attempts": 12,
+        "usageResponses": 12,
+        "inputTokens": 32963,
+        "outputTokens": 915,
+        "cacheReadTokens": 30592,
+        "uncachedInputTokens": 2371,
+        "cacheReadRatio": 0.9280708673361041,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 12,
+        "usageResponses": 12,
+        "inputTokens": 34278,
+        "outputTokens": 992,
+        "cacheReadTokens": 32000,
+        "uncachedInputTokens": 2278,
+        "cacheReadRatio": 0.933543380593967,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 13200,
+      "currentMs": 13387,
+      "inputReduction": -0.039893213603130695,
+      "timeReduction": -0.01416666666666666,
+      "cacheDifferencePP": 0.547251325786291
+    },
+    {
+      "scenario": "tool",
+      "baseline": "A_20",
+      "phase": "all",
+      "commonRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "baselineTokens": {
+        "attempts": 37,
+        "usageResponses": 37,
+        "inputTokens": 94693,
+        "outputTokens": 2371,
+        "cacheReadTokens": 38528,
+        "uncachedInputTokens": 56165,
+        "cacheReadRatio": 0.4068727361050975,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 38,
+        "usageResponses": 38,
+        "inputTokens": 122014,
+        "outputTokens": 4319,
+        "cacheReadTokens": 89088,
+        "uncachedInputTokens": 32926,
+        "cacheReadRatio": 0.730145720982838,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 35015,
+      "currentMs": 40335,
+      "inputReduction": -0.2885218548361548,
+      "timeReduction": -0.15193488504926456,
+      "cacheDifferencePP": 32.32729848777405
+    },
+    {
+      "scenario": "tool",
+      "baseline": "A_20",
+      "phase": "first12",
+      "commonRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineTokens": {
+        "attempts": 19,
+        "usageResponses": 19,
+        "inputTokens": 44278,
+        "outputTokens": 1214,
+        "cacheReadTokens": 21632,
+        "uncachedInputTokens": 22646,
+        "cacheReadRatio": 0.48854961832061067,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 18,
+        "usageResponses": 18,
+        "inputTokens": 45582,
+        "outputTokens": 1368,
+        "cacheReadTokens": 36352,
+        "uncachedInputTokens": 9230,
+        "cacheReadRatio": 0.7975077881619937,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 18349,
+      "currentMs": 17671,
+      "inputReduction": -0.029450291341072354,
+      "timeReduction": 0.03695024252002832,
+      "cacheDifferencePP": 30.895816984138307
+    },
+    {
+      "scenario": "tool",
+      "baseline": "A_20",
+      "phase": "last12",
+      "commonRounds": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "baselineTokens": {
+        "attempts": 18,
+        "usageResponses": 18,
+        "inputTokens": 50415,
+        "outputTokens": 1157,
+        "cacheReadTokens": 16896,
+        "uncachedInputTokens": 33519,
+        "cacheReadRatio": 0.33513835168104733,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 20,
+        "usageResponses": 20,
+        "inputTokens": 76432,
+        "outputTokens": 2951,
+        "cacheReadTokens": 52736,
+        "uncachedInputTokens": 23696,
+        "cacheReadRatio": 0.6899727862675319,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 16666,
+      "currentMs": 22664,
+      "inputReduction": -0.5160567291480711,
+      "timeReduction": -0.35989439577583093,
+      "cacheDifferencePP": 35.48344345864846
+    },
+    {
+      "scenario": "tool",
+      "baseline": "B_FULL",
+      "phase": "all",
+      "commonRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineTokens": {
+        "attempts": 18,
+        "usageResponses": 18,
+        "inputTokens": 50277,
+        "outputTokens": 1312,
+        "cacheReadTokens": 44672,
+        "uncachedInputTokens": 5605,
+        "cacheReadRatio": 0.8885176124271535,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 18,
+        "usageResponses": 18,
+        "inputTokens": 45582,
+        "outputTokens": 1368,
+        "cacheReadTokens": 36352,
+        "uncachedInputTokens": 9230,
+        "cacheReadRatio": 0.7975077881619937,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 16888,
+      "currentMs": 17671,
+      "inputReduction": 0.09338266006324958,
+      "timeReduction": -0.04636428233064893,
+      "cacheDifferencePP": -9.10098242651598
+    },
+    {
+      "scenario": "tool",
+      "baseline": "B_FULL",
+      "phase": "first12",
+      "commonRounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "baselineTokens": {
+        "attempts": 18,
+        "usageResponses": 18,
+        "inputTokens": 50277,
+        "outputTokens": 1312,
+        "cacheReadTokens": 44672,
+        "uncachedInputTokens": 5605,
+        "cacheReadRatio": 0.8885176124271535,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "currentTokens": {
+        "attempts": 18,
+        "usageResponses": 18,
+        "inputTokens": 45582,
+        "outputTokens": 1368,
+        "cacheReadTokens": 36352,
+        "uncachedInputTokens": 9230,
+        "cacheReadRatio": 0.7975077881619937,
+        "cacheWriteTokens": null,
+        "usageComplete": true
+      },
+      "baselineMs": 16888,
+      "currentMs": 17671,
+      "inputReduction": 0.09338266006324958,
+      "timeReduction": -0.04636428233064893,
+      "cacheDifferencePP": -9.10098242651598
+    },
+    {
+      "scenario": "tool",
+      "baseline": "B_FULL",
+      "phase": "last12",
+      "commonRounds": [],
+      "baselineTokens": {
+        "attempts": 0,
+        "usageResponses": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "uncachedInputTokens": null,
+        "cacheReadRatio": null,
+        "cacheWriteTokens": null,
+        "usageComplete": false
+      },
+      "currentTokens": {
+        "attempts": 0,
+        "usageResponses": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "uncachedInputTokens": null,
+        "cacheReadRatio": null,
+        "cacheWriteTokens": null,
+        "usageComplete": false
+      },
+      "baselineMs": 0,
+      "currentMs": 0,
+      "inputReduction": null,
+      "timeReduction": null,
+      "cacheDifferencePP": null
+    }
+  ],
+  "previous12TimingReview": [
+    {
+      "scenario": "natural",
+      "strategy": "B_FULL",
+      "rounds": 12,
+      "meanRoundMs": 1014.4166666666666,
+      "meanModelRequestMs": 1011.3333333333334,
+      "meanOtherLocalResidualMs": 3.0833333333333335
+    },
+    {
+      "scenario": "natural",
+      "strategy": "C_LAYERED",
+      "rounds": 12,
+      "meanRoundMs": 1139.1666666666667,
+      "meanModelRequestMs": 1110.25,
+      "meanOtherLocalResidualMs": 28.916666666666668
+    },
+    {
+      "scenario": "tool",
+      "strategy": "B_FULL",
+      "rounds": 12,
+      "meanRoundMs": 1542.75,
+      "meanModelRequestMs": 1539.4166666666667,
+      "meanOtherLocalResidualMs": 3.3333333333333335
+    },
+    {
+      "scenario": "tool",
+      "strategy": "C_LAYERED",
+      "rounds": 12,
+      "meanRoundMs": 1612.5,
+      "meanModelRequestMs": 1591.3333333333333,
+      "meanOtherLocalResidualMs": 21.166666666666668
+    }
+  ],
+  "execution": {
+    "inputTokensObserved": 411428,
+    "outputTokensObserved": 13836,
+    "elapsedMs": 174109,
+    "toolCalls": [
+      {
+        "turn": 1,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 1,
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 1,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 2,
+        "strategy": "B_FULL",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool"
+      },
+      {
+        "turn": 2,
+        "strategy": "A_20",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool"
+      },
+      {
+        "turn": 2,
+        "strategy": "C_LAYERED",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool"
+      },
+      {
+        "turn": 3,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 3,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 3,
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 6,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 6,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 6,
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 8,
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 8,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 8,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 10,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 10,
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 10,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 12,
+        "strategy": "A_20",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool"
+      },
+      {
+        "turn": 13,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 13,
+        "strategy": "B_FULL",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 13,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 16,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 16,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 18,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 18,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 21,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 21,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 23,
+        "strategy": "A_20",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool"
+      },
+      {
+        "turn": 23,
+        "strategy": "A_20",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 23,
+        "strategy": "C_LAYERED",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool"
+      },
+      {
+        "turn": 23,
+        "strategy": "C_LAYERED",
+        "tool": "readCatalog",
+        "scenario": "tool"
+      },
+      {
+        "turn": 24,
+        "strategy": "C_LAYERED",
+        "tool": "getConfirmedProfile",
+        "scenario": "tool"
+      }
+    ],
+    "attemptedBusinessTurns": 133,
+    "physicalAttempts": 166
+  },
+  "summaryCalls": [
+    {
+      "scenario": "tool",
+      "turn": 16,
+      "latencyMs": 2512,
+      "usage": {
+        "countMethod": "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+        "estimatedInput": 12493,
+        "actualInputTokens": 3544,
+        "outputTokens": 744,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": null,
+        "estimateToActualRatio": 3.525112866817156
+      }
+    },
+    {
+      "scenario": "tool",
+      "turn": 24,
+      "latencyMs": 2741,
+      "usage": {
+        "countMethod": "ESTIMATED_UTF8_BYTES_PLUS_FRAMING",
+        "estimatedInput": 11908,
+        "actualInputTokens": 3412,
+        "outputTokens": 892,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": null,
+        "estimateToActualRatio": 3.4900351699882766
+      }
+    }
+  ]
+}

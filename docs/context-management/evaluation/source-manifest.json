@@ -1,0 +1,8 @@
+{
+  "base": "c2175819fad8c8e259f9f9ae04d4587748471a43",
+  "branch": "feature/context-management",
+  "sourceSha256": "cad4a6ba3c9a06c35826affa35b9d67e79792a5f9b589a575a7548d8e152eb95",
+  "hashedPaths": "src/**, pom.xml, .env.example; stable lexicographic src order",
+  "sourceFiles": 210,
+  "paidCallsExecuted": false
+}

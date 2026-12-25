@@ -1,0 +1,9 @@
+{
+  "test": "PromptCacheBenefitLiveTest",
+  "exit_code": 0,
+  "business_requests": 64,
+  "physical_calls": 110,
+  "thinking_mode": "DISABLED",
+  "strategy": "C",
+  "gateway_stopped": true
+}

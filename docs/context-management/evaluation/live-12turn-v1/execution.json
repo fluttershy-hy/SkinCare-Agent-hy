@@ -1,0 +1,103 @@
+{
+  "elapsedMs" : 97516,
+  "toolCalls" : [ {
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 1
+  }, {
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 1
+  }, {
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 1
+  }, {
+    "strategy" : "B_FULL",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool",
+    "turn" : 2
+  }, {
+    "strategy" : "A_20",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool",
+    "turn" : 2
+  }, {
+    "strategy" : "C_LAYERED",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool",
+    "turn" : 2
+  }, {
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 3
+  }, {
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 3
+  }, {
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 3
+  }, {
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 6
+  }, {
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 6
+  }, {
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 6
+  }, {
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 8
+  }, {
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 8
+  }, {
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 8
+  }, {
+    "strategy" : "C_LAYERED",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 10
+  }, {
+    "strategy" : "B_FULL",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 10
+  }, {
+    "strategy" : "A_20",
+    "tool" : "readCatalog",
+    "scenario" : "tool",
+    "turn" : 10
+  }, {
+    "strategy" : "A_20",
+    "tool" : "getConfirmedProfile",
+    "scenario" : "tool",
+    "turn" : 12
+  } ],
+  "attemptedBusinessTurns" : 72,
+  "physicalAttempts" : 91,
+  "inputTokensObserved" : 189684,
+  "outputTokensObserved" : 6865
+}

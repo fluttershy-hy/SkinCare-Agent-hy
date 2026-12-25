@@ -1,0 +1,160 @@
+{
+  "created_at": "2026-12-24T11:04:51.405161+00:00",
+  "scope": "read-only audit; no tests or paid model calls executed for this plan",
+  "baseline_head": "c2175819fad8c8e259f9f9ae04d4587748471a43",
+  "worktree_uncommitted": true,
+  "historical_regression": {
+    "tests": 241,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 9,
+    "passed": 232
+  },
+  "sources": [
+    {
+      "path": "/workspace/attachments/730be45e-6975-4d03-a135-b16eddde4cb5/Agent上下文管理_代码AI实施Prompt.md",
+      "sha256": "f671b36a440d2aec994b83b7c260c4d53e9178cadf03d2de1a760d3cd0f190f8"
+    },
+    {
+      "path": "/workspace/attachments/e5bd74e4-27bd-4b43-af02-493611894b82/Agent_上下文管理与压缩_整理版.docx",
+      "sha256": "7be4dd5fa1b7033b302153b01d7a57c5231cda5cab460d8aea2fef1b92eb8488"
+    },
+    {
+      "path": "/workspace/SkinCare-Agent-context/docs/context-management/evaluation/summary-tail-prefix/regression.json",
+      "sha256": "7ccaf89e8d559f236cdff846ed04c360bcffac2dbfdaa22c86ed168dfff4b879"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "area": "L0已有投影和预算",
+      "verified_scope": "合法JSON、Unicode、总工具预算、原始配方保留、已确认画像不截断、每次工具往返检查",
+      "evidence_paths": [
+        "src/test/java/com/skincarecopilot/context/ContextGuardTest.java",
+        "src/test/java/com/skincarecopilot/context/ContextToolLoopTest.java"
+      ],
+      "reuse_policy": "组件逻辑不变则不新增同类单测、不重复模型调用",
+      "limitations": "没有证明通用持久EvidenceStore、跨重启补读或所有入口的完整治理"
+    },
+    {
+      "id": "E02",
+      "area": "L1稳定序列化",
+      "verified_scope": "实际HTTP中系统和工具schema稳定、不同用户动态输入不授予额外工具、不发送伪造缓存断点",
+      "evidence_paths": [
+        "src/test/java/com/skincarecopilot/context/ContextPrefixHttpTest.java",
+        "src/test/java/com/skincarecopilot/context/ContextOptimizationTest.java"
+      ],
+      "reuse_policy": "沿用现有序列化测试；仅在新状态机边界补集成断言",
+      "limitations": "前缀相同不等于供应商命中；尚无统一完整缓存适配矩阵"
+    },
+    {
+      "id": "E03",
+      "area": "真实供应商能力",
+      "verified_scope": "DeepSeek Flash可关闭摘要思考；真实usage可读缓存字段；未知字段不能视为0",
+      "evidence_paths": [
+        "docs/context-management/evaluation/deepseek-thinking-check/results.json",
+        "docs/context-management/evaluation/summary-thinking-java-round1/summary.json",
+        "docs/context-management/evaluation/summary-tail-prefix/mode-cache-probe.json"
+      ],
+      "reuse_policy": "不重复能力探测或已做的思考开关试验",
+      "limitations": "小样本、不同模式都有读缓存不证明缓存来源；不代表显式断点支持或真实降本"
+    },
+    {
+      "id": "E04",
+      "area": "L2局部规则清理",
+      "verified_scope": "旧完整工具组可替换、最新组和画像受保护、孤立/重复工具协议被拒绝、供应商失败不提交本地清理状态",
+      "evidence_paths": [
+        "src/test/java/com/skincarecopilot/context/ContextOptimizationTest.java",
+        "src/test/java/com/skincarecopilot/context/ExpertCompactionHttpTest.java"
+      ],
+      "reuse_policy": "复用函数及三次HTTP夹具；不重复局部规则测试",
+      "limitations": "当前ToolHistoryCompactor是请求局部状态，不是原文件要求的持久化缓存感知L2状态机；不是N/N+1/N+2完整证明"
+    },
+    {
+      "id": "E05",
+      "area": "L3组件、事务与恢复",
+      "verified_scope": "九项结构/来源检查、超时/非法输出回退、覆盖边界CAS、最终回复与摘要原子保存、进程重启、限量历史查询",
+      "evidence_paths": [
+        "src/test/java/com/skincarecopilot/chat/ConversationContextIntegrationTest.java",
+        "src/test/java/com/skincarecopilot/chat/ContextRestartProcessTest.java"
+      ],
+      "reuse_policy": "复用既有测试；新调度只调整触发夹具，保留原断言",
+      "limitations": "旧测试按轮数触发；没有证明L2不足才升级L3、contextEpoch/工作资料/持久证据同步恢复"
+    },
+    {
+      "id": "E06",
+      "area": "九项提示词及末尾请求",
+      "verified_scope": "真实四条轨迹各16轮；4份摘要均通过结构/引用并入库；本批无候选时candidates为空；正向候选探测有对象且不含代号",
+      "evidence_paths": [
+        "docs/context-management/evaluation/summary-tail-prefix/summary.json",
+        "docs/context-management/evaluation/summary-tail-prefix/preflight.json",
+        "docs/context-management/evaluation/summary-tail-prefix/live/model-calls.jsonl"
+      ],
+      "reuse_policy": "不重跑相同64轮或同一候选探测",
+      "limitations": "不是九类语义100%正确；position曾收进知识说明；正式摘要缓存读取4次均0，不是分级机制验收"
+    },
+    {
+      "id": "E07",
+      "area": "前缀快照优化保护",
+      "verified_scope": "用户/会话隔离、边界/画像/偏好变化失效、大小与TTL、SQL回滚失效；两次明确零命中后暂停复用，未知不当0",
+      "evidence_paths": [
+        "src/test/java/com/skincarecopilot/chat/MainRequestPrefixCacheTest.java",
+        "src/test/java/com/skincarecopilot/chat/ConversationContextIntegrationTest.java"
+      ],
+      "reuse_policy": "不新增同类测试；若该实验性优化保留，作为既有模块回归",
+      "limitations": "本地快照不是供应商KV缓存；该退避不是L2保护边界状态机，也不能决定何时进入L3；未命中暂停只由本地/HTTP协议测试验证，真实64轮每会话一次摘要未触发该分支"
+    },
+    {
+      "id": "E08",
+      "area": "长期普通偏好生命周期",
+      "verified_scope": "提案/确认、版本冲突、过期/取消、正文清空、删除重加、新提示清空、运行中删除拒绝陈旧回复、Owner/CSRF",
+      "evidence_paths": [
+        "src/test/java/com/skincarecopilot/preference/PreferenceIntegrationTest.java",
+        "src/test/java/com/skincarecopilot/preference/PreferenceRestartProcessTest.java"
+      ],
+      "reuse_policy": "不重做生命周期、页面或认证测试；只补压缩后组合场景",
+      "limitations": "没有引入私有偏好向量，不能将公共Qdrant检索当私有记忆已测"
+    },
+    {
+      "id": "E09",
+      "area": "既有真实MySQL与页面验证",
+      "verified_scope": "历史阶段隔离MySQL 8.4.8偏好DDL/并发/删除/事务测试与Chromium偏好管理验证",
+      "evidence_paths": [
+        "docs/context-management/evaluation/phase34-mysql.json",
+        "docs/context-management/evaluation/phase34-mysql-tests.json",
+        "docs/context-management/evaluation/phase34-ui.json"
+      ],
+      "reuse_policy": "旧表和页面流程未改则不重跑；新增上下文/证据表必须另验",
+      "limitations": "不覆盖尚未创建的持久L2状态表或证据表；默认MySQL测试跳过不能算通过"
+    },
+    {
+      "id": "E10",
+      "area": "业务与隔离回归基线",
+      "verified_scope": "最近完整默认回归241项：232通过、9跳过、0失败/错误；H2首次owner竞争已修复",
+      "evidence_paths": [
+        "docs/context-management/evaluation/summary-tail-prefix/regression.json",
+        "docs/context-management/evaluation/summary-tail-prefix/owner-race-focused-tests.json"
+      ],
+      "reuse_policy": "保存基线，不因写方案再执行；实施后仅跑实际受影响的现有套件",
+      "limitations": "通过数不能代替四级验收；9项跳过独立列示，不重复加总真实测试"
+    },
+    {
+      "id": "E11",
+      "area": "已有收益观察",
+      "verified_scope": "旧A/B/C与后续摘要调用独立试验已有原始记录",
+      "evidence_paths": [
+        "docs/context-management/evaluation/cache-round1/summary.json",
+        "docs/context-management/evaluation/summary-thinking-java-round1/summary.json",
+        "docs/context-management/evaluation/summary-tail-prefix/summary.json"
+      ],
+      "reuse_policy": "不重复付费复跑原样本；保留失败与未命中记录",
+      "limitations": "这些组别不是原文件的A/B/C/D；低压力13轮摘要及缓存试验不能证明正确层级收益"
+    }
+  ],
+  "prior_manifest_comparison": {
+    "manifest": "docs/context-management/evaluation/summary-tail-prefix/verification-source-manifest.json",
+    "checked_source_files": 21,
+    "different_files": [],
+    "scope": "仅覆盖该清单列出的源码与Prompt资源，不是全仓库一致性证明"
+  }
+}

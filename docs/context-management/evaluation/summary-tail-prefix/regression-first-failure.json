@@ -1,0 +1,11 @@
+{
+  "command_exit_code": 1,
+  "errors": [
+    {
+      "case": "simultaneousUsersAndSessionsKeepFactsIsolated",
+      "error_type": "java.util.concurrent.ExecutionException",
+      "message": "org.springframework.dao.DuplicateKeyException: PreparedStatementCallback; SQL [MERGE INTO preference_owner AS existing USING (VALUES (?)) AS incoming(user_id) ON existing.user_id=incoming.user_id WHEN NOT MATCHED THEN INSERT (user_id,revision) VALUES (incoming.user_id,0)]; Unique index or primary key violation: \"PUBLIC.PRIMARY_KEY_3F ON PUBLIC.PREFERENCE_OWNER(USER_ID) VALUES ( /* 9 */ 'isolation-a' )\"; SQL statement:"
+    }
+  ],
+  "fix": "H2首次owner创建MERGE并发重复时，等待并锁定已创建行，不覆盖revision；MySQL分支保持原有原子upsert。新增多轮并发首次创建与revision保持回归。"
+}

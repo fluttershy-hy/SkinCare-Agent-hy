@@ -1,0 +1,36 @@
+# 分层上下文逐项完成情况
+
+详细边界与真实结果见 [实施报告](report.md)。PASS_LOCAL 只代表所列确定性场景，不代表线上语义准确率。
+
+|项目|状态|证据|
+|---|---|---|
+|T01 低压力不触发L2/L3|本地通过|`LayeredPersistenceTest#lowPressureHundredTurnsNeverTriggersSummaryOrCompaction`, `ConversationContextIntegrationTest#zeroCacheReadsDoNotTriggerSummaryForShortSafeHistory`|
+|T02 L2足够时禁止L3|本地通过|`LayeredPersistenceTest#urgentPressureBypassesAutomaticWaitingAndL2EnoughMeansNoSummary`|
+|T03 L2不足才升级L3|本地通过|`LayerDecisionTest`, `LayeredProviderLiveTest`|
+|T04 自然语言长但无工具可回收|本地通过|`LayeredPersistenceTest#naturalHistoryEscalatesOnlyAtPressureThenUsesPreviousSummaryWithoutRepeatingRetiredSources`|
+|T05 工具追加后重新判断层级|本地通过|`LayeredBenefitReplayTest`, `ContextToolLoopTest`|
+|T06 阈值边界与压缩后稳定|本地通过|`LayerDecisionTest`, `LayeredPersistenceTest#naturalHistoryEscalatesOnlyAtPressureThenUsesPreviousSummaryWithoutRepeatingRetiredSources`|
+|T07 安全风险优先于两阶段等待|本地通过|`LayeredPersistenceTest#urgentPressureBypassesAutomaticWaitingAndL2EnoughMeansNoSummary`, `LayeredPersistenceTest#summaryFailureUsesOneBoundedStructureRepairThenKeepsSafeViewOrStops`|
+|T08 模型配置与估算完整性|本地通过|`LayerDecisionTest`, `ContextEntryPointsTest#completeRequestEstimateIncludesToolsSystemAndCurrentInputAndCacheAbsenceStaysUnknown`, `provider-total.json`|
+|T09 持久证据写入与分页补读|本地通过|`LayeredPersistenceTest#evidenceSurvivesServiceRestartAndPagesUnicodeWithoutExceedingSerializedBudget`, `LayeredMySqlLiveTest`|
+|T10 外置写入失败不造引用|本地通过|`LayeredPersistenceTest#failedEvidenceWriteReturnsBoundedUnknownWithoutInventedReference`|
+|T11 引用归属版本与失效|本地通过|`LayeredPersistenceTest#evidenceIsFencedByOwnerSessionRoleVersionExpiryAndPublicProof`|
+|T12 全入口连接到同一治理门禁|本地通过|`ContextEntryPointsTest`, `AgentCollaborationTest#expertHttpEntryUsesExplicitWorkAndStagesRoleSeparatedCheckpoints`, `ConversationContextIntegrationTest#authenticatedHttpEntryRunsSummaryAndStillChecksOwnership`|
+|T13 能力矩阵与统一缓存指标|本地通过|`ContextEntryPointsTest`, `ExplicitPrefixProtocolTest`, `provider-total.json`|
+|T14 前缀失效正确重置|本地通过|`LayeredPersistenceTest#revisionAndPrefixExpiryResetPendingWithoutRestoringRetiredHistory`, `ConversationContextIntegrationTest#zeroCacheReadsDoNotTriggerSummaryForShortSafeHistory`, `LayeredPersistenceTest#modelConfigurationChangeInvalidatesPendingPrefixButKeepsCommittedWorkingView`|
+|T15 不重复注入历史和事实|本地通过|`ConversationContextIntegrationTest#summaryUsesOnlyPreviousSummaryAndUncoveredSourcesWithTailInstruction`, `ConversationContextIntegrationTest#externalSqlHistoryIsIncludedOnceWithoutReplayingCachedMainRequest`|
+|T16 三段规划|本地通过|`LayeredPersistenceTest#automaticNThenNPlusOneCompactsOnlyAfterSuccessAndPersistsBoundaries`, `LayeredPersistenceTest#parallelBatchProjectionIsBoundedAndDoesNotChangeJavaRawResults`, `LayeredPersistenceTest#protectedProfileAloneIsNotAnEligibleL2CleanupCandidate`, `LayeredPersistenceTest#aggregateToolLimitDoesNotTruncateConfirmedProfileOrSendItOverBudget`|
+|T17 显式模式N/N+1/N+2|本地通过；真实显式模式跳过|`ExplicitPrefixProtocolTest`|
+|T18 自动模式与无缓存降级|本地通过|`LayeredPersistenceTest#automaticNThenNPlusOneCompactsOnlyAfterSuccessAndPersistsBoundaries`, `LayeredPersistenceTest#unsupportedCleansImmediatelyAndKeepsPairsAndFullRawEvidence`|
+|T19 稳定ID、持久元数据与索引漂移|本地通过|`LayeredStateRestartTest`, `LayeredPersistenceTest#resumedExpertRestoresCommittedToolsWithoutCallerReplayingThem`, `AgentCollaborationTest#stableTaskScopeDoesNotDependOnRunIdMapOrderOrAllowedIdOrder`|
+|T20 请求失败/取消不推进|本地通过|`LayeredPersistenceTest#failedProviderCancelAndRollbackNeverAdvance`|
+|T21 保存失败、CAS与交错作用域|本地通过|`LayeredPersistenceTest#concurrentCheckpointsCannotOverwriteAndRoleWorkIsExplicit`, `ConversationContextIntegrationTest#replyAndRuntimeCheckpointRollbackTogether`|
+|T22 pending/protected跨进程恢复|本地通过|`LayeredStateRestartTest`, `ConversationContextIntegrationTest#boundedHistoryQueriesAreOrderedScopedAndIncremental`|
+|T23 持久边界变化不破坏工具协议|本地通过|`LayeredPersistenceTest#malformedGroupsFailBeforeProvider`, `ExplicitPrefixProtocolTest`|
+|T24 上一有效摘要＋新增未覆盖历史|本地通过|`ConversationContextIntegrationTest#multipleSummariesUsePreviousValidSummaryAndOnlyNewCoverage`, `LayeredPersistenceTest#naturalHistoryEscalatesOnlyAtPressureThenUsesPreviousSummaryWithoutRepeatingRetiredSources`|
+|T25 摘要和运行状态原子提交|本地通过|`ConversationContextIntegrationTest#replyAndRuntimeCheckpointRollbackTogether`, `LayeredMySqlLiveTest`|
+|T26 重建新前缀并恢复分级|本地通过|`LayeredPersistenceTest#naturalHistoryEscalatesOnlyAtPressureThenUsesPreviousSummaryWithoutRepeatingRetiredSources`, `LayeredBenefitReplayTest`|
+|T27 失败后重新判预算而非盲重试|本地通过|`LayeredPersistenceTest#summaryFailureUsesOneBoundedStructureRepairThenKeepsSafeViewOrStops`, `provider-round3.json`, `provider-resumed.json`|
+|T28 工作资料补回与补读资格|本地通过|`LayeredPersistenceTest#resumedExpertRestoresCommittedToolsWithoutCallerReplayingThem`, `LayeredPersistenceTest#readingLastPageAloneDoesNotPretendFullEvidenceWasVisible`|
+|T29 变更、权威与UNKNOWN跨层不丢|本地通过；有语义泛化限制|`SummarySemanticContractTest`, `ConversationContextIntegrationTest#currentProfileAndRecommendationStateOverrideHistoricalSummary`, `LayeredBenefitReplayTest`|
+|T30 连续升级＋中断恢复＋删除不复活|本地通过|`LayeredPersistenceTest#l3ThenDeletionAndRevisionChangeNeverRestoreOldPrivateWorkingData`, `LayeredStateRestartTest`, `LayeredBenefitReplayTest`|

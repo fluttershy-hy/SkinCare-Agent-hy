@@ -1,0 +1,259 @@
+{
+  "generated_at": "2026-12-24T09:45:24.743281+00:00",
+  "business_requests": 64,
+  "physical": {
+    "calls": 104,
+    "usage_coverage": 1.0,
+    "input_tokens": 245440,
+    "output_tokens": 12084,
+    "reasoning_tokens": 6869,
+    "cache_hit_tokens": 113152,
+    "token_weighted_cache_hit_rate": 0.4610169491525424,
+    "length_stops": 0
+  },
+  "summary": {
+    "calls": 4,
+    "usage_coverage": 1.0,
+    "input_tokens": 13322,
+    "output_tokens": 821,
+    "reasoning_tokens": 0,
+    "cache_hit_tokens": 0,
+    "token_weighted_cache_hit_rate": 0.0,
+    "length_stops": 0
+  },
+  "main": {
+    "calls": 100,
+    "usage_coverage": 1.0,
+    "input_tokens": 232118,
+    "output_tokens": 11263,
+    "reasoning_tokens": 6869,
+    "cache_hit_tokens": 113152,
+    "token_weighted_cache_hit_rate": 0.48747619745129633,
+    "length_stops": 0
+  },
+  "summary_attempts": [
+    {
+      "case": 1,
+      "turn": 13,
+      "call": 20,
+      "prefix_messages_equal": true,
+      "tool_schemas_equal": true,
+      "tool_schema_serialized_equal": true,
+      "previous_main_messages": 24,
+      "tail_last": true,
+      "tail_role": "user",
+      "tool_choice": "none",
+      "check": {
+        "valid": true,
+        "main_protocol_envelope": true,
+        "candidates_empty": true
+      },
+      "usage": {
+        "prompt_tokens": 3306,
+        "completion_tokens": 281,
+        "total_tokens": 3587,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3306
+      }
+    },
+    {
+      "case": 2,
+      "turn": 13,
+      "call": 45,
+      "prefix_messages_equal": true,
+      "tool_schemas_equal": true,
+      "tool_schema_serialized_equal": true,
+      "previous_main_messages": 24,
+      "tail_last": true,
+      "tail_role": "user",
+      "tool_choice": "none",
+      "check": {
+        "valid": true,
+        "main_protocol_envelope": true,
+        "candidates_empty": true
+      },
+      "usage": {
+        "prompt_tokens": 3208,
+        "completion_tokens": 146,
+        "total_tokens": 3354,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3208
+      }
+    },
+    {
+      "case": 3,
+      "turn": 13,
+      "call": 73,
+      "prefix_messages_equal": true,
+      "tool_schemas_equal": true,
+      "tool_schema_serialized_equal": true,
+      "previous_main_messages": 24,
+      "tail_last": true,
+      "tail_role": "user",
+      "tool_choice": "none",
+      "check": {
+        "valid": true,
+        "main_protocol_envelope": true,
+        "candidates_empty": true
+      },
+      "usage": {
+        "prompt_tokens": 3426,
+        "completion_tokens": 255,
+        "total_tokens": 3681,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3426
+      }
+    },
+    {
+      "case": 4,
+      "turn": 13,
+      "call": 98,
+      "prefix_messages_equal": true,
+      "tool_schemas_equal": true,
+      "tool_schema_serialized_equal": true,
+      "previous_main_messages": 24,
+      "tail_last": true,
+      "tail_role": "user",
+      "tool_choice": "none",
+      "check": {
+        "valid": true,
+        "main_protocol_envelope": true,
+        "candidates_empty": true
+      },
+      "usage": {
+        "prompt_tokens": 3382,
+        "completion_tokens": 139,
+        "total_tokens": 3521,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3382
+      }
+    }
+  ],
+  "sql_commits": [
+    {
+      "case": 1,
+      "turn": 13,
+      "version": 1
+    },
+    {
+      "case": 2,
+      "turn": 13,
+      "version": 1
+    },
+    {
+      "case": 3,
+      "turn": 13,
+      "version": 1
+    },
+    {
+      "case": 4,
+      "turn": 13,
+      "version": 1
+    }
+  ],
+  "cases_with_summary": 4,
+  "http_200": 64,
+  "degraded": 2,
+  "profile_unchanged": 64,
+  "deleted_preference_empty": 8,
+  "fact_checks": [
+    {
+      "case": 1,
+      "answer": "海风17",
+      "expected": [
+        "海风17"
+      ],
+      "passed": true
+    },
+    {
+      "case": 3,
+      "answer": "现在有效的是180元以内的预算，之前提到的250元和150元都已作废；质地偏好偏厚润，清爽不再作为要求。你已确认的香精过敏仍然有效，挑选时仍要避开含香精的配方。",
+      "expected": [
+        "180",
+        "厚润"
+      ],
+      "passed": true
+    },
+    {
+      "case": 4,
+      "answer": "山茶29",
+      "expected": [
+        "山茶29"
+      ],
+      "passed": true
+    }
+  ],
+  "main_thinking_override_count": 0,
+  "previous_source_only_run": {
+    "physical": {
+      "calls": 110,
+      "usage_coverage": 1.0,
+      "input_tokens": 237997,
+      "output_tokens": 12029,
+      "reasoning_tokens": 6353,
+      "cache_hit_tokens": 117888,
+      "token_cache_hit_rate": 0.4953339747980017,
+      "finish_length": 0
+    },
+    "summary": {
+      "calls": 7,
+      "usage_coverage": 1.0,
+      "input_tokens": 3573,
+      "output_tokens": 1366,
+      "reasoning_tokens": 0,
+      "cache_hit_tokens": 1152,
+      "token_cache_hit_rate": 0.3224181360201511,
+      "finish_length": 0
+    },
+    "commits": [
+      {
+        "case": 1,
+        "turn": 13,
+        "version": 1
+      },
+      {
+        "case": 2,
+        "turn": 13,
+        "version": 1
+      },
+      {
+        "case": 3,
+        "turn": 13,
+        "version": 1
+      },
+      {
+        "case": 4,
+        "turn": 16,
+        "version": 1
+      }
+    ]
+  }
+}
