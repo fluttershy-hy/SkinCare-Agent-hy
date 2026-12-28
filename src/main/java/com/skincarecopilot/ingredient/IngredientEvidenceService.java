@@ -34,7 +34,7 @@ public class IngredientEvidenceService {
         String nextQuestion = "";
         if (!allergyAlerts.isEmpty()) {
             decision = "AVOID_CONFIRMED_MATCH";
-            reason = "与本次明确确认的过敏成分发生名称匹配；不要把该产品作为可用方案。";
+            reason = "与用户已确认的过敏成分（档案或本次明确确认）发生名称匹配；不要把该产品作为可用方案。";
         } else if (plan != null && plan.currentState().equals("正在泛红或不适")) {
             decision = "PAUSE_DURING_DISCOMFORT";
             reason = "用户自述目前泛红或不适，不应仅凭成分表推荐现在尝试新产品。";

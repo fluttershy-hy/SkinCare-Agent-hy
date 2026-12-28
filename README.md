@@ -1,6 +1,8 @@
 # SkinCare Copilot
 
-> **存储升级：默认 MySQL + Qdrant。** 账号、画像、会话、照片和商品资料存 MySQL；知识片段与向量存 Qdrant。首次启动需 `docker compose up -d`，原 H2 数据须执行迁移与索引导入，详见 [存储迁移与本机启动](docs/storage-migration.md)。下方早期逐日记录中的 H2 / 本地向量描述保留为历史。
+> **项目目录：** [按模块浏览](docs/README.md) · [源码布局](src/README.md) · [模块脚本](scripts/README.md) · [交接记录](HANDOVER.md)
+
+> **存储升级：默认 MySQL + Qdrant。** 账号、画像、会话、照片和商品资料存 MySQL；知识片段与向量存 Qdrant。首次启动需 `docker compose up -d`，原 H2 数据须执行迁移与索引导入，详见 [存储迁移与本机启动](docs/storage/storage-migration.md)。下方早期逐日记录中的 H2 / 本地向量描述保留为历史。
 
 
 基于 **Java 17、Spring Boot、LangChain4j 和 RAG** 的可扩展个人护肤管理 Agent 演示项目。目标是将用户已确认的皮肤画像、会话上下文、可追溯的护肤知识与工具调用结合起来，为不同任务提供有依据、可解释、保守的个性化建议。
@@ -48,7 +50,7 @@ Java 确定性检查（已确认的过敏成分命中、来源完整性等）
 输出：结论与证据等级／关键成分／分部位建议／未知项／何时停用或就医
 ```
 
-**当前真实链路比目标链路短。** `POST /api/products/search` 定位名称匹配的网页候选；页面明确标注全成分时可提取候选列表，市场和 SKU 是可选核对项，详见[官网全成分提取说明](docs/official-product-ingredients.md)。`POST /api/ingredients/analyze` 可以解析取得或粘贴的 INCI，并对本次明确确认的过敏成分执行 Java 强制匹配。当前 `assessment.decision` 增加已确认成分命中、当前不适、缺少当前状态与证据缺口等分支；这些都不是一般人群的“安全认证”或医学适用性评级。没有可靠完整成分表时，应返回信息不足，不从产品名字或搜索摘要猜测配方。
+**当前真实链路比目标链路短。** `POST /api/products/search` 定位名称匹配的网页候选；页面明确标注全成分时可提取候选列表，市场和 SKU 是可选核对项，详见[官网全成分提取说明](docs/product/official-product-ingredients.md)。`POST /api/ingredients/analyze` 可以解析取得或粘贴的 INCI，并对本次明确确认的过敏成分执行 Java 强制匹配。当前 `assessment.decision` 增加已确认成分命中、当前不适、缺少当前状态与证据缺口等分支；这些都不是一般人群的“安全认证”或医学适用性评级。没有可靠完整成分表时，应返回信息不足，不从产品名字或搜索摘要猜测配方。
 
 2026-11-09 已用真实 HTTP 请求从 CeraVe 美国官网 `Moisturizing Cream` 页面提取到 24 项成分；该来源现收录在服务端 `OfficialProductCatalog`，普通用户只填 `CeraVe Moisturizing Cream` 产品名即可尝试查询，不必自己配置域名、URL 或 SKU。页面 SKU `3606000537729` 只能标识商品，不能证明配方修订版本或中国大陆包装配方。请以实际包装为准，验证记录见上面的官网提取说明。
 
@@ -69,7 +71,7 @@ Java 确定性检查（已确认的过敏成分命中、来源完整性等）
 
 实施建议：先建立少量**人工核验的示例产品 + 20–50 个高频成分**，为每个标签记录来源、证据强度、适用人群和更新时间；再逐步扩大覆盖。以脂溢性皮炎/马拉色菌相关文献作为一个专项研究场景，但**不能**把“C11–C24 脂质”“脂肪醇”“厚重霜体”等直接写成普适禁用规则，体外研究不能自动推导个人是否适用。单成分兔耳试验的 0–5 致粉刺评分，也不能直接决定成品风险。
 
-候选来源包括 NMPA、SCCS、CIR、公开研究和第三方成分数据库/API。**候选 ≠ 已接入或已验证**。特别是 [Open Cosmetics](https://github.com/AndyZhuang/opencosmetics)：经此前源码检查，其原料检索、配方规则工具不能替代“任意中文商品对应的官方完整 INCI”；内置规则也不是个人脂溢性皮炎风险判定。数据许可、版本、调用成本和产品级覆盖必须单独验证。详情见 [产品工作流与资料核查](docs/product-workflow-review.md)、[成分资料记录](docs/ingredient-sources.md) 与 [马拉色菌文献发现](docs/malassezia-literature.md)。
+候选来源包括 NMPA、SCCS、CIR、公开研究和第三方成分数据库/API。**候选 ≠ 已接入或已验证**。特别是 [Open Cosmetics](https://github.com/AndyZhuang/opencosmetics)：经此前源码检查，其原料检索、配方规则工具不能替代“任意中文商品对应的官方完整 INCI”；内置规则也不是个人脂溢性皮炎风险判定。数据许可、版本、调用成本和产品级覆盖必须单独验证。详情见 [产品工作流与资料核查](docs/ingredient/product-workflow-review.md)、[成分资料记录](docs/ingredient/ingredient-sources.md) 与 [马拉色菌文献发现](docs/ingredient/malassezia-literature.md)。
 
 ### 技术实现原则
 
@@ -99,7 +101,7 @@ Java 确定性检查（已确认的过敏成分命中、来源完整性等）
 
 Day 1～9 主线已按用户后续授权完成；产品适用性扩展仍在迭代。
 
-Day 7～9 的餐食请求链、架构图、固定违规样例、演示步骤和项目取舍见 [交付说明](docs/day7-9-delivery.md)。
+Day 7～9 的餐食请求链、架构图、固定违规样例、演示步骤和项目取舍见 [交付说明](docs/project/day7-9-delivery.md)。
 
 ## 运行 Day 1～3
 
@@ -120,7 +122,7 @@ mvn spring-boot:run
 
 对话问题、回答和来源保存在 H2 的 `conversation_turn` 表中，渐进咨询进度保存在 `consultation_state`，图片分析保存文字结果和通过校验的原始照片；关闭新上下文策略时使用最多 20 条消息；默认策略从同一用户与会话的摘要及未覆盖历史恢复，并在模型请求前执行预算检查。页面左侧可重新打开最近 100 个历史会话，刷新页面会恢复当前会话，点击“新对话”会换 ID。更新前的旧会话只有聊天记录，没有咨询状态快照，不能保证恢复之前的排查步骤；产品追问状态仍在内存。账号通过 Spring Security 的会话认证，密码使用 BCrypt 摘要存储；后端核对会话身份，阻止访问其他账号的数据。旧版演示用户数据不会自动归入新账号。项目尚无密码重置、登录限流等功能，仍仅供演示。
 
-书籍的已向量化页面会在首次检索时从 `data/book-text` 和 `data/book-vectors` 导入 H2 的 `book_page_index`，连同页路径、文字与向量一起保存；首次导入可能较慢。此后可从数据库读取已导入的页面进行检索，新增的本地页面在后续检索时导入。数据库 `data/skincare.mv.db` 位于运行项目的那台机器上，请自行备份；云环境中的数据库不会自动同步到 Windows。本项目不包含书籍全文文件，另一台机器须先按 [书籍导入说明](docs/book-knowledge-import.md) 准备数据，或自行迁移数据库。
+书籍的已向量化页面会在首次检索时从 `data/book-text` 和 `data/book-vectors` 导入 H2 的 `book_page_index`，连同页路径、文字与向量一起保存；首次导入可能较慢。此后可从数据库读取已导入的页面进行检索，新增的本地页面在后续检索时导入。数据库 `data/skincare.mv.db` 位于运行项目的那台机器上，请自行备份；云环境中的数据库不会自动同步到 Windows。本项目不包含书籍全文文件，另一台机器须先按 [书籍导入说明](docs/knowledge/book-knowledge-import.md) 准备数据，或自行迁移数据库。
 
 当前版本把常见餐食请求送到 `MealPlanService`：需要先保存已确认画像，模型输出三餐 JSON 草稿，Java 检查每餐食材与已确认过敏原及已建模别名；违规最多重试两次，仍失败则不展示任何草稿。此校验只覆盖演示样例，不能保证现实过敏风险。
 
@@ -141,7 +143,7 @@ curl -X POST http://localhost:8080/api/knowledge/search \
 
 启动时导入 `src/main/resources/knowledge/entries.json`，字段校验后按来源分别切分：最多 180 个 Unicode 码点、重叠 30 个码点、优先句末；保留确定性片段 ID 及原译文中的 UTF-16 起止位置。使用 BGE 中文量化模型生成 512 维向量，内存索引每次启动重建，正式条目随仓库保存。少量条目采用串行计算，无需向量数据库。测试夹具只在测试中使用，不会进入正式索引。
 
-`entries.json` 现含 6 条经 AAD/NICE 官网核对的短条目、14 条温唯文章观点摘要和 2 条注明体外实验条件的 Europe PMC 论文摘要，覆盖痤疮饮食研究的不确定性、玫瑰痤疮的个人诱因与护肤、12 岁以下特应性湿疹的诱因评估与保湿。原文与适用范围见 [Day 4 来源记录](docs/day4-sources.md)。网页展示命中的片段与原文出处，并区分机构资料和作者观点；“泛红”不能据此自动诊断为过敏或玫瑰痤疮。
+`entries.json` 现含 6 条经 AAD/NICE 官网核对的短条目、14 条温唯文章观点摘要和 2 条注明体外实验条件的 Europe PMC 论文摘要，覆盖痤疮饮食研究的不确定性、玫瑰痤疮的个人诱因与护肤、12 岁以下特应性湿疹的诱因评估与保湿。原文与适用范围见 [Day 4 来源记录](docs/knowledge/day4-sources.md)。网页展示命中的片段与原文出处，并区分机构资料和作者观点；“泛红”不能据此自动诊断为过敏或玫瑰痤疮。
 
 ## Day 5～6：带来源的聊天与问题路由
 
@@ -169,15 +171,15 @@ Day 6 后新增只读产品网页查询能力。在聊天框填写具体产品�
 
 ### 温唯文章目录（科普阅读层）
 
-`knowledge/creator-articles.json` 收录用户给的成分目录中 14 篇文章的作者、标题、原文链接、发布日期、查阅日期与主题。`knowledge/entries.json` 增加每篇文章的简短观点摘要并进入现有向量检索；不复制全文或成分风险表。回答需要把温唯文章标为作者观点，AAD/NICE 标为专业资料，不把博客观点提升为个人诊断或确定功效。`GET /api/ingredients/articles` 可查看文章目录。来源核对及取舍见 `docs/ingredient-sources.md`。
+`knowledge/creator-articles.json` 收录用户给的成分目录中 14 篇文章的作者、标题、原文链接、发布日期、查阅日期与主题。`knowledge/entries.json` 增加每篇文章的简短观点摘要并进入现有向量检索；不复制全文或成分风险表。回答需要把温唯文章标为作者观点，AAD/NICE 标为专业资料，不把博客观点提升为个人诊断或确定功效。`GET /api/ingredients/articles` 可查看文章目录。来源核对及取舍见 `docs/ingredient/ingredient-sources.md`。
 
-需求草稿中的候选资料与未核实主张逐项记录在 [产品工作流与资料核查](docs/product-workflow-review.md)。
+需求草稿中的候选资料与未核实主张逐项记录在 [产品工作流与资料核查](docs/ingredient/product-workflow-review.md)。
 
 常见的“我可以用某某面霜吗”等具体产品问句也会先走 `ProductQuestionDetector` 和 `ProductSearchService`，查询网页候选，并尝试提取页面明确标注的全成分；市场和 SKU 如提供则额外核对。提取失败仍说明资料不足，不会把搜索摘要写成配方或个人适用结论。该识别只覆盖小型规则集，不能保证识别所有商品名称；尚无任意商品的通用配方库。
 
 ## 马拉色菌文献发现工具
 
-`bash scripts/discover-literature.sh /tmp/skincare-literature-candidates.json` 批量检索 Europe PMC，并保存去重的文献元数据供人工审读。它不抓取全文、不生成个人风险评分，候选文献也不会自动进入 RAG。证据核查流程和当前访问状态见 [文献发现记录](docs/malassezia-literature.md)。
+`bash scripts/knowledge/discover-literature.sh /tmp/skincare-literature-candidates.json` 批量检索 Europe PMC，并保存去重的文献元数据供人工审读。它不抓取全文、不生成个人风险评分，候选文献也不会自动进入 RAG。证据核查流程和当前访问状态见 [文献发现记录](docs/ingredient/malassezia-literature.md)。
 
 用户勾选“这是该具体版本包装上的完整成分表”后，成分表会按用户 ID 保存到 H2 的 `user_product_ingredients`；以后在同一聊天窗口问同名产品，后端先读该用户保存的文本，再考虑联网搜索。记录只代表虚构用户自述，不是官方配方。成分分析响应的 `assessment.decision` 可返回 `AVOID_CONFIRMED_MATCH`、`PAUSE_DURING_DISCOMFORT`、`ASK_CURRENT_STATE`、`EVIDENCE_GAP` 或 `EXPLAIN_WITH_LIMITS`；`signals` 带来源和实验局限，不是致痘分数。云环境如设置 `HTTPS_PROXY`，应用启动时会配置 Java HTTP 客户端使用代理并使 localhost 直连；本机无该变量时维持默认网络行为。
 
@@ -191,15 +193,15 @@ Day 6 后新增只读产品网页查询能力。在聊天框填写具体产品�
 
 ## 产品问答工作流
 
-当前已实现的规划、资料过滤、Java 分层决策、关键追问和输出校验见[产品问答工作流](docs/product-answer-workflow.md)。这是一条 Java 编排的有分支流程，不是多 Agent 或知识图谱；资料覆盖范围仍有限。
+当前已实现的规划、资料过滤、Java 分层决策、关键追问和输出校验见[产品问答工作流](docs/ingredient/product-answer-workflow.md)。这是一条 Java 编排的有分支流程，不是多 Agent 或知识图谱；资料覆盖范围仍有限。
 
 ### 书籍知识条目
 
-`src/main/resources/knowledge/books.json` 保存来自用户提供书籍的少量改写条目，不保存电子书原文件。当前两本书共 8 条，合并原有网页条目后为 30 条。书籍来源保留版本、ISBN、章/节和 EPUB 定位；书籍解释与专业指南、论文、作者观点在回答时分清证据性质。导入范围与未能读取的大文件见[书籍导入记录](docs/book-knowledge-import.md)。
+`src/main/resources/knowledge/books.json` 保存来自用户提供书籍的少量改写条目，不保存电子书原文件。当前两本书共 8 条，合并原有网页条目后为 30 条。书籍来源保留版本、ISBN、章/节和 EPUB 定位；书籍解释与专业指南、论文、作者观点在回答时分清证据性质。导入范围与未能读取的大文件见[书籍导入记录](docs/knowledge/book-knowledge-import.md)。
 
 ### 渐进咨询和本地重排
 
-泛红、刺痛等问题会在当前会话中逐步收集近期变化、肤质和伴随感受，并提供快捷回复。检索采用 BM25、向量召回和 RRF；可选的本地 BGE 交叉编码器可在 Windows PowerShell 中通过 `. .\scripts\setup-reranker.ps1` 安装并配置。完整说明见 [渐进咨询和混合检索](docs/consultation-and-search.md)。
+泛红、刺痛等问题会在当前会话中逐步收集近期变化、肤质和伴随感受，并提供快捷回复。检索采用 BM25、向量召回和 RRF；可选的本地 BGE 交叉编码器可在 Windows PowerShell 中通过 `. .\scripts\knowledge\setup-reranker.ps1` 安装并配置。完整说明见 [渐进咨询和混合检索](docs/chat/consultation-and-search.md)。
 
 ### 注册和登录
 
@@ -226,7 +228,7 @@ SKINCARE_SEARCH_API_KEY=你的搜索服务密钥
 
 只填写你要使用的功能，联网搜索密钥可留空。保存后关闭记事本，以后在项目根目录直接运行 `mvn spring-boot:run` 即可；无需每次在终端重新输入。修改 `.env` 后需要重启应用。系统环境变量也可以使用，并且优先于 `.env`。`.env` 被 Git 忽略，请不要把密钥写进 `.env.example` 或分享截图中的密钥。
 
-重排模型完成一次 `scripts/setup-reranker.ps1` 下载后，应用会自动检测项目下的 `data/reranker/model.onnx` 和 `data/reranker/tokenizer.json`；新开终端无需再次配置重排模型路径。
+重排模型完成一次 `scripts/knowledge/setup-reranker.ps1` 下载后，应用会自动检测项目下的 `data/reranker/model.onnx` 和 `data/reranker/tokenizer.json`；新开终端无需再次配置重排模型路径。
 
 ### 痤疮护理：上传照片
 
@@ -239,7 +241,7 @@ $env:SKINCARE_VISION_API_KEY="你的视觉模型密钥"
 mvn spring-boot:run
 ```
 
-也可以用上方 `.env` 的方式保存这些配置；上面 `$env:` 的设置只对当前 PowerShell 窗口生效。密钥不要提交到仓库。它们与原来的 `SKINCARE_LLM_API_KEY` 分开：普通聊天仍需要原来的密钥。视觉接口和模型名需以服务商文档及控制台权限为准；每次照片分析会调用两次视觉模型接口，可能产生服务商费用。图片限制 5 MiB、2000 万像素，窗口会在上传前告知图片将发送给所配置的服务商；通过校验的图片会保存到本机数据库，分析失败时也会保留。书籍数据及向量索引仍需在本机按 `docs/book-knowledge-import.md` 准备。照片分析提供可能的外观类型，不能代替皮肤科诊断或判断个人激素水平。
+也可以用上方 `.env` 的方式保存这些配置；上面 `$env:` 的设置只对当前 PowerShell 窗口生效。密钥不要提交到仓库。它们与原来的 `SKINCARE_LLM_API_KEY` 分开：普通聊天仍需要原来的密钥。视觉接口和模型名需以服务商文档及控制台权限为准；每次照片分析会调用两次视觉模型接口，可能产生服务商费用。图片限制 5 MiB、2000 万像素，窗口会在上传前告知图片将发送给所配置的服务商；通过校验的图片会保存到本机数据库，分析失败时也会保留。书籍数据及向量索引仍需在本机按 `docs/knowledge/book-knowledge-import.md` 准备。照片分析提供可能的外观类型，不能代替皮肤科诊断或判断个人激素水平。
 
 如果图片分析返回 HTTP 403，页面会根据服务商返回的已知错误代码提示下一步：`Arrearage` 对应检查账号欠费，`AccessDenied` 对应检查模型访问权限或服务开通状态。服务商没有返回可识别代码时，只显示通用提示，不回显服务商原始响应，避免暴露密钥或请求内容。百炼错误代码说明：<https://help.aliyun.com/zh/model-studio/error-code>。
 

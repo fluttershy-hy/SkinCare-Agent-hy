@@ -1,0 +1,30 @@
+{
+  "scope": "目录、引用和脚本定位验证；没有重新运行行为诊断集或收费模型评测",
+  "movedFiles": 49,
+  "movedDocumentsAndManifests": 17,
+  "movedScripts": 32,
+  "applicationSourceChanged": false,
+  "paidModelCalls": 0,
+  "unchangedOriginalApplicationAndEvidenceFiles": 593,
+  "markdownDocumentsChecked": 47,
+  "introducedBrokenLinks": [],
+  "preExistingMissingLinks": [],
+  "pythonSyntaxFiles": 22,
+  "bashSyntaxFiles": 6,
+  "pythonRepositoryRootsVerified": [
+    "scripts/workflow/evaluate-dag.py",
+    "scripts/workflow/report-dag-evaluation.py",
+    "scripts/context-management/report-live-long-dialogue.py",
+    "scripts/context-management/report-live-24turn.py",
+    "scripts/context-management/report-layered-context.py"
+  ],
+  "bashRootLookupFromOtherDirectory": "PASS: storage-cli.sh and index-books.sh (Maven replaced by a nonexecuting stub)",
+  "safeHelpCommands": "PASS: DAG evaluator and dispatch reporter",
+  "movedJavaUtilityCompilation": "PASS",
+  "powershell": "Path and updated references checked; no PowerShell runtime available, not executed",
+  "status": "PASS",
+  "originalTrackedFilesAccountedFor": 663,
+  "movedFilesWithUnchangedBytes": 26,
+  "movedManifestAndGraphBytes": "PASS",
+  "gitDiffWhitespaceCheck": "PASS"
+}

@@ -47,9 +47,33 @@ class IngredientServiceTest {
         when(profiles.find("demo")).thenReturn(Optional.of(new com.skincarecopilot.profile.Profile("demo", "干皮", List.of("香精"))));
         var result = service.analyze(new IngredientRequest("demo", new IngredientRequest.Product("A", "水、Parfum、甘油"),
                 null, null, null, List.of(), false, "适合我吗"));
+        assertEquals("AVOID_CONFIRMED_MATCH", result.assessment().decision());
         assertEquals(1, result.allergyAlerts().size());
         assertEquals("Parfum", result.allergyAlerts().get(0).matchedIngredient());
         assertTrue(result.answer().startsWith("已确认过敏成分命中"));
+        verify(profiles, never()).saveConfirmed(anyString(), any());
+    }
+
+    @Test
+    void ordinaryFoodAllergyIsNotInferredAsAFragranceAllergy() {
+        when(profiles.find("demo")).thenReturn(Optional.of(
+                new com.skincarecopilot.profile.Profile("demo", "干皮", List.of("海鲜"))));
+        var result = service.analyze(new IngredientRequest("demo", new IngredientRequest.Product("A", "水、Parfum、甘油"),
+                null, null, "保湿", List.of(), false, "适合我吗", "面部", "稳定", false));
+        assertTrue(result.allergyAlerts().isEmpty());
+        assertNotEquals("AVOID_CONFIRMED_MATCH", result.assessment().decision());
+        verify(profiles, never()).saveConfirmed(anyString(), any());
+    }
+
+    @Test
+    void combinesStoredAndExplicitCurrentAllergiesWithoutChangingTheProfile() {
+        when(profiles.find("demo")).thenReturn(Optional.of(
+                new com.skincarecopilot.profile.Profile("demo", "干皮", List.of("香精"))));
+        var result = service.analyze(new IngredientRequest("demo", new IngredientRequest.Product("A", "水、Parfum、甘油"),
+                null, null, "保湿", List.of("甘油"), true, "适合我吗", "面部", "稳定", false));
+        assertEquals("AVOID_CONFIRMED_MATCH", result.assessment().decision());
+        assertEquals(java.util.Set.of("Parfum", "甘油"), result.allergyAlerts().stream()
+                .map(alert -> alert.matchedIngredient()).collect(java.util.stream.Collectors.toSet()));
         verify(profiles, never()).saveConfirmed(anyString(), any());
     }
 

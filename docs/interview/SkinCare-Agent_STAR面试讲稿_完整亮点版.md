@@ -104,7 +104,7 @@ RAG是按问题检索相关知识；当前确认画像、会话摘要、版本�
 
 - [上下文重点版：含12个追问](SkinCare-Agent_STAR面试讲稿_上下文管理重点.md)
 - [原项目技术与面试手册](SkinCare-Agent-项目技术与面试手册.md)（存储章节为历史快照，结合下条阅读）
-- [当前MySQL＋Qdrant存储与检索](../storage-migration.md)
+- [当前MySQL＋Qdrant存储与检索](../storage/storage-migration.md)
 - [历史DAG场景原始结果](../evaluation/dag-comparison/scenario-results.json)
 - [24轮真实对照](../context-management/evaluation/live-24turn-v1/report.md)
 - [真实问答内容复核](../context-management/evaluation/live-24turn-v1/content-review.md)

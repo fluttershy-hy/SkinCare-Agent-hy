@@ -199,8 +199,10 @@ public class ChatService {
             .onFailure("chat.correct", "chat.finish");
     }
 
+    boolean isUrgent(String message) { return consultation.urgent(message); }
+
     void updateFacts(Turn t) {
-        if (consultation.urgent(t.message)) {
+        if (isUrgent(t.message)) {
             t.response = new ChatResponse("如果出现呼吸困难、喉咙或舌头肿胀，请立即呼叫当地急救电话或前往急诊。", ChatRoute.COMBINED, List.of());
             return;
         }

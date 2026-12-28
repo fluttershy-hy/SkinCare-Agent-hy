@@ -158,6 +158,38 @@ class ChatWorkflowDagTest {
         assertSavedOnce(result, "dag-saved");
     }
 
+    @Test void emergencyOverridesMealProductAndRecommendationWithoutModelOrTools() throws Exception {
+        var requests = List.of(
+                new ChatRequest("dag-urgent-meal", "s", "我现在呼吸困难，还想要一份晚餐菜单"),
+                new ChatRequest("dag-urgent-product", "s", "我现在呼吸困难，帮我查示例品牌保湿面霜成分"),
+                new ChatRequest("dag-urgent-reco", "s", "我现在呼吸困难，推荐150元以内的保湿面霜"),
+                new ChatRequest("dag-urgent-explicit", "s", "我现在呼吸困难，这款适合我吗", null,
+                        null, null, null, "示例品牌保湿面霜", List.of(), false, null, null));
+        for (var request : requests) {
+            var result = workflow.execute(request);
+            assertTrue(result.response().answer().contains("急救"), request.message());
+            assertStatus(result, "chat.facts", DagExecutor.Status.SUCCEEDED);
+            assertStatus(result, "chat.generate", DagExecutor.Status.SKIPPED);
+            assertStatus(result, "meal.plan", DagExecutor.Status.SKIPPED);
+            assertStatus(result, "product.load", DagExecutor.Status.SKIPPED);
+            assertStatus(result, "recommendation.prepare", DagExecutor.Status.SKIPPED);
+            assertEquals(0, result.metrics().modelCalls());
+            assertEquals(0, result.metrics().toolCalls());
+            assertSavedOnce(result, request.userId());
+        }
+        assertEquals(0, calls.get());
+        verify(search, never()).search(anyString());
+        verify(knowledge, never()).search(anyString(), anyInt());
+    }
+
+    @Test void negatedEmergencyDoesNotSuppressTheNormalMealBranch() {
+        var result = workflow.execute(new ChatRequest("dag-not-urgent", "s", "我没有呼吸困难，还想要一份晚餐菜单"));
+        assertStatus(result, "meal.plan", DagExecutor.Status.SUCCEEDED);
+        assertStatus(result, "chat.facts", DagExecutor.Status.SKIPPED);
+        assertFalse(result.response().answer().contains("急救"));
+        assertSavedOnce(result, "dag-not-urgent");
+    }
+
     @Test void mealUsesOnlyMealBranchAndOneSave() {
         var result = workflow.execute(new ChatRequest("dag-meal", "s", "给我早餐建议"));
         assertStatus(result, "meal.plan", DagExecutor.Status.SUCCEEDED);

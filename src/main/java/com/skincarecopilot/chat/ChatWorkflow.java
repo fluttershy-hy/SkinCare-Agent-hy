@@ -212,6 +212,11 @@ public class ChatWorkflow {
     private void dispatch(Execution c) {
         var r = c.request;
         c.analysisQuestion = r.message();
+        // 所有业务分支之前检查；复用聊天中的确定性急救提示，不调用模型或工具。
+        if (chat.isUrgent(r.message())) {
+            startChat(c);
+            return;
+        }
         if (UnsupportedMealRequest.matches(r.message())) {
             c.branch = Branch.MEAL;
             return;
@@ -227,12 +232,7 @@ public class ChatWorkflow {
                 && !r.message().matches(".*(?:[？?]|吗|怎么|为什么|帮我).*")
                 && (r.productName() == null || r.productName().isBlank());
         if (answeringPending) {
-            c.branch = Branch.CHAT;
-            c.chat = chat.turn(r.userId(), r.sessionId(), r.message().strip());
-            c.chat.traceId = c.runId;
-            c.contextWork=new com.skincarecopilot.context.ContextWork(r.userId(),r.sessionId());
-            c.chat.contextWork=c.contextWork;
-            c.chat.preferences=c.preferences;
+            startChat(c);
             return;
         }
         if (r.productName() != null && !r.productName().isBlank())
@@ -257,13 +257,17 @@ public class ChatWorkflow {
         if (c.productName != null) c.branch = Branch.PRODUCT;
         else if (followUp || ProductQuestionDetector.requestsLookup(r.message())) c.branch = Branch.SUPPLEMENT;
         else {
-            c.branch = Branch.CHAT;
-            c.chat = chat.turn(r.userId(), r.sessionId(), r.message().strip());
-            c.chat.traceId = c.runId;
-            c.contextWork=new com.skincarecopilot.context.ContextWork(r.userId(),r.sessionId());
-            c.chat.contextWork=c.contextWork;
-            c.chat.preferences=c.preferences;
+            startChat(c);
         }
+    }
+
+    private void startChat(Execution c) {
+        c.branch = Branch.CHAT;
+        c.chat = chat.turn(c.id.userId(), c.id.sessionId(), c.request.message().strip());
+        c.chat.traceId = c.runId;
+        c.contextWork = new com.skincarecopilot.context.ContextWork(c.id.userId(), c.id.sessionId());
+        c.chat.contextWork = c.contextWork;
+        c.chat.preferences = c.preferences;
     }
 
     private void prepareRecommendation(Execution c) {

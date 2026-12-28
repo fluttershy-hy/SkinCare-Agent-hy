@@ -149,7 +149,7 @@ DAG决定业务节点怎样依赖、路由、失败与汇合；上下文模块�
 - [原始真实问答](../context-management/evaluation/live-24turn-v1/dialogues.md)
 - [内容与输入账目复核](../context-management/evaluation/live-24turn-v1/content-review.md)
 - [四级实施报告](../context-management/evaluation/layered-implementation/report.md)
-- [存储迁移及检索架构](../storage-migration.md)
+- [存储迁移及检索架构](../storage/storage-migration.md)
 - 上下文运行模块：`src/main/java/com/skincarecopilot/context/LayeredContextRuntime.java`
 - 主咨询历史整理：`src/main/java/com/skincarecopilot/chat/ConversationContextService.java`
 - 状态与事务：`ContextWork`、`ContextStateStore`、`ConversationStore`

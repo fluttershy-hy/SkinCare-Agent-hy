@@ -81,7 +81,7 @@ mvn -DskipTests package
 mvn -Dtest=PreferenceMySqlLiveTest test
 ```
 
-页面验证脚本：`python scripts/verify-preferences-ui.py --url http://127.0.0.1:3000`。仅对专用localhost测试实例运行，会创建虚构账号。需要已安装Python Playwright与Chromium；截图和结果写target/context-evaluation。没有自动打开或发布用户预览。
+页面验证脚本：`python scripts/preference/verify-preferences-ui.py --url http://127.0.0.1:3000`。仅对专用localhost测试实例运行，会创建虚构账号。需要已安装Python Playwright与Chromium；截图和结果写target/context-evaluation。没有自动打开或发布用户预览。
 
 ## 配置与限制
 

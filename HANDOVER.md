@@ -1,5 +1,9 @@
 # SkinCare Agent 交接文档
 
+> 最新行为修复：历史保留的 R05/R08/R11/R12/W02/W03 现已通过，独立诊断21/21、定向37/37；默认回归282项（269通过、13条件跳过、0失败）。紧急检查移到业务分流之前，补齐路由表达；W03画像合并原已存在，本轮补强断言和文案。诊断使用本机固定模型协议，未发真实供应商请求。见 [修复报告](docs/evaluation/behavior-fix/report.md)。目录整理与本轮修复随本次提交纳入 `feature/context-management`；实际提交和推送状态以 Git 本地记录及远端分支为准。
+
+> 目录整理：散落文档和脚本已按现有功能模块归类，入口见 [模块总览](docs/README.md) 与 [脚本导航](scripts/README.md)。49 个旧路径的迁移表见 [文件映射](docs/project/file-moves.json)。目录整理阶段保留了源码包、运行资源和历史评测原始内容。随后按用户要求修复历史行为诊断缺陷，详见 [修复与回归](docs/evaluation/behavior-fix/report.md)；仍未实施完整主任务 Agent Loop。
+
 > 本次提交整理：上下文与偏好治理实现、分层验证、12/24轮真实对照、内容复核及STAR面试讲稿纳入 `feature/context-management`。下文“未提交/未推送”均为阶段快照，当前发布状态以Git提交和远端分支为准。完整用户任务的Agent Loop与用户体验指标改造仍属后续规划，现有实现包含局部工具循环，未替换主流程架构。
 
 > 最新内容审阅补充：逐条检查24轮评测132份最终答复与2份摘要，见 [内容复核](docs/context-management/evaluation/live-24turn-v1/content-review.md)。多输入主要是旧窗口丢弃历史而当前保留、独立摘要6956输入Token及答案回填；共同前12轮相对完整历史输入确有9.34%减少。质量有局部场景保留收益，但普通回答相近，C工具第4轮对已知Parfum的说法矛盾（压缩前），两份摘要10/12摘录仅7/8个唯一来源正文组合；第二份摘要漏掉B含Parfum关联，摘要后即时视图已无该词。五字段核对不足以证明全部商品风险事实保留。原始日志、生产实现及提示词均未改动，未新增收费调用。
@@ -106,7 +110,7 @@
 - 同包 `DatabaseSettings.java`：离线 CLI 与应用使用同名配置，读取环境或 `.env`。
 - 同包 `BusinessDataMigrator.java`：15 表迁移、相同跳过、冲突拒绝、逐表事务。
 - 同包 `StorageMigrationCli.java`：备份、只读 H2、哈希、迁移报告。
-- `scripts/storage-cli.sh`、`scripts/storage-cli.ps1`：编译并运行迁移/索引/状态 CLI。
+- `scripts/storage/storage-cli.sh`、`scripts/storage/storage-cli.ps1`：编译并运行迁移/索引/状态 CLI。
 
 已替换 ProfileService、ProductIngredientStore、ConversationStore、BookVectorIndex、CatalogImporter 中 H2 特有 MERGE。CatalogStore 拼接改为 `CONCAT`，避免 MySQL 把 `||` 当逻辑运算。
 
@@ -171,7 +175,7 @@ HTTP 回放：`找保湿面霜，收货华东` → `到手预算150元以内` �
 
 ## 7. 下一步建议顺序
 
-1. 新会话先读本文件、`docs/storage-migration.md`、实际git diff；按需读AGENTS规范。
+1. 新会话先读本文件、`docs/storage/storage-migration.md`、实际git diff；按需读AGENTS规范。
 2. 检查服务状态，避免盲目重跑长流程或重新导入全部数据。
 3. 用户要提交时，做源码/配置/报告审查，确认不会推送 `.env`、密钥、数据库、整本书或Docker卷。保留先前未提交功能。
 4. 帮用户按说明在本机迁移；本地H2及书籍档案不能从代码仓库自动获得。
@@ -184,15 +188,15 @@ HTTP 回放：`找保湿面霜，收货华东` → `到手预算150元以内` �
 
 ```powershell
 docker compose up -d
-powershell -ExecutionPolicy Bypass -File scripts/storage-cli.ps1 migrate
-powershell -ExecutionPolicy Bypass -File scripts/storage-cli.ps1 index
-powershell -ExecutionPolicy Bypass -File scripts/storage-cli.ps1 status
+powershell -ExecutionPolicy Bypass -File scripts/storage/storage-cli.ps1 migrate
+powershell -ExecutionPolicy Bypass -File scripts/storage/storage-cli.ps1 index
+powershell -ExecutionPolicy Bypass -File scripts/storage/storage-cli.ps1 status
 mvn spring-boot:run
 ```
 
 先将 `.env.example` 的 DB/Qdrant 相关段合并到原 `.env`，**不要覆盖原文件**。Compose 与 Java 都读取同名参数。默认开发配置仅用于本机，正式部署要换密码与访问配置。已有MySQL卷的密码不能通过改 `.env` 自动改变。
 
-Linux：`bash scripts/storage-cli.sh migrate data/skincare.mv.db`、`bash scripts/storage-cli.sh index`、`bash scripts/storage-cli.sh status`。
+Linux：`bash scripts/storage/storage-cli.sh migrate data/skincare.mv.db`、`bash scripts/storage/storage-cli.sh index`、`bash scripts/storage/storage-cli.sh status`。
 
 云端工具：Maven `/workspace/.tools/bin/mvn`，Java `/workspace/.tools/jdk-21/bin/java`，实际JDK21.0.9，项目目标Java17。`target/storage-classpath.txt` 是当前机器classpath，不能照搬到Windows。
 
