@@ -70,3 +70,23 @@ Remove-Item Env:SKINCARE_STORAGE_INTEGRATION
 临时验证旧版可设置 `SPRING_PROFILES_ACTIVE=h2`；使用旧 `data/skincare.mv.db`，向量后端为 local。这是显式回退入口，不会将迁移后新增的 MySQL 记录反向同步到 H2；回退前先备份并停止应用。
 
 Docker 命名卷在 `docker compose down` 后保留，**不要使用 `down -v` 清库**。MySQL 可通过 `mysqldump --single-transaction` 导出（同时备份照片），Qdrant 使用 collection snapshot API；恢复需连同 MySQL 索引指针一起核对。当前项目没有自动跨存储备份调度，不把服务已启动称为已完成线上运维。
+
+
+## Windows 常见启动问题
+
+### MySQL 无法绑定 3306
+
+如果 Docker 提示 `ports are not available` / `forbidden by its access permissions`，说明主机端口不能使用，可能是已有服务占用或 Windows 保留端口；不代表数据卷损坏。
+
+在原 `.env` 中修改已有项（不要留下重复配置），保留其他密钥：
+
+```properties
+SKINCARE_MYSQL_PORT=13306
+SKINCARE_DB_URL=jdbc:mysql://localhost:13306/skincare?useUnicode=true&characterEncoding=UTF-8&connectionTimeZone=UTC&allowPublicKeyRetrieval=true&sslMode=DISABLED
+```
+
+13306是替代端口示例，若仍无法绑定，需要再检查占用/保留范围。容器内MySQL仍用3306。随后执行 `docker compose up -d`、`docker compose ps`；MySQL为healthy后再迁移，不用删除数据卷。外部环境变量若设置过同名项，需同步更新或移除，以免覆盖文件设置。
+
+### storage-cli.ps1 字符串缺少终止符
+
+Windows PowerShell 5.1可能将无BOM UTF-8中文按本地编码读取，进而产生乱码及连带解析错误。迁移脚本现已采用纯ASCII字符串，兼容该读取方式。先拉取修复，不要只修改终端显示编码；该错误发生在Java迁移之前，不能据此判断数据库已迁移。当前云端未提供Windows PowerShell运行环境，脚本修复已做ASCII及差异检查，Windows实际执行需在本机确认。
